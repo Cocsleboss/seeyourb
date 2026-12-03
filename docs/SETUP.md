@@ -31,13 +31,13 @@ The app owns the custom URL scheme **`seeu://`**
 | URL | Used for | Configured in |
 | --- | --- | --- |
 | `seeu://auth-callback` | Sign-up confirmation, magic link, password reset emails: Supabase redirects here after verifying the link, the app exchanges the code for a session (PKCE) | `config/env.json` → `AUTH_REDIRECT`; Supabase → Authentication → URL Configuration (**Site URL** and **Redirect URLs**) |
-| `<WEBSITE_URL>/@<username>` | Profile link, only when the public profile is on ("Copier le lien", "Partager", QR code): the website page, which then opens the app on `seeu://app/@<username>` | `config/env.json` → `WEBSITE_URL` (domain not chosen yet; default `https://seeu.app`) |
+| `<WEBSITE_URL>/@<username>` | Profile link, only when the public profile is on ("Copier le lien", "Partager", QR code): the website page, which then opens the app on `seeu://app/@<username>` | `config/env.json` → `WEBSITE_URL` (default `https://see-u-web-site.vercel.app`) |
 | `<WEBSITE_URL>/j/<token>` | Event invitation link (private and "Entre amis" events): anyone holding it can join. The website shows a preview and opens `seeu://app/j/<token>` | same; tokens in `event_links` (migration 0015) |
 | `seeu://app/@<username>`, `seeu://app/j/<token>` | The same pages opened directly in the app (what the website opens; also shown as "test link" in the app while the site doesn't exist, `SHOW_APP_LINKS`) | — |
 | `<WEBSITE_URL>/e/<event id>` | Public event link (public events are hidden in the app for now) | same |
 | `seeu://app/u/<username>`, `seeu://app/friends?q=<username>` | Older share links (still handled) | — |
 | `https://<domain>/@…`, `/j/…`, `/u/…`, `/e/…` | Android App Links (intent filter with `autoVerify`, host from `seeu.linkHost` in `android/gradle.properties`) and iOS Universal Links (Associated Domains, needs the paid account). Verification files: [`deeplinks/`](../deeplinks/README.md), served by the website | `android/gradle.properties`, Xcode capability |
-| `https://seeu.app` (placeholder) | "Envoyer le lien de l'app" to people without the app | `config/env.json` → `APP_DOWNLOAD_URL` |
+| `https://see-u-web-site.vercel.app` | "Envoyer le lien de l'app" to people without the app | `config/env.json` → `APP_DOWNLOAD_URL` |
 | `https://klqzmegiydmwtmxfguvl.supabase.co/functions/v1/dispatch` | Called by the database to deliver notifications | built from Vault `project_url` in `request_dispatch()` |
 | `https://fcm.googleapis.com/v1/projects/seeu-94040/messages:send` | Push sending (FCM HTTP v1) | built from `FCM_SERVICE_ACCOUNT.project_id` in the `dispatch` function |
 

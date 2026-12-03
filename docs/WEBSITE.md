@@ -4,12 +4,12 @@ What the SeeU website must do for the app's shared links. Not covered here: the 
 interface (see [`prompts/ETAPE_2_SITE.txt`](prompts/ETAPE_2_SITE.txt), part 2) and the
 backend reference ([`API_SITE.md`](API_SITE.md)).
 
-**The domain isn't chosen yet.** Below, `<site>` is the website's address. It's a variable
+**The site is at `https://see-u-web-site.vercel.app`** (Vercel; a custom domain may replace it). Below, `<site>` is the website's address. It's a variable
 everywhere:
 
 | Where | Setting |
 | --- | --- |
-| App | `WEBSITE_URL` in `config/env.json` (default placeholder `https://seeu.app`, no trailing slash) |
+| App | `WEBSITE_URL` in `config/env.json` (default `https://see-u-web-site.vercel.app`, no trailing slash) |
 | Android App Links | `seeu.linkHost` in `android/gradle.properties` |
 | iOS Universal Links | Xcode → Runner → Signing & Capabilities → Associated Domains `applinks:<domain>` (paid Apple account) |
 | Website | its own config (e.g. `SITE_URL`), used for canonical URLs and Open Graph tags |
