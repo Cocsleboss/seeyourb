@@ -28,6 +28,7 @@ import '../auth/username_field.dart';
 import 'my_avatar.dart';
 import '../profile/share_profile.dart';
 import '../home/push_banner.dart';
+import '../onboarding/onboarding_state.dart';
 import '../../core/i18n.dart';
 import '../../ui/copy_link.dart';
 import '../../core/links.dart';
@@ -466,7 +467,24 @@ class _AppSection extends ConsumerWidget {
     final info = ref.watch(_packageInfoProvider).value;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionTitle(tr.application),
-      AppCard(child: _ReadOnly(label: tr.version, value: info == null ? '…' : '${info.version} (${info.buildNumber})')),
+      RowsCard(children: [
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          leading: Icon(LucideIcons.graduationCap, color: context.colors.brandText),
+          title: Text(tr.tutoReplay, style: TextStyle(fontWeight: FontWeight.w600, color: context.colors.text)),
+          subtitle: Text(tr.tutoReplaySub, style: TextStyle(color: context.colors.textMuted, fontSize: 13.5)),
+          trailing: Icon(LucideIcons.chevronRight, color: context.colors.textMuted),
+          onTap: () {
+            ref.read(onboardingProvider.notifier).replay();
+            context.go('/');
+            context.push('/welcome');
+          },
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: _ReadOnly(label: tr.version, value: info == null ? '…' : '${info.version} (${info.buildNumber})'),
+        ),
+      ]),
       if (kDebugMode) ...[
         const SizedBox(height: 10),
         AppCard(

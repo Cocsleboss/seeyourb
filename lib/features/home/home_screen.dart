@@ -26,6 +26,7 @@ import 'agenda_calendar.dart';
 import 'to_fix.dart';
 import '../friends/add_friend_sheet.dart';
 import 'feed_section.dart';
+import '../onboarding/home_tour.dart';
 import '../../ads/ads.dart';
 import '../../core/i18n.dart';
 
@@ -149,6 +150,7 @@ class HomeScreen extends ConsumerWidget {
 
     return AppScaffold(
       fab: FloatingActionButton(
+        key: HomeTourKeys.fab,
         onPressed: () => context.push(switch (section) {
           HomeSection.agenda => '/rdv/new',
           HomeSection.friends => '/rdv/new?vis=contacts',
@@ -161,13 +163,15 @@ class HomeScreen extends ConsumerWidget {
         elevation: 6,
         child: const Icon(LucideIcons.plus, size: 30),
       ),
-      body: SafeArea(
-        bottom: false,
-        child: switch (section) {
-          HomeSection.agenda => _Agenda(top: top),
-          HomeSection.friends => FeedSection(scope: 'contacts', top: top),
-          HomeSection.explore => FeedSection(scope: 'public', top: top),
-        },
+      body: HomeOnboarding(
+        child: SafeArea(
+          bottom: false,
+          child: switch (section) {
+            HomeSection.agenda => _Agenda(top: top),
+            HomeSection.friends => FeedSection(scope: 'contacts', top: top),
+            HomeSection.explore => FeedSection(scope: 'public', top: top),
+          },
+        ),
       ),
     );
   }
@@ -298,7 +302,9 @@ class _Agenda extends ConsumerWidget {
       ]);
     }
 
+    // Not lazy: the tutorial lights sections that may be below the fold.
     return PageList(
+      lazy: false,
       onRefresh: refresh,
       bottomPadding: 100,
       children: [
@@ -325,9 +331,14 @@ class _Agenda extends ConsumerWidget {
             padding: EdgeInsets.only(top: 16),
             child: SkeletonList(rows: 5),
           )
-        else if (contacts.requireValue.isEmpty)
+        else if (contacts.requireValue.isEmpty &&
+            (planned.value ?? const <Rendezvous>[]).isEmpty)
           const _Welcome()
-        else
+        else if (contacts.requireValue.isEmpty) ...[
+          // No contacts yet but events (joined from an invitation): show them.
+          ..._dashboard(context, ref, const [], planned),
+          const _Welcome(),
+        ] else
           ..._dashboard(context, ref, contacts.requireValue, planned),
       ],
     );
@@ -419,6 +430,7 @@ class _Agenda extends ConsumerWidget {
         ),
     ];
 
+    final noContacts = contacts.isEmpty;
     return [
       // 4. Birthdays today
       for (final b in bdaysToday)
@@ -429,7 +441,7 @@ class _Agenda extends ConsumerWidget {
 
       // 5. Counters
       const SizedBox(height: 20),
-      _StatsStrip(
+      if (!noContacts) _StatsStrip(
         stats: [
           _Stat(
             icon: LucideIcons.users,
@@ -471,8 +483,10 @@ class _Agenda extends ConsumerWidget {
 
       // 7. Keep in touch: people to see regularly (frequency), nothing planned yet.
       // Deliberately explained: these are reminders, not events.
+      if (!noContacts) ...[
       SectionTitle(
         tr.toReconnect,
+        key: HomeTourKeys.reconnect,
         count: keepHidden && due.isNotEmpty ? due.length : null,
         collapsed: keepHidden,
         onToggle: () => ref.read(homeCollapsedProvider.notifier).toggle('keep'),
@@ -552,7 +566,11 @@ class _Agenda extends ConsumerWidget {
             ),
           )
         else
-          RowsCard(children: [for (final x in due.take(_maxDue)) _DueRow(x)]),
+          RowsCard(children: [
+            for (final (i, x) in due.take(_maxDue).indexed)
+              _DueRow(x, planKey: i == 0 ? HomeTourKeys.plan : null),
+          ]),
+      ],
       ],
 
       // 8. Birthdays this week
@@ -590,6 +608,7 @@ class _Agenda extends ConsumerWidget {
       // 9. Next rendezvous, with the week / month calendar
       SectionTitle(
         tr.nextRdvs,
+        key: HomeTourKeys.agenda,
         count: upcomingHidden && (upcoming.length + toFixAll.length) > 0
             ? upcoming.length + toFixAll.length
             : null,
@@ -998,8 +1017,11 @@ class _BirthdayCard extends StatelessWidget {
 
 /// A row of "À recontacter" with its three actions.
 class _DueRow extends ConsumerWidget {
-  const _DueRow(this.contact);
+  const _DueRow(this.contact, {this.planKey});
   final Contact contact;
+
+  /// Lit by the tutorial (first row only).
+  final GlobalKey? planKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1019,6 +1041,7 @@ class _DueRow extends ConsumerWidget {
                     flex: 4,
                     child: AppButton(
                       tr.plan,
+                      key: planKey,
                       icon: icons ? LucideIcons.calendarPlus : null,
                       size: ButtonSize.sm,
                       full: true,

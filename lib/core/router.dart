@@ -20,6 +20,7 @@ import '../features/history/calendar.dart';
 import '../features/history/history_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/misc/fallback_screens.dart';
+import '../features/onboarding/welcome_screen.dart';
 import '../features/profile/public_profile_settings_screen.dart';
 import '../features/profile/user_profile_screen.dart';
 import '../features/rdv/rdv_detail_screen.dart';
@@ -84,6 +85,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/complete-profile', builder: (_, _) => const CompleteProfileScreen()),
       GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
       GoRoute(path: '/banned', builder: (_, _) => const BannedScreen()),
+      // First launch: the intro pages (see features/onboarding).
+      GoRoute(path: '/welcome', pageBuilder: (_, s) => page(s, const WelcomeScreen())),
       StatefulShellRoute.indexedStack(
         // One outer Scaffold: the four tabs' own Scaffolds become nested, so a
         // toast is shown once (it was shown in every tab kept alive, which

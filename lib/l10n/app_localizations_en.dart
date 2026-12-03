@@ -3655,4 +3655,121 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shareEventFriendsHint =>
       'The link opens for your SeeU friends (“Friends” event).';
+
+  @override
+  String get tutoSkip => 'Skip';
+
+  @override
+  String get tutoNext => 'Next';
+
+  @override
+  String get tutoGotIt => 'Let\'s go';
+
+  @override
+  String get tutoLater => 'Later';
+
+  @override
+  String get welcome1Title => 'Never lose touch with the people who matter';
+
+  @override
+  String get welcome1Body =>
+      'For each person, choose how often you\'d like to see them: every week, every month, twice a year…';
+
+  @override
+  String get welcome2Title => 'SeeU gives you a nudge';
+
+  @override
+  String get welcome2Body =>
+      'When it\'s time to see someone, they show up on Home. Plan a meetup, or tap “Seen”: the counter starts over.';
+
+  @override
+  String get welcome3Title => 'Start with your people';
+
+  @override
+  String get welcome3Body =>
+      'Pick the people you want to keep seeing from your phone. Nothing is added without your OK.';
+
+  @override
+  String get welcomeDueToday => 'Time to meet';
+
+  @override
+  String get welcomeImport => 'Import my contacts';
+
+  @override
+  String get welcomeAddByHand => 'Add someone manually';
+
+  @override
+  String get tutoHomeReconnect =>
+      'People it\'s time to see again, based on the rhythm you chose for each. You also get a notification.';
+
+  @override
+  String get tutoHomePlanTitle => 'Plan, or “Seen”';
+
+  @override
+  String get tutoHomePlan =>
+      'Suggest a meetup, or note that you\'ve met: the counter starts over. Not now? Snooze.';
+
+  @override
+  String get tutoHomeAgenda =>
+      'The ones you organize and the ones you\'re invited to, all in one place.';
+
+  @override
+  String get tutoHomeFab =>
+      'A meetup with anyone you like. Then invite by link, even people who don\'t have SeeU.';
+
+  @override
+  String get tutoInvitedTitle => 'Welcome to SeeU 👋';
+
+  @override
+  String get tutoInvitedBody =>
+      'Your event is in your agenda, right here on Home. SeeU also helps you keep in touch: choose how often to see the people you care about, and the app nudges you when it\'s time.';
+
+  @override
+  String get tutoJoinWelcome =>
+      'Welcome to SeeU 👋 Just answer the invitation below: that\'s all you need to get started.';
+
+  @override
+  String get tutoGuestRsvpTitle => 'Your answer';
+
+  @override
+  String get tutoGuestRsvp =>
+      'You can change your mind at any time, the organizer is told.';
+
+  @override
+  String get tutoGuestPollTitle => 'When you\'re free';
+
+  @override
+  String get tutoGuestPoll =>
+      'Tick the timeslots that work for you. The organizer will pick the date from the answers.';
+
+  @override
+  String get tutoGuestChatTitle => 'The chat';
+
+  @override
+  String get tutoGuestChat => 'Talk with the other participants here.';
+
+  @override
+  String get tutoGuestPhotosTitle => 'Photos';
+
+  @override
+  String get tutoGuestPhotos =>
+      'After the event, share your photos with everyone here.';
+
+  @override
+  String get tutoRdvForm =>
+      'Choose who and when, everything else is optional. No date yet? Suggest several timeslots and let everyone vote.';
+
+  @override
+  String get tutoImportPick =>
+      'Only tick the people you want to see regularly, not your whole address book.';
+
+  @override
+  String get tutoImportReview =>
+      'Choose how often to see this person: SeeU will nudge you. No frequency, no reminder.';
+
+  @override
+  String get tutoReplay => 'Replay the tutorial';
+
+  @override
+  String get tutoReplaySub => 'The intro screens and the first tips.';
 }

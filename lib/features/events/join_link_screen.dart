@@ -17,6 +17,7 @@ import '../../ui/feedback.dart';
 import '../../ui/kit.dart';
 import '../../ui/scaffold.dart';
 import '../misc/fallback_screens.dart';
+import '../onboarding/onboarding_state.dart';
 import 'event_widgets.dart';
 
 final eventByLinkProvider = FutureProvider.autoDispose.family<LinkedEvent?, String>((ref, token) => ref.watch(apiProvider).eventByLink(token));
@@ -61,6 +62,14 @@ class _Body extends ConsumerStatefulWidget {
 class _BodyState extends ConsumerState<_Body> {
   Rsvp? _busy;
 
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      if (!widget.event.isMine) ref.read(onboardingProvider.notifier).arrivedByInvite();
+    });
+  }
+
   Future<void> _join(Rsvp answer) async {
     setState(() => _busy = answer);
     final id = await guard(() => ref.read(apiProvider).joinByLink(widget.token, answer),
@@ -77,10 +86,16 @@ class _BodyState extends ConsumerState<_Body> {
     final c = context.colors;
     final e = widget.event;
     final cancelled = e.status == RdvStatus.annule;
+    // A brand-new account: say hello, and keep the "invited" tutorial for later.
+    final newcomer = ref.watch(onboardingProvider.select((s) => s.shows(Tip.intro)));
     return PageList(
       onRefresh: () => ref.refresh(eventByLinkProvider(widget.token).future),
       children: [
         const SizedBox(height: 8),
+        if (newcomer && !e.isMine) ...[
+          Text(tr.tutoJoinWelcome, style: TextStyle(fontSize: 15.5, color: c.text, height: 1.4, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 12),
+        ],
         InfoBox(
           tone: Tone.brand,
           child: Row(children: [

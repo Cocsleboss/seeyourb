@@ -25,6 +25,8 @@ import '../../maps/place_field.dart';
 import '../events/event_widgets.dart';
 import '../home/to_fix.dart';
 import '../misc/fallback_screens.dart';
+import '../onboarding/onboarding_state.dart';
+import '../onboarding/tip_card.dart';
 
 const maxSlots = 10;
 
@@ -206,6 +208,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
     if (_editing) {
       context.pop();
     } else {
+      ref.read(onboardingProvider.notifier).markDone(Tip.rdvForm);
       final alone = _visibility == EventVisibility.private && _selected.isEmpty;
       context.pushReplacement(alone ? '/rdv/$id?share=1' : '/rdv/$id');
     }
@@ -235,6 +238,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: PageList(children: [
+          if (!_editing) TipCard(tip: Tip.rdvForm, text: tr.tutoRdvForm, padding: EdgeInsets.only(top: 8, bottom: 4)),
           // 0. Who can see it
           if (_organizer)
             LabeledField(

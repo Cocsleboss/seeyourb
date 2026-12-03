@@ -18,6 +18,8 @@ import '../../ui/kit.dart';
 import '../../ui/pickers.dart';
 import '../../ui/scaffold.dart';
 import '../../core/i18n.dart';
+import '../onboarding/onboarding_state.dart';
+import '../onboarding/tip_card.dart';
 
 enum _Step { source, review, confirm }
 
@@ -207,7 +209,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if (n == null) return;
     showToast(tr.nImported(n));
     refreshData(ref);
-    context.go('/contacts');
+    // Still discovering the app: Home, where its short tour starts.
+    context.go(ref.read(onboardingProvider).shows(Tip.home) ? '/' : '/contacts');
   }
 
   /* ------------------------------- build ------------------------------- */
@@ -302,6 +305,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final list = _phoneBook!.where((x) => matchesAny([x.name, x.phone, x.email], _q.text)).toList();
     final allPicked = list.isNotEmpty && list.every((x) => _picked.contains(x.key));
     return Column(children: [
+      TipCard(tip: Tip.importPick, text: tr.tutoImportPick, padding: const EdgeInsets.fromLTRB(16, 12, 16, 0)),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
         child: SearchField(controller: _q, hint: tr.searchEllipsis, onChanged: (_) => setState(() {})),
@@ -374,6 +378,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         ]),
       ),
       const SizedBox(height: 18),
+      TipCard(tip: Tip.importReview, text: tr.tutoImportReview),
       LabeledField(
         label: tr.frequency,
         error: _current.value < 1 ? tr.frequencyMin : null,

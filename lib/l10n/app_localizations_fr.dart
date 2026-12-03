@@ -3737,4 +3737,122 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get shareEventFriendsHint =>
       'Le lien s\'ouvre pour vos amis SeeU (événement « Entre amis »).';
+
+  @override
+  String get tutoSkip => 'Passer';
+
+  @override
+  String get tutoNext => 'Suivant';
+
+  @override
+  String get tutoGotIt => 'C\'est parti';
+
+  @override
+  String get tutoLater => 'Plus tard';
+
+  @override
+  String get welcome1Title => 'Ne perdez plus de vue ceux qui comptent';
+
+  @override
+  String get welcome1Body =>
+      'Pour chaque proche, choisissez à quel rythme vous aimeriez le revoir : chaque semaine, chaque mois, deux fois par an…';
+
+  @override
+  String get welcome2Title => 'SeeU vous fait signe';
+
+  @override
+  String get welcome2Body =>
+      'Quand il est temps de revoir quelqu\'un, il apparaît sur l\'accueil. Planifiez un rendez-vous, ou notez « Vu » : le compteur repart à zéro.';
+
+  @override
+  String get welcome3Title => 'Commencez par vos proches';
+
+  @override
+  String get welcome3Body =>
+      'Choisissez dans votre téléphone les personnes que vous voulez revoir. Rien n\'est ajouté sans votre accord.';
+
+  @override
+  String get welcomeDueToday => 'À revoir';
+
+  @override
+  String get welcomeImport => 'Importer mes contacts';
+
+  @override
+  String get welcomeAddByHand => 'Ajouter quelqu\'un à la main';
+
+  @override
+  String get tutoHomeReconnect =>
+      'Les personnes qu\'il est temps de revoir, selon le rythme choisi pour chacune. Vous êtes aussi prévenu par notification.';
+
+  @override
+  String get tutoHomePlanTitle => 'Planifier, ou « Vu »';
+
+  @override
+  String get tutoHomePlan =>
+      'Proposez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro. Pas le moment ? Reportez.';
+
+  @override
+  String get tutoHomeAgenda =>
+      'Ceux que vous organisez et ceux où l\'on vous invite, tous au même endroit.';
+
+  @override
+  String get tutoHomeFab =>
+      'Un rendez-vous avec qui vous voulez. Invitez ensuite par lien, même quelqu\'un qui n\'a pas SeeU.';
+
+  @override
+  String get tutoInvitedTitle => 'Bienvenue sur SeeU 👋';
+
+  @override
+  String get tutoInvitedBody =>
+      'Votre rendez-vous est dans votre agenda, ici sur l\'accueil. SeeU vous aide aussi à ne perdre personne de vue : choisissez à quel rythme revoir vos proches, l\'app vous fait signe le moment venu.';
+
+  @override
+  String get tutoJoinWelcome =>
+      'Bienvenue sur SeeU 👋 Répondez à l\'invitation ci-dessous : c\'est tout ce qu\'il faut pour commencer.';
+
+  @override
+  String get tutoGuestRsvpTitle => 'Votre réponse';
+
+  @override
+  String get tutoGuestRsvp =>
+      'Vous pouvez changer d\'avis à tout moment, l\'organisateur est prévenu.';
+
+  @override
+  String get tutoGuestPollTitle => 'Vos disponibilités';
+
+  @override
+  String get tutoGuestPoll =>
+      'Cochez les créneaux qui vous conviennent. L\'organisateur fixera la date selon les réponses.';
+
+  @override
+  String get tutoGuestChatTitle => 'La discussion';
+
+  @override
+  String get tutoGuestChat => 'Échangez ici avec les autres participants.';
+
+  @override
+  String get tutoGuestPhotosTitle => 'Les photos';
+
+  @override
+  String get tutoGuestPhotos =>
+      'Après le rendez-vous, partagez vos photos avec tout le monde ici.';
+
+  @override
+  String get tutoRdvForm =>
+      'Choisissez avec qui et quand, le reste est facultatif. Pas encore de date ? Proposez plusieurs créneaux et laissez chacun voter.';
+
+  @override
+  String get tutoImportPick =>
+      'Cochez seulement les personnes que vous voulez revoir régulièrement, pas tout votre répertoire.';
+
+  @override
+  String get tutoImportReview =>
+      'Choisissez à quel rythme revoir cette personne : SeeU vous fera signe. Sans fréquence, pas de rappel.';
+
+  @override
+  String get tutoReplay => 'Revoir le tutoriel';
+
+  @override
+  String get tutoReplaySub =>
+      'Les écrans de présentation et les conseils de départ.';
 }

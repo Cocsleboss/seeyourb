@@ -5941,6 +5941,210 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le lien s\'ouvre pour vos amis SeeU (événement « Entre amis »).'**
   String get shareEventFriendsHint;
+
+  /// No description provided for @tutoSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get tutoSkip;
+
+  /// No description provided for @tutoNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get tutoNext;
+
+  /// No description provided for @tutoGotIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est parti'**
+  String get tutoGotIt;
+
+  /// No description provided for @tutoLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get tutoLater;
+
+  /// No description provided for @welcome1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne perdez plus de vue ceux qui comptent'**
+  String get welcome1Title;
+
+  /// No description provided for @welcome1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour chaque proche, choisissez à quel rythme vous aimeriez le revoir : chaque semaine, chaque mois, deux fois par an…'**
+  String get welcome1Body;
+
+  /// No description provided for @welcome2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'SeeU vous fait signe'**
+  String get welcome2Title;
+
+  /// No description provided for @welcome2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand il est temps de revoir quelqu\'un, il apparaît sur l\'accueil. Planifiez un rendez-vous, ou notez « Vu » : le compteur repart à zéro.'**
+  String get welcome2Body;
+
+  /// No description provided for @welcome3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencez par vos proches'**
+  String get welcome3Title;
+
+  /// No description provided for @welcome3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez dans votre téléphone les personnes que vous voulez revoir. Rien n\'est ajouté sans votre accord.'**
+  String get welcome3Body;
+
+  /// No description provided for @welcomeDueToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'À revoir'**
+  String get welcomeDueToday;
+
+  /// No description provided for @welcomeImport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer mes contacts'**
+  String get welcomeImport;
+
+  /// No description provided for @welcomeAddByHand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter quelqu\'un à la main'**
+  String get welcomeAddByHand;
+
+  /// No description provided for @tutoHomeReconnect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les personnes qu\'il est temps de revoir, selon le rythme choisi pour chacune. Vous êtes aussi prévenu par notification.'**
+  String get tutoHomeReconnect;
+
+  /// No description provided for @tutoHomePlanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifier, ou « Vu »'**
+  String get tutoHomePlanTitle;
+
+  /// No description provided for @tutoHomePlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro. Pas le moment ? Reportez.'**
+  String get tutoHomePlan;
+
+  /// No description provided for @tutoHomeAgenda.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ceux que vous organisez et ceux où l\'on vous invite, tous au même endroit.'**
+  String get tutoHomeAgenda;
+
+  /// No description provided for @tutoHomeFab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un rendez-vous avec qui vous voulez. Invitez ensuite par lien, même quelqu\'un qui n\'a pas SeeU.'**
+  String get tutoHomeFab;
+
+  /// No description provided for @tutoInvitedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue sur SeeU 👋'**
+  String get tutoInvitedTitle;
+
+  /// No description provided for @tutoInvitedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre rendez-vous est dans votre agenda, ici sur l\'accueil. SeeU vous aide aussi à ne perdre personne de vue : choisissez à quel rythme revoir vos proches, l\'app vous fait signe le moment venu.'**
+  String get tutoInvitedBody;
+
+  /// No description provided for @tutoJoinWelcome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue sur SeeU 👋 Répondez à l\'invitation ci-dessous : c\'est tout ce qu\'il faut pour commencer.'**
+  String get tutoJoinWelcome;
+
+  /// No description provided for @tutoGuestRsvpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse'**
+  String get tutoGuestRsvpTitle;
+
+  /// No description provided for @tutoGuestRsvp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez changer d\'avis à tout moment, l\'organisateur est prévenu.'**
+  String get tutoGuestRsvp;
+
+  /// No description provided for @tutoGuestPollTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos disponibilités'**
+  String get tutoGuestPollTitle;
+
+  /// No description provided for @tutoGuestPoll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez les créneaux qui vous conviennent. L\'organisateur fixera la date selon les réponses.'**
+  String get tutoGuestPoll;
+
+  /// No description provided for @tutoGuestChatTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La discussion'**
+  String get tutoGuestChatTitle;
+
+  /// No description provided for @tutoGuestChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échangez ici avec les autres participants.'**
+  String get tutoGuestChat;
+
+  /// No description provided for @tutoGuestPhotosTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les photos'**
+  String get tutoGuestPhotosTitle;
+
+  /// No description provided for @tutoGuestPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après le rendez-vous, partagez vos photos avec tout le monde ici.'**
+  String get tutoGuestPhotos;
+
+  /// No description provided for @tutoRdvForm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez avec qui et quand, le reste est facultatif. Pas encore de date ? Proposez plusieurs créneaux et laissez chacun voter.'**
+  String get tutoRdvForm;
+
+  /// No description provided for @tutoImportPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez seulement les personnes que vous voulez revoir régulièrement, pas tout votre répertoire.'**
+  String get tutoImportPick;
+
+  /// No description provided for @tutoImportReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez à quel rythme revoir cette personne : SeeU vous fera signe. Sans fréquence, pas de rappel.'**
+  String get tutoImportReview;
+
+  /// No description provided for @tutoReplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revoir le tutoriel'**
+  String get tutoReplay;
+
+  /// No description provided for @tutoReplaySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les écrans de présentation et les conseils de départ.'**
+  String get tutoReplaySub;
 }
 
 class _AppLocalizationsDelegate

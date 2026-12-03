@@ -131,6 +131,25 @@ Les erreurs s'affichent dans un encart rouge sous le formulaire, en français cl
 
 Un compte sans nom d'utilisateur (créé par lien magique, par exemple) ne peut pas entrer dans l'app. À la place de n'importe quel écran, il voit « Complétez votre profil » : nom d'utilisateur (pré-rempli avec une suggestion tirée du prénom ou de l'email), nom affiché, date de naissance facultative, bouton « Continuer ». En bas : « Connecté avec… » et un lien pour se déconnecter.
 
+### 4.2 bis Tutoriel de départ
+
+Court, jamais bloquant : chaque étape s'affiche une seule fois (par compte, sur ce téléphone) et se passe d'un geste. Deux parcours selon la façon d'arriver.
+
+**Arrivé de nulle part (découverte).**
+
+1. Trois écrans de présentation, en plein écran, avec « Passer » en haut à droite (qui coupe tout le tutoriel) : l'idée (un rythme par personne), le rappel (« Planifier » ou « Vu », le compteur repart à zéro), puis « Commencez par vos proches » avec trois choix : « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ».
+2. Dans l'import, deux conseils refermables : ne cocher que les personnes à revoir (pas tout le répertoire), puis choisir un rythme (sans fréquence, pas de rappel). Une fois l'import fini, retour à l'accueil.
+3. Dès qu'il y a des contacts, une visite de l'accueil en 4 bulles (l'écran s'assombrit, l'élément expliqué reste éclairé) : « Garder le contact », le bouton « Planifier » / « Vu », « Prochains rendez-vous », le bouton +. « Passer » arrête la visite, un tap n'importe où passe à la suivante.
+4. Au premier « Nouveau rendez-vous », un conseil en haut du formulaire : avec qui et quand suffisent, plusieurs créneaux possibles.
+
+**Arrivé par un lien d'invitation à un rendez-vous.** Le rendez-vous passe d'abord, sans écrans de présentation.
+
+1. Sur la page d'invitation, une phrase d'accueil : il suffit de répondre pour commencer.
+2. Sur la fiche du rendez-vous (première fois invité), une visite en bulles de ce qui existe : la réponse (modifiable), les disponibilités si la date se vote, la discussion, les photos.
+3. En revenant à l'accueil, un seul panneau bas présente SeeU (le rendez-vous est dans l'agenda, et l'app sert aussi à garder le contact) avec « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ». Sans contacts, l'accueil montre quand même ses rendez-vous.
+
+Un compte qui a déjà des contacts au premier lancement (réinstallation, autre téléphone) ne voit rien. **Réglages → Application → Revoir le tutoriel** remet tout à zéro et relance les écrans de présentation.
+
 ### 4.3 Accueil
 
 C'est le tableau de bord. De haut en bas :
