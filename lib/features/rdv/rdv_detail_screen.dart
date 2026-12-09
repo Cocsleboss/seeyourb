@@ -218,12 +218,13 @@ class _BodyState extends ConsumerState<_Body> {
         const SizedBox(height: 8),
         // 0. Invitation from a friend: my answer (à confirmer / accepter / refuser)
         // (events voting on timeslots: the answer comes from the availability, below)
-        if (rdv.rsvp != null && !rdv.slotsOpen) ...[CoachTarget(tip: Tip.eventRsvp, radius: Radii.card, padding: 4, child: _RsvpCard(rdv: rdv, event: event)), const SizedBox(height: 16)],
+        if (rdv.rsvp != null && !rdv.slotsOpen) ...[CoachTarget(tip: Tip.eventRsvp, action: true, radius: Radii.card, padding: 4, child: _RsvpCard(rdv: rdv, event: event)), const SizedBox(height: 16)],
 
         // 1. Amber "did it happen?" banner
         if (rdv.needsConfirmation() && !rdv.slotsOpen) ...[
           CoachTarget(
             tip: Tip.eventDidItHappen,
+            action: true,
             radius: Radii.card,
             padding: 4,
             child: AppCard(

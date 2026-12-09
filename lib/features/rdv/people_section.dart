@@ -116,6 +116,7 @@ class _PeopleSectionState extends ConsumerState<PeopleSection> {
         const SizedBox(height: 10),
         CoachTarget(
           tip: Tip.eventPeople,
+          action: true,
           child: Row(children: [
           Expanded(
             child: AppButton(tr.addPeople,

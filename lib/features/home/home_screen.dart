@@ -160,6 +160,7 @@ class HomeScreen extends ConsumerWidget {
     return AppScaffold(
       fab: CoachTarget(
         tip: Tip.homeFab,
+        action: true,
         circle: true,
         child: FloatingActionButton(
         onPressed: () => context.push(switch (section) {
@@ -327,7 +328,7 @@ class _Agenda extends ConsumerWidget {
           for (final (n, i) in invites.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: n == 0 ? CoachTarget(tip: Tip.homeInvite, radius: Radii.card, child: InviteCard(invite: i)) : InviteCard(invite: i),
+              child: n == 0 ? CoachTarget(tip: Tip.homeInvite, action: true, radius: Radii.card, child: InviteCard(invite: i)) : InviteCard(invite: i),
             ),
         ],
         if (contacts.hasError && !contacts.hasValue)
@@ -448,7 +449,7 @@ class _Agenda extends ConsumerWidget {
       for (final b in bdaysToday)
         Padding(
           padding: const EdgeInsets.only(top: 16),
-          child: CoachTarget(tip: Tip.homeBirthday, radius: Radii.card, child: _BirthdayCard(b)),
+          child: CoachTarget(tip: Tip.homeBirthday, action: true, radius: Radii.card, child: _BirthdayCard(b)),
         ),
 
       // 5. Counters
@@ -486,6 +487,7 @@ class _Agenda extends ConsumerWidget {
             for (final (i, r) in toConfirm.indexed)
               CoachTarget(
                 tip: Tip.homeToConfirm,
+                action: true,
                 enabled: i == 0,
                 radius: 12,
                 padding: 2,
@@ -585,7 +587,7 @@ class _Agenda extends ConsumerWidget {
         else
           RowsCard(children: [
             for (final (i, x) in due.take(_maxDue).indexed)
-              CoachTarget(tip: Tip.homeDue, enabled: i == 0, radius: 12, padding: 2, child: _DueRow(x)),
+              CoachTarget(tip: Tip.homeDue, action: true, enabled: i == 0, radius: 12, padding: 2, child: _DueRow(x)),
           ]),
       ],
       ],

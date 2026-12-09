@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/i18n.dart';
@@ -103,8 +104,9 @@ class CoachReg {
   final _CoachTargetState _state;
   ModalRoute<dynamic>? route;
 
-  /// Auto mode bookkeeping (in polling ticks): since when it's on screen,
-  /// uncovered, and still.
+  /// Auto mode bookkeeping (in polling ticks): when it appeared, since when
+  /// it's on screen, uncovered, and still.
+  int registeredAt = 0;
   int? visibleSince;
   int? stillSince;
   Rect? lastRect;
@@ -174,10 +176,16 @@ class CoachController {
   static const _stillTicks = 2;
   static const _gapTicks = 4;
 
+  /// Elements already on the page at the last bubble wait ~30 s more, even if
+  /// they left the screen meanwhile (scrolled away, under a sheet): coming
+  /// back to a page right away isn't a new visit.
+  static const _visitTicks = 86;
+
   OnboardingState get _ob => _ref.read(onboardingProvider);
 
   void _register(CoachReg r) {
     if (_regs.contains(r)) return;
+    r.registeredAt = _tickNo;
     _regs.add(r);
     _sync();
   }
@@ -267,7 +275,10 @@ class CoachController {
       // Once per visit: elements already there when the last bubble showed wait
       // for the next time they come on screen.
       if (_lastShown != null && r.visibleSince! <= _lastShown!) continue;
-      if (_lastClosed != null && now - _lastClosed! < _gapTicks) continue;
+      if (_lastClosed != null && now - _lastClosed! < (r.registeredAt <= _lastShown! ? _visitTicks : _gapTicks)) continue;
+      // The "?" itself: once something else was explained (not as the very
+      // first bubble, e.g. over an invitation's answer still below the fold).
+      if (r.tip == Tip.help && !ob.done.any((t) => t != Tip.intro && t != Tip.help)) continue;
       // An element to tap first (e.g. "add your first contact"), then top to bottom.
       final before = best == null ||
           (r.widget.action && !best.widget.action) ||
@@ -391,6 +402,9 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
 
   _Tour get tour => widget.tour;
 
+  GoRouter? _router;
+  String? _location;
+
   @override
   void initState() {
     super.initState();
@@ -400,7 +414,25 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Another page opened under the bubble (a notification, a redirect): close.
+    final router = GoRouter.maybeOf(context);
+    if (router != _router) {
+      _router?.routerDelegate.removeListener(_onRoute);
+      _router = router?..routerDelegate.addListener(_onRoute);
+      _location = router?.routerDelegate.currentConfiguration.uri.toString();
+    }
+  }
+
+  void _onRoute() {
+    final now = _router?.routerDelegate.currentConfiguration.uri.toString();
+    if (now != _location) tour.close(finished: false);
+  }
+
+  @override
   void dispose() {
+    _router?.routerDelegate.removeListener(_onRoute);
     tour.index.removeListener(_onStep);
     _ticker.dispose();
     super.dispose();

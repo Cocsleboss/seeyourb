@@ -602,7 +602,7 @@ void main() {
     expect(find.byType(ContactFormScreen), findsOneWidget);
   });
 
-  testWidgets('tutorial: one bubble per visit on Home; the next ones wait for the next visit', (tester) async {
+  testWidgets('tutorial: one bubble per visit; scrolling away and back is not a new visit', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
@@ -610,14 +610,34 @@ void main() {
     await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(done: {Tip.intro})));
     await settle(tester, 20);
     final first = coach(tester).debugBubble;
-    expect(first, isNotNull);
-    // The topmost first: the "?" of the page.
-    expect(first!.tip, Tip.help);
-    expectHoleOnTarget(tester, pad: 2);
-    await tester.tap(find.text(tr.tutoGotIt));
-    await settle(tester, 30);
+    // What asks for an answer comes first (not the "?", never the very first).
+    expect(first?.tip, Tip.homeInvite);
+    expectHoleOnTarget(tester);
+    await tester.tap(find.text(tr.tutoSkip));
+    await settle(tester, 6);
+    expect(coach(tester).debugBubble, isNull);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -700));
+    await settle(tester, 8);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 700));
+    await settle(tester, 40);
     expect(coach(tester).debugBubble, isNull);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tutorial: an action bubble lets the tap through to the lit buttons', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: only({Tip.homeDue})));
+    await settle(tester, 20);
+    expect(coach(tester).debugBubble?.tip, Tip.homeDue);
+    expectHoleOnTarget(tester, pad: 2);
+    // "Vu" of the lit row: its sheet opens, the bubble is gone.
+    await tester.tap(find.text(tr.seen).first);
+    await settle(tester, 6);
+    expect(coach(tester).debugBubble, isNull);
+    expect(find.byType(BottomSheet), findsOneWidget);
   });
 
   testWidgets('tutorial: "Plusieurs créneaux" explains the timeslots the first time', (tester) async {

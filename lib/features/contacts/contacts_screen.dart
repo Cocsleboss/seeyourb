@@ -212,6 +212,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                 const SizedBox(height: 10),
                 CoachTarget(
                   tip: Tip.contactsUnlinked,
+                  action: true,
                   radius: Radii.card,
                   padding: 3,
                   child: RowsCard(children: [for (final f in unlinkedShown) FriendToContactCard(key: ValueKey(f.userId), friend: f)]),
@@ -226,7 +227,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (received.isNotEmpty) ...[
                   SectionTitle(tr.friendRequestsReceived),
-                  CoachTarget(tip: Tip.contactsRequest, radius: Radii.card, padding: 3, child: RowsCard(children: [
+                  CoachTarget(tip: Tip.contactsRequest, action: true, radius: Radii.card, padding: 3, child: RowsCard(children: [
                     for (final f in received)
                       _PersonRow(
                         userId: f.userId,

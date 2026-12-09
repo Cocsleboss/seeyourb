@@ -319,6 +319,7 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
 
           CoachTarget(
             tip: Tip.contactFormFrequency,
+            action: true,
             trim: const EdgeInsets.only(bottom: 16),
             child: LabeledField(
             label: tr.frequency,

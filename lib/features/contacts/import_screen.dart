@@ -335,7 +335,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
               title: Text(x.name, style: TextStyle(fontWeight: FontWeight.w500, color: c.text)),
               subtitle: (x.phone ?? x.email) == null ? null : Text((x.phone ?? x.email)!, style: TextStyle(color: c.textMuted, fontSize: 13)),
             );
-            return i == 0 ? CoachTarget(tip: Tip.importPick, radius: 12, padding: 0, child: tile) : tile;
+            return i == 0 ? CoachTarget(tip: Tip.importPick, action: true, radius: 12, padding: 0, child: tile) : tile;
           },
         ),
       ),
@@ -381,6 +381,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       const SizedBox(height: 18),
       CoachTarget(
         tip: Tip.importFrequency,
+        action: true,
         trim: const EdgeInsets.only(bottom: 16),
         child: LabeledField(
         label: tr.frequency,

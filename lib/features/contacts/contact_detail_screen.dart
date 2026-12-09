@@ -153,6 +153,7 @@ class _Body extends ConsumerWidget {
         // 2. Follow-up card
         CoachTarget(
           tip: Tip.contactFollowUp,
+          action: true,
           radius: Radii.card,
           padding: 3,
           child: AppCard(
@@ -186,6 +187,7 @@ class _Body extends ConsumerWidget {
         // 3. Actions
         CoachTarget(
           tip: Tip.contactActions,
+          action: true,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         AppButton(tr.planRdv,
             icon: LucideIcons.calendarPlus, size: ButtonSize.lg, full: true, onPressed: () => context.push('/rdv/new?contact=${contact.id}')),

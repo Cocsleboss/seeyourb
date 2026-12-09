@@ -208,6 +208,7 @@ class _ProfileSectionState extends ConsumerState<_ProfileSection> {
             const SizedBox(height: 10),
             CoachTarget(
               tip: Tip.settingsShare,
+              action: true,
               child: AppButton(tr.shareMyProfile,
                   icon: LucideIcons.share2, variant: ButtonVariant.secondary, full: true, onPressed: () => shareProfile(p.username!, public: p.publicProfile)),
             ),

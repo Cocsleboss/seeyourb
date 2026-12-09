@@ -176,6 +176,7 @@ class _SlotPollState extends ConsumerState<SlotPoll> {
             const SizedBox(height: 10),
             CoachTarget(
               tip: widget.isOrganizer ? Tip.eventPollOrganizer : Tip.eventPollGuest,
+              action: true,
               radius: Radii.card,
               padding: 3,
               child: RowsCard(children: [
