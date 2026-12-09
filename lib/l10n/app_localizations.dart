@@ -5180,18 +5180,6 @@ abstract class AppLocalizations {
   /// **'Je t\'invite à « {title} » sur SeeU : {link}'**
   String shareInviteText(String title, String link);
 
-  /// No description provided for @testAppLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Lien de test (ouvre directement l\'app)'**
-  String get testAppLink;
-
-  /// No description provided for @testAppLinkHelp.
-  ///
-  /// In fr, this message translates to:
-  /// **'En attendant le site web : ce lien seeu:// ouvre SeeU sur ce téléphone, comme le fera la page web.'**
-  String get testAppLinkHelp;
-
   /// No description provided for @linkInvalidTitle.
   ///
   /// In fr, this message translates to:

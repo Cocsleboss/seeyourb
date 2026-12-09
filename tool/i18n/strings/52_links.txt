@@ -14,8 +14,6 @@ disableLinkMessage | Votre lien ne permettra plus de rejoindre l'événement. Le
 disableLinkMessageOrganizer | Tous les liens de l'événement (aussi ceux partagés par les invités) ne permettront plus de le rejoindre. Les personnes déjà inscrites restent. | Every link to this event (also those shared by guests) will stop letting people join. People who already joined stay.
 linkDisabled | Lien désactivé | Link disabled
 shareInviteText | Je t'invite à « {title} » sur SeeU : {link} | You're invited to “{title}” on SeeU: {link}
-testAppLink | Lien de test (ouvre directement l'app) | Test link (opens the app directly)
-testAppLinkHelp | En attendant le site web : ce lien seeu:// ouvre SeeU sur ce téléphone, comme le fera la page web. | Until the website exists: this seeu:// link opens SeeU on this phone, as the web page will.
 linkInvalidTitle | Lien d'invitation invalide | Invalid invitation link
 invitedByLinkOf | {name} vous invite avec un lien | {name} invites you with a link
 imGoing | Je viens | I'm going

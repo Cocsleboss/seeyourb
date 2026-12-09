@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../core/config.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
 import 'kit.dart';
@@ -104,24 +103,4 @@ class _CopyLinkButtonState extends State<CopyLinkButton> with _CopiedState {
       size: widget.size,
       full: true,
       onPressed: () => copy(widget.link));
-}
-
-/// The seeu:// version of a link, to test opening the app before the website
-/// exists (hidden with SHOW_APP_LINKS=false).
-class TestAppLink extends StatelessWidget {
-  const TestAppLink({super.key, required this.link});
-  final String link;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!Config.showAppLinks) return const SizedBox.shrink();
-    final c = context.colors;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Text(tr.testAppLink, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5, color: c.textMuted)),
-      const SizedBox(height: 6),
-      CopyLinkBox(link: link, small: true),
-      const SizedBox(height: 4),
-      Text(tr.testAppLinkHelp, style: TextStyle(color: c.textSubtle, fontSize: 12, height: 1.35)),
-    ]);
-  }
 }

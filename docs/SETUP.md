@@ -33,7 +33,7 @@ The app owns the custom URL scheme **`seeu://`**
 | `seeu://auth-callback` | Sign-up confirmation, magic link, password reset emails: Supabase redirects here after verifying the link, the app exchanges the code for a session (PKCE) | `config/env.json` → `AUTH_REDIRECT`; Supabase → Authentication → URL Configuration (**Site URL** and **Redirect URLs**) |
 | `<WEBSITE_URL>/@<username>` | Profile link, only when the public profile is on ("Copier le lien", "Partager", QR code): the website page, which then opens the app on `seeu://app/@<username>` | `config/env.json` → `WEBSITE_URL` (default `https://see-u-web-site.vercel.app`) |
 | `<WEBSITE_URL>/j/<token>` | Event invitation link (private and "Entre amis" events): anyone holding it can join. The website shows a preview and opens `seeu://app/j/<token>` | same; tokens in `event_links` (migration 0015) |
-| `seeu://app/@<username>`, `seeu://app/j/<token>` | The same pages opened directly in the app (what the website opens; also shown as "test link" in the app while the site doesn't exist, `SHOW_APP_LINKS`) | — |
+| `seeu://app/@<username>`, `seeu://app/j/<token>` | The same pages opened directly in the app (what the website opens) | — |
 | `<WEBSITE_URL>/e/<event id>` | Public event link (public events are hidden in the app for now) | same |
 | `seeu://app/u/<username>`, `seeu://app/friends?q=<username>` | Older share links (still handled) | — |
 | `https://<domain>/@…`, `/j/…`, `/u/…`, `/e/…` | Android App Links (intent filter with `autoVerify`, host from `seeu.linkHost` in `android/gradle.properties`) and iOS Universal Links (Associated Domains, needs the paid account). Verification files: [`deeplinks/`](../deeplinks/README.md), served by the website | `android/gradle.properties`, Xcode capability |
@@ -60,7 +60,7 @@ the sign-up screen with a banner, then opens the profile / event once the accoun
 
 | Name | Contains | Lives in | In git? |
 | --- | --- | --- | --- |
-| `config/env.json` | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public by design), `AUTH_REDIRECT`, `WEBSITE_URL`, `APP_DOWNLOAD_URL`, `SHOW_APP_LINKS` | your machine; template `config/env.example.json` | No |
+| `config/env.json` | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public by design), `AUTH_REDIRECT`, `WEBSITE_URL`, `APP_DOWNLOAD_URL` | your machine; template `config/env.example.json` | No |
 | `android/app/google-services.json` | Firebase Android client config | your machine | No |
 | `ios/Runner/GoogleService-Info.plist` | Firebase iOS client config (the Xcode project references it: needed to build iOS) | your machine | No |
 | Vault `project_url` | Supabase URL, so the DB can call Edge Functions | Supabase → Vault | — |

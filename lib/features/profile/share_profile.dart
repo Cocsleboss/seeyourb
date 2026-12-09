@@ -86,10 +86,6 @@ class ProfileLinkCard extends StatelessWidget {
         const SizedBox(height: 8),
         AppButton(tr.showQrCode,
             icon: LucideIcons.qrCode, variant: ButtonVariant.secondary, size: ButtonSize.sm, full: true, onPressed: () => showProfileQr(context, username)),
-        if (Config.showAppLinks) ...[
-          const SizedBox(height: 14),
-          TestAppLink(link: profileAppLink(username)),
-        ],
       ]),
     );
   }

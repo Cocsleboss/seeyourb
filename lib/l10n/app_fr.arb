@@ -1859,8 +1859,6 @@
       }
     }
   },
-  "testAppLink": "Lien de test (ouvre directement l'app)",
-  "testAppLinkHelp": "En attendant le site web : ce lien seeu:// ouvre SeeU sur ce téléphone, comme le fera la page web.",
   "linkInvalidTitle": "Lien d'invitation invalide",
   "invitedByLinkOf": "{name} vous invite avec un lien",
   "@invitedByLinkOf": {

@@ -260,11 +260,10 @@ void main() {
 
   test('share links: profile and event targets, kept through sign-up', () {
     expect(profileLink('andrea'), allOf(startsWith('https://'), endsWith('/@andrea')));
-    expect(profileAppLink('andrea'), 'seeu://app/@andrea');
     const token = 'Ab3_-Ab3_-Ab3_-Ab3_-Ab3_-Ab3_-Ab3_-Ab3_-xyz';
     expect(eventInviteLink(token), allOf(startsWith('https://'), endsWith('/j/$token')));
-    expect(eventInviteAppLink(token), 'seeu://app/j/$token');
-    final j = LinkTarget.parse(Uri.parse(eventInviteAppLink(token)))!;
+    // What the website opens: the same path on the app's scheme.
+    final j = LinkTarget.parse(Uri.parse('seeu://app/j/$token'))!;
     expect((j.kind, j.location), (LinkKind.eventInvite, '/j/$token'));
     expect(LinkTarget.parse(Uri.parse('https://seeu.app/j/short')), isNull);
     final at = LinkTarget.parse(Uri.parse('https://seeu.app/@Andrea'))!;

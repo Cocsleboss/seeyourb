@@ -30,9 +30,6 @@ import '../profile/share_profile.dart';
 import '../home/push_banner.dart';
 import '../onboarding/onboarding_state.dart';
 import '../../core/i18n.dart';
-import '../../ui/copy_link.dart';
-import '../../core/links.dart';
-import '../../core/config.dart';
 import '../../ads/ads.dart';
 import '../../ui/language.dart';
 import '../../maps/place_field.dart';
@@ -208,11 +205,6 @@ class _ProfileSectionState extends ConsumerState<_ProfileSection> {
             const SizedBox(height: 10),
             AppButton(tr.shareMyProfile,
                 icon: LucideIcons.share2, variant: ButtonVariant.secondary, full: true, onPressed: () => shareProfile(p.username!, public: p.publicProfile)),
-            // seeu:// link to my profile, to test opening the app (also without a public page)
-            if (Config.showAppLinks) ...[
-              const SizedBox(height: 10),
-              TestAppLink(link: profileAppLink(p.username!)),
-            ],
             const SizedBox(height: 10),
             ListTile(
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),

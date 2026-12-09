@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../core/config.dart';
 import '../../core/i18n.dart';
 import '../../core/links.dart';
 import '../../core/theme.dart';
@@ -114,7 +113,6 @@ class _EventLinkBodyState extends ConsumerState<_EventLinkBody> {
       ]);
     }
     final link = eventInviteLink(token);
-    final appLink = eventInviteAppLink(token);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       warning,
       const SizedBox(height: 14),
@@ -131,10 +129,6 @@ class _EventLinkBodyState extends ConsumerState<_EventLinkBody> {
               onPressed: () => SharePlus.instance.share(ShareParams(text: tr.shareInviteText(widget.title, link)))),
         ),
       ]),
-      if (Config.showAppLinks) ...[
-        const SizedBox(height: 16),
-        TestAppLink(link: appLink),
-      ],
       const SizedBox(height: 16),
       Row(children: [
         Expanded(

@@ -3200,13 +3200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get testAppLink => 'Test link (opens the app directly)';
-
-  @override
-  String get testAppLinkHelp =>
-      'Until the website exists: this seeu:// link opens SeeU on this phone, as the web page will.';
-
-  @override
   String get linkInvalidTitle => 'Invalid invitation link';
 
   @override

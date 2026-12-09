@@ -847,8 +847,6 @@
   "disableLinkMessageOrganizer": "Every link to this event (also those shared by guests) will stop letting people join. People who already joined stay.",
   "linkDisabled": "Link disabled",
   "shareInviteText": "You're invited to “{title}” on SeeU: {link}",
-  "testAppLink": "Test link (opens the app directly)",
-  "testAppLinkHelp": "Until the website exists: this seeu:// link opens SeeU on this phone, as the web page will.",
   "linkInvalidTitle": "Invalid invitation link",
   "invitedByLinkOf": "{name} invites you with a link",
   "imGoing": "I'm going",

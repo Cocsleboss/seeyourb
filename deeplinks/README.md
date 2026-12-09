@@ -24,7 +24,6 @@ authentication, no file extension added to the Apple file.
    replace it with the paid team's ID. Then in Xcode → Runner → Signing & Capabilities → **+ Associated Domains**:
    `applinks:<domain>` (needs the paid Apple Developer account; a Personal Team can't sign this capability).
 4. **App**: `WEBSITE_URL` in `config/env.json` = `https://<domain>` (no trailing slash).
-   Optionally `"SHOW_APP_LINKS": false` to hide the `seeu://` test links.
 
 Check: Android `adb shell pm get-app-links com.seeuapp.mobile` (state `verified`);
 iOS: long-press a link in Notes → "Open in SeeU".

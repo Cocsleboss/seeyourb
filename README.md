@@ -133,12 +133,9 @@ Translations: edit `tool/i18n/strings/*.txt`, then
 
 - **App id** is `com.seeuapp.mobile` on both platforms (`app.seeu` and `com.seeuapp.seeu` were already taken on Apple's side).
 - **Share links** (`https://<site>/@<username>`, `https://<site>/j/<token>`) point to the website
-  ([`docs/WEBSITE.md`](docs/WEBSITE.md)), which opens the app on `seeu://app/…`. Until the site exists,
-  the app also shows the `seeu://` test link. With the site's domain: set
+  ([`docs/WEBSITE.md`](docs/WEBSITE.md)), which opens the app on `seeu://app/…`. If the site's domain changes: set
   `WEBSITE_URL` (and `APP_DOWNLOAD_URL`), `seeu.linkHost` in `android/gradle.properties`, the
   Associated Domains capability on iOS, and serve [`deeplinks/.well-known/`](deeplinks/README.md).
-- **Test links**: set `"SHOW_APP_LINKS": false` in `config/env.json` for store builds (hides the
-  `seeu://` test links shown next to the https invitation and profile links).
 - **Android signing**: replace the debug signing config in `android/app/build.gradle.kts`.
 - **Icons**: `flutter test tool/render_icon_test.dart && dart run flutter_launcher_icons`
   regenerates the launcher icons from the logo drawn in `lib/ui/logo.dart`. Afterwards check

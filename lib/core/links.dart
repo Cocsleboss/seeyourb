@@ -17,12 +17,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'config.dart';
 
 String profileLink(String username) => '${Config.websiteUrl}/@${Uri.encodeComponent(username)}';
-String profileAppLink(String username) => '${Config.appLinkBase}/@${Uri.encodeComponent(username)}';
 
 String eventLink(String eventId) => '${Config.websiteUrl}/e/$eventId';
 
 String eventInviteLink(String token) => '${Config.websiteUrl}/j/$token';
-String eventInviteAppLink(String token) => '${Config.appLinkBase}/j/$token';
 
 /// What a shared link points to.
 enum LinkKind { profile, event, eventInvite, friendSearch }

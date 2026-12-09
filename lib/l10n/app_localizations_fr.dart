@@ -3280,13 +3280,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get testAppLink => 'Lien de test (ouvre directement l\'app)';
-
-  @override
-  String get testAppLinkHelp =>
-      'En attendant le site web : ce lien seeu:// ouvre SeeU sur ce téléphone, comme le fera la page web.';
-
-  @override
   String get linkInvalidTitle => 'Lien d\'invitation invalide';
 
   @override
