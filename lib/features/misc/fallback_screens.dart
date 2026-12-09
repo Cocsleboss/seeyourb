@@ -67,6 +67,7 @@ class NotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      help: false,
       title: tr.pageNotFound,
       back: true,
       body: EmptyState(
@@ -88,6 +89,7 @@ class MissingItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
+      help: false,
       title: title,
       back: true,
       body: EmptyState(

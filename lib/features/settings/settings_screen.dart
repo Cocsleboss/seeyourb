@@ -28,6 +28,7 @@ import '../auth/username_field.dart';
 import 'my_avatar.dart';
 import '../profile/share_profile.dart';
 import '../home/push_banner.dart';
+import '../onboarding/coach.dart';
 import '../onboarding/onboarding_state.dart';
 import '../../core/i18n.dart';
 import '../../ads/ads.dart';
@@ -67,6 +68,8 @@ class SettingsScreen extends ConsumerWidget {
       body: profile == null
           ? const Padding(padding: EdgeInsets.all(16), child: SkeletonList())
           : PageList(
+              // Not lazy: the "?" goes through sections further down.
+              lazy: false,
               onRefresh: () async {
                 ref.invalidate(notificationLogProvider);
                 ref.invalidate(pushPermissionProvider);
@@ -203,16 +206,24 @@ class _ProfileSectionState extends ConsumerState<_ProfileSection> {
           AppButton(tr.save, full: true, loading: _busy, onPressed: _changed && _valid ? _save : null),
           if (p.username != null) ...[
             const SizedBox(height: 10),
-            AppButton(tr.shareMyProfile,
-                icon: LucideIcons.share2, variant: ButtonVariant.secondary, full: true, onPressed: () => shareProfile(p.username!, public: p.publicProfile)),
+            CoachTarget(
+              tip: Tip.settingsShare,
+              child: AppButton(tr.shareMyProfile,
+                  icon: LucideIcons.share2, variant: ButtonVariant.secondary, full: true, onPressed: () => shareProfile(p.username!, public: p.publicProfile)),
+            ),
             const SizedBox(height: 10),
-            ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-              leading: Icon(LucideIcons.globe, color: context.colors.brandText),
-              title: Text(tr.publicProfileTitle, style: TextStyle(fontWeight: FontWeight.w600, color: context.colors.text)),
-              subtitle: Text(tr.publicProfileRowSub, style: TextStyle(color: context.colors.textMuted, fontSize: 13.5)),
-              trailing: Icon(LucideIcons.chevronRight, color: context.colors.textMuted),
-              onTap: () => context.push('/settings/public-profile'),
+            CoachTarget(
+              tip: Tip.settingsPublic,
+              radius: 12,
+              padding: 2,
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                leading: Icon(LucideIcons.globe, color: context.colors.brandText),
+                title: Text(tr.publicProfileTitle, style: TextStyle(fontWeight: FontWeight.w600, color: context.colors.text)),
+                subtitle: Text(tr.publicProfileRowSub, style: TextStyle(color: context.colors.textMuted, fontSize: 13.5)),
+                trailing: Icon(LucideIcons.chevronRight, color: context.colors.textMuted),
+                onTap: () => context.push('/settings/public-profile'),
+              ),
             ),
           ],
           const SizedBox(height: 16),
@@ -309,7 +320,11 @@ class _NotificationSectionState extends ConsumerState<_NotificationSection> {
       _ => (tr.pushOffDevice, tr.enable),
     };
 
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    return CoachTarget(
+      tip: Tip.settingsNotifications,
+      radius: Radii.card,
+      trim: const EdgeInsets.only(top: 24),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionTitle(tr.notifications),
       AppCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -392,7 +407,8 @@ class _NotificationSectionState extends ConsumerState<_NotificationSection> {
           ),
         ]),
       ),
-    ]);
+    ]),
+    );
   }
 }
 
@@ -460,7 +476,11 @@ class _AppSection extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       SectionTitle(tr.application),
       RowsCard(children: [
-        ListTile(
+        CoachTarget(
+          tip: Tip.settingsReplay,
+          radius: 12,
+          padding: 0,
+          child: ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           leading: Icon(LucideIcons.graduationCap, color: context.colors.brandText),
           title: Text(tr.tutoReplay, style: TextStyle(fontWeight: FontWeight.w600, color: context.colors.text)),
@@ -471,6 +491,7 @@ class _AppSection extends ConsumerWidget {
             context.go('/');
             context.push('/welcome');
           },
+        ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

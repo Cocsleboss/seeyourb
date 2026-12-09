@@ -40,6 +40,7 @@ class ModerationScreen extends ConsumerWidget {
         );
 
     return AppScaffold(
+      help: false,
       title: tr.moderationTitle,
       back: true,
       body: PageList(

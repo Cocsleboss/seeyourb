@@ -1,9 +1,9 @@
 // Starts the tutorial from Home, once Home is really on screen:
 //   • new account, no contacts, came from nowhere → the intro pages (/welcome);
-//   • new account that came from an invitation    → one short "welcome" sheet;
-//   • intro seen and some contacts                 → the tour of Home.
+//   • new account that came from an invitation    → one short "welcome" sheet.
 // An account that already has contacts on its first launch here (a reinstall,
-// another phone) is taken as knowing the app: nothing is shown.
+// another phone) has seen the intro: only the bubbles remain, each the first
+// time its element shows up (coach.dart).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,17 +15,7 @@ import '../../core/i18n.dart';
 import '../../data/providers.dart';
 import '../../ui/feedback.dart';
 import '../../ui/kit.dart';
-import '../home/home_screen.dart';
-import 'coach.dart';
 import 'onboarding_state.dart';
-
-/// Elements of Home lit by the tour.
-abstract final class HomeTourKeys {
-  static final reconnect = GlobalKey(debugLabel: 'tour-reconnect');
-  static final plan = GlobalKey(debugLabel: 'tour-plan');
-  static final agenda = GlobalKey(debugLabel: 'tour-agenda');
-  static final fab = GlobalKey(debugLabel: 'tour-fab');
-}
 
 class HomeOnboarding extends ConsumerStatefulWidget {
   const HomeOnboarding({super.key, required this.child});
@@ -60,6 +50,7 @@ class _HomeOnboardingState extends ConsumerState<HomeOnboarding> {
   /// Checked a little after things settle (data loaded, page transition over).
   void _schedule() {
     if (_busy || (_timer?.isActive ?? false)) return;
+    if (!ref.read(onboardingProvider).shows(Tip.intro) && ref.read(onboardingProvider).loaded) return;
     _timer = Timer(const Duration(milliseconds: 600), () {
       if (mounted) _check();
     });
@@ -76,44 +67,20 @@ class _HomeOnboardingState extends ConsumerState<HomeOnboarding> {
     if (_busy || !_homeVisible) return;
     final ob = ref.read(onboardingProvider);
     final contacts = ref.read(contactsProvider).value;
-    if (!ob.loaded || contacts == null) return;
+    if (!ob.loaded || !ob.shows(Tip.intro) || contacts == null) return;
     final notifier = ref.read(onboardingProvider.notifier);
 
-    if (ob.shows(Tip.intro)) {
-      if (contacts.isNotEmpty) {
-        notifier
-          ..markDone(Tip.intro)
-          ..markDone(Tip.home);
-        return;
-      }
-      final planned = ref.read(plannedRdvProvider).value;
-      if (planned == null) return;
-      _busy = true;
-      if (ob.viaInvite || planned.any((r) => !r.isOrganizer)) {
-        notifier.markDone(Tip.intro);
-        await _invitedWelcome();
-      } else {
-        await context.push('/welcome');
-      }
-      _busy = false;
-      return;
+    if (contacts.isNotEmpty) return notifier.markDone(Tip.intro);
+    final planned = ref.read(plannedRdvProvider).value;
+    if (planned == null) return;
+    _busy = true;
+    if (ob.viaInvite || planned.any((r) => !r.isOrganizer)) {
+      notifier.markDone(Tip.intro);
+      await _invitedWelcome();
+    } else {
+      await context.push('/welcome');
     }
-
-    if (ob.shows(Tip.home) && contacts.isNotEmpty) {
-      _busy = true;
-      notifier.markDone(Tip.home);
-      ref.read(homeSectionProvider.notifier).set(HomeSection.agenda);
-      await WidgetsBinding.instance.endOfFrame;
-      if (mounted) {
-        await showCoachTour(context, [
-          CoachStep(target: HomeTourKeys.reconnect, title: tr.toReconnect, body: tr.tutoHomeReconnect),
-          CoachStep(target: HomeTourKeys.plan, title: tr.tutoHomePlanTitle, body: tr.tutoHomePlan),
-          CoachStep(target: HomeTourKeys.agenda, title: tr.nextRdvs, body: tr.tutoHomeAgenda),
-          CoachStep(target: HomeTourKeys.fab, title: tr.newRdv, body: tr.tutoHomeFab),
-        ]);
-      }
-      _busy = false;
-    }
+    _busy = false;
   }
 
   /// Arrived through an invitation: the event is done, now one word about SeeU.

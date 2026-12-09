@@ -19,6 +19,7 @@ import '../friends/friend_sheets.dart';
 import '../photos/photo_section.dart';
 import 'quick_sheets.dart';
 import '../events/moderation.dart';
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 
 String birthdayLabel(BirthdayInfo b) {
@@ -115,6 +116,7 @@ class _Body extends ConsumerWidget {
     final photos = ref.watch(contactPhotosProvider(contact.id));
 
     return PageList(
+      lazy: false,
       onRefresh: () async {
         refreshData(ref);
         await ref.read(contactsProvider.future);
@@ -136,7 +138,7 @@ class _Body extends ConsumerWidget {
         ],
         if (contact.linkedUserId != null) ...[
           const SizedBox(height: 8),
-          Center(child: Pill(tr.friendPill, tone: Tone.brand, icon: LucideIcons.users)),
+          Center(child: CoachTarget(tip: Tip.contactFriend, radius: 99, padding: 4, child: Pill(tr.friendPill, tone: Tone.brand, icon: LucideIcons.users))),
         ],
         if (bday != null && bday.days <= 30) ...[
           const SizedBox(height: 10),
@@ -149,7 +151,11 @@ class _Body extends ConsumerWidget {
         const SizedBox(height: 20),
 
         // 2. Follow-up card
-        AppCard(
+        CoachTarget(
+          tip: Tip.contactFollowUp,
+          radius: Radii.card,
+          padding: 3,
+          child: AppCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             DueBadge(contact, large: true),
             const SizedBox(height: 12),
@@ -174,9 +180,13 @@ class _Body extends ConsumerWidget {
             ),
           ]),
         ),
+        ),
         const SizedBox(height: 16),
 
         // 3. Actions
+        CoachTarget(
+          tip: Tip.contactActions,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         AppButton(tr.planRdv,
             icon: LucideIcons.calendarPlus, size: ButtonSize.lg, full: true, onPressed: () => context.push('/rdv/new?contact=${contact.id}')),
         const SizedBox(height: 10),
@@ -193,14 +203,19 @@ class _Body extends ConsumerWidget {
                 onPressed: () => showSnoozeSheet(context, contact)),
           ),
         ]),
+          ]),
+        ),
         const SizedBox(height: 10),
-        AppButton(
+        CoachTarget(
+          tip: Tip.contactSeeSoon,
+          child: AppButton(
           contact.seeSoon ? tr.inSeeSoonRemove : tr.seeSoonTitle,
           icon: contact.seeSoon ? Icons.star_rounded : LucideIcons.star,
           variant: contact.seeSoon ? ButtonVariant.outline : ButtonVariant.secondary,
           size: ButtonSize.lg,
           full: true,
           onPressed: () => _toggleSeeSoon(ref),
+        ),
         ),
 
         // SeeU friend: actions if linked, otherwise offer to associate

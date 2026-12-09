@@ -25,10 +25,12 @@ import '../../maps/place_field.dart';
 import '../events/event_widgets.dart';
 import '../home/to_fix.dart';
 import '../misc/fallback_screens.dart';
-import '../onboarding/onboarding_state.dart';
-import '../onboarding/tip_card.dart';
+import '../onboarding/coach.dart';
 
 const maxSlots = 10;
+
+/// The space a LabeledField leaves under itself: not part of what a bubble lights.
+const _fieldGap = EdgeInsets.only(bottom: 16);
 
 class RdvFormScreen extends ConsumerWidget {
   const RdvFormScreen({super.key, this.editId, this.preselectContactId, this.initialVisibility});
@@ -208,7 +210,6 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
     if (_editing) {
       context.pop();
     } else {
-      ref.read(onboardingProvider.notifier).markDone(Tip.rdvForm);
       final alone = _visibility == EventVisibility.private && _selected.isEmpty;
       context.pushReplacement(alone ? '/rdv/$id?share=1' : '/rdv/$id');
     }
@@ -237,20 +238,24 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
-        child: PageList(children: [
-          if (!_editing) TipCard(tip: Tip.rdvForm, text: tr.tutoRdvForm, padding: EdgeInsets.only(top: 8, bottom: 4)),
+        // Not lazy: the "?" explains fields further down too.
+        child: PageList(lazy: false, children: [
           // 0. Who can see it
           if (_organizer)
-            LabeledField(
-              label: tr.whoCanSee,
-              icon: LucideIcons.eye,
-              child: VisibilityPicker(
-                value: _visibility,
-                publicAllowed: canPublic || _visibility == EventVisibility.public,
-                onChanged: (v) => setState(() {
-                  _visibility = v;
-                  if (v == EventVisibility.public) _multi = false;
-                }),
+            CoachTarget(
+              tip: Tip.formVisibility,
+              trim: _fieldGap,
+              child: LabeledField(
+                label: tr.whoCanSee,
+                icon: LucideIcons.eye,
+                child: VisibilityPicker(
+                  value: _visibility,
+                  publicAllowed: canPublic || _visibility == EventVisibility.public,
+                  onChanged: (v) => setState(() {
+                    _visibility = v;
+                    if (v == EventVisibility.public) _multi = false;
+                  }),
+                ),
               ),
             )
           else if (e != null) ...[
@@ -265,7 +270,11 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
           // 1. Who takes part. Nobody in my list yet (often a new user): one
           // short line, no "create a contact" detour; the invitation link
           // comes right after creating the event.
-          LabeledField(
+          CoachTarget(
+            tip: Tip.formWithWhom,
+            enabled: _organizer && _visibility != EventVisibility.public,
+            trim: _fieldGap,
+            child: LabeledField(
             label: _contactsRequired ? tr.participants : tr.withWhomOptional,
             icon: LucideIcons.users,
             required: _contactsRequired,
@@ -340,27 +349,35 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                     ),
                   ]),
           ),
+          ),
 
           // 2. When: one date or several timeslots (organizer)
           if (_organizer) ...[
             if (_visibility != EventVisibility.public && !(_editing && !_multi && e!.status != RdvStatus.planifie)) ...[
               const SizedBox(height: 16),
-              SegmentedControl<bool>(
-                options: [(false, tr.oneDate), (true, tr.severalSlots)],
-                value: _multi,
-                onChanged: (v) => setState(() {
-                  _multi = v;
-                  _error = null;
-                }),
+              CoachTarget(
+                tip: Tip.formDateMode,
+                child: SegmentedControl<bool>(
+                  options: [(false, tr.oneDate), (true, tr.severalSlots)],
+                  value: _multi,
+                  onChanged: (v) => setState(() {
+                    _multi = v;
+                    _error = null;
+                  }),
+                ),
               ),
               // room between the switch and the "Date / Heure" or "Créneaux proposés" title below
               const SizedBox(height: 18),
             ],
             if (_multi)
-              _SlotsEditor(
-                slots: _slots,
-                error: _error == tr.slotsAtLeastTwo ? _error : null,
-                onChanged: (v) => setState(() => _slots = v),
+              CoachTarget(
+                tip: Tip.formSlots,
+                trim: _fieldGap,
+                child: _SlotsEditor(
+                  slots: _slots,
+                  error: _error == tr.slotsAtLeastTwo ? _error : null,
+                  onChanged: (v) => setState(() => _slots = v),
+                ),
               )
             else
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -473,24 +490,33 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
           // 3b. May guests bring their own friends? (public events: anyone joins anyway)
           // (the field above already leaves 16 px: same gap below the card)
           if (_organizer && _visibility != EventVisibility.public) ...[
-            AppCard(
-              child: ToggleRow(
-                title: tr.guestsCanInvite,
-                subtitle: _guestsCanInvite ? tr.guestsCanInviteOnHelp : tr.guestsCanInviteHelp,
-                value: _guestsCanInvite,
-                onChanged: (v) => setState(() => _guestsCanInvite = v),
+            CoachTarget(
+              tip: Tip.formGuests,
+              radius: Radii.card,
+              padding: 3,
+              child: AppCard(
+                child: ToggleRow(
+                  title: tr.guestsCanInvite,
+                  subtitle: _guestsCanInvite ? tr.guestsCanInviteOnHelp : tr.guestsCanInviteHelp,
+                  value: _guestsCanInvite,
+                  onChanged: (v) => setState(() => _guestsCanInvite = v),
+                ),
               ),
             ),
             const SizedBox(height: 16),
           ],
 
           // 4. Private notes
-          LabeledField(
-            label: tr.notesOptional,
-            icon: LucideIcons.stickyNote,
-            tag: tr.tagPersonal,
-            hint: tr.notesPrivateHint,
-            child: AppTextField(controller: _notes, hint: tr.notesRdvHint, maxLines: 4),
+          CoachTarget(
+            tip: Tip.formNotes,
+            trim: _fieldGap,
+            child: LabeledField(
+              label: tr.notesOptional,
+              icon: LucideIcons.stickyNote,
+              tag: tr.tagPersonal,
+              hint: tr.notesPrivateHint,
+              child: AppTextField(controller: _notes, hint: tr.notesRdvHint, maxLines: 4),
+            ),
           ),
 
           if (_editing && _organizer && !(e?.slotsOpen ?? false))

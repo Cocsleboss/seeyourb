@@ -21,6 +21,7 @@ import '../../ui/scaffold.dart';
 import '../../maps/place_field.dart';
 import '../misc/fallback_screens.dart';
 import '../photos/photo_section.dart';
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 
 /// Values to prefill a new contact (e.g. from a SeeU friend).
@@ -216,7 +217,8 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
-        child: PageList(children: [
+        // Not lazy: the "?" explains fields further down too.
+        child: PageList(lazy: false, children: [
           // Created from a SeeU friend: say it clearly.
           if (widget.existing == null && widget.prefill?.linkedUserId != null) ...[
             const SizedBox(height: 8),
@@ -299,7 +301,10 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
             ),
           ),
 
-          LabeledField(
+          CoachTarget(
+            tip: Tip.contactFormLastSeen,
+            trim: const EdgeInsets.only(bottom: 16),
+            child: LabeledField(
             label: tr.lastMeeting,
             hint: _lastMeeting == null ? tr.lastMeetingOptional : null,
             child: DateField(
@@ -310,8 +315,12 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
               onChanged: (d) => setState(() => _lastMeeting = d),
             ),
           ),
+          ),
 
-          LabeledField(
+          CoachTarget(
+            tip: Tip.contactFormFrequency,
+            trim: const EdgeInsets.only(bottom: 16),
+            child: LabeledField(
             label: tr.frequency,
             required: true,
             error: _submitted ? _freqError : null,
@@ -332,6 +341,7 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
                 ])),
               ),
             ]),
+          ),
           ),
 
           LabeledField(

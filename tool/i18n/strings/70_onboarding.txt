@@ -1,35 +1,74 @@
-# Tutorial (first launch, invitation, replay from Settings)
+# Tutorial: intro pages, the "?" of each page, and one-sentence bubbles (lib/features/onboarding)
 tutoSkip | Passer | Skip
 tutoNext | Suivant | Next
-tutoGotIt | C'est parti | Let's go
+tutoGotIt | Compris | Got it
 tutoLater | Plus tard | Later
-welcome1Title | Ne perdez plus de vue ceux qui comptent | Never lose touch with the people who matter
-welcome1Body | Pour chaque proche, choisissez à quel rythme vous aimeriez le revoir : chaque semaine, chaque mois, deux fois par an… | For each person, choose how often you'd like to see them: every week, every month, twice a year…
+helpThisPage | Aide sur cette page | Help for this page
+helpNothingHere | Rien de particulier à expliquer ici. | Nothing in particular to explain here.
+welcome1Title | Gardez le lien avec ceux qui comptent | Stay close to the people who matter
+welcome1Body | Pour chaque proche, choisissez à quel rythme le revoir : chaque semaine, chaque mois, deux fois par an… Votre carnet reste privé. | For each person, choose how often you'd like to see them: every week, every month, twice a year… Your address book stays private.
 welcome2Title | SeeU vous fait signe | SeeU gives you a nudge
-welcome2Body | Quand il est temps de revoir quelqu'un, il apparaît sur l'accueil. Planifiez un rendez-vous, ou notez « Vu » : le compteur repart à zéro. | When it's time to see someone, they show up on Home. Plan a meetup, or tap “Seen”: the counter starts over.
-welcome3Title | Commencez par vos proches | Start with your people
-welcome3Body | Choisissez dans votre téléphone les personnes que vous voulez revoir. Rien n'est ajouté sans votre accord. | Pick the people you want to keep seeing from your phone. Nothing is added without your OK.
+welcome2Body | Le moment venu, la personne apparaît sur l'accueil. Planifiez un rendez-vous ou notez « Vu » : le compteur repart à zéro. Pas le moment ? Reportez, sans culpabilité. | When it's time, they show up on Home. Plan a meetup or tap “Seen”: the counter starts over. Not now? Snooze it, no guilt.
+welcome3Title | Retrouvez-vous pour de vrai | Actually meet up
+welcome3Body | Invitez vos amis SeeU, ou n'importe qui avec un lien. Proposez plusieurs créneaux, chacun vote, puis discutez et partagez vos photos. | Invite your SeeU friends, or anyone with a link. Suggest several times, everyone votes, then chat and share your photos.
+welcome3Start | Pour commencer, ajoutez les personnes à revoir : | To start, add the people you want to see:
+welcomeEventSample | Dîner chez Marie | Dinner at Marie's
 welcomeDueToday | À revoir | Time to meet
 welcomeImport | Importer mes contacts | Import my contacts
 welcomeAddByHand | Ajouter quelqu'un à la main | Add someone manually
-tutoHomeReconnect | Les personnes qu'il est temps de revoir, selon le rythme choisi pour chacune. Vous êtes aussi prévenu par notification. | People it's time to see again, based on the rhythm you chose for each. You also get a notification.
-tutoHomePlanTitle | Planifier, ou « Vu » | Plan, or “Seen”
-tutoHomePlan | Proposez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro. Pas le moment ? Reportez. | Suggest a meetup, or note that you've met: the counter starts over. Not now? Snooze.
-tutoHomeAgenda | Ceux que vous organisez et ceux où l'on vous invite, tous au même endroit. | The ones you organize and the ones you're invited to, all in one place.
-tutoHomeFab | Un rendez-vous avec qui vous voulez. Invitez ensuite par lien, même quelqu'un qui n'a pas SeeU. | A meetup with anyone you like. Then invite by link, even people who don't have SeeU.
 tutoInvitedTitle | Bienvenue sur SeeU 👋 | Welcome to SeeU 👋
-tutoInvitedBody | Votre rendez-vous est dans votre agenda, ici sur l'accueil. SeeU vous aide aussi à ne perdre personne de vue : choisissez à quel rythme revoir vos proches, l'app vous fait signe le moment venu. | Your event is in your agenda, right here on Home. SeeU also helps you keep in touch: choose how often to see the people you care about, and the app nudges you when it's time.
+tutoInvitedBody | Votre rendez-vous est dans votre agenda. SeeU vous aide aussi à revoir vos proches au bon rythme : il vous fait signe le moment venu. | Your event is in your agenda. SeeU also helps you see the people you care about often enough: it nudges you when it's time.
 tutoJoinWelcome | Bienvenue sur SeeU 👋 Répondez à l'invitation ci-dessous : c'est tout ce qu'il faut pour commencer. | Welcome to SeeU 👋 Just answer the invitation below: that's all you need to get started.
-tutoGuestRsvpTitle | Votre réponse | Your answer
-tutoGuestRsvp | Vous pouvez changer d'avis à tout moment, l'organisateur est prévenu. | You can change your mind at any time, the organizer is told.
-tutoGuestPollTitle | Vos disponibilités | When you're free
-tutoGuestPoll | Cochez les créneaux qui vous conviennent. L'organisateur fixera la date selon les réponses. | Tick the timeslots that work for you. The organizer will pick the date from the answers.
-tutoGuestChatTitle | La discussion | The chat
-tutoGuestChat | Échangez ici avec les autres participants. | Talk with the other participants here.
-tutoGuestPhotosTitle | Les photos | Photos
-tutoGuestPhotos | Après le rendez-vous, partagez vos photos avec tout le monde ici. | After the event, share your photos with everyone here.
-tutoRdvForm | Choisissez avec qui et quand, le reste est facultatif. Pas encore de date ? Proposez plusieurs créneaux et laissez chacun voter. | Choose who and when, everything else is optional. No date yet? Suggest several timeslots and let everyone vote.
-tutoImportPick | Cochez seulement les personnes que vous voulez revoir régulièrement, pas tout votre répertoire. | Only tick the people you want to see regularly, not your whole address book.
-tutoImportReview | Choisissez à quel rythme revoir cette personne : SeeU vous fera signe. Sans fréquence, pas de rappel. | Choose how often to see this person: SeeU will nudge you. No frequency, no reminder.
 tutoReplay | Revoir le tutoriel | Replay the tutorial
-tutoReplaySub | Les écrans de présentation et les conseils de départ. | The intro screens and the first tips.
+tutoReplaySub | Les écrans de présentation, puis les bulles d'aide au fil de l'app. | The intro screens, then the help bubbles across the app.
+tipHelp | Une question sur une page ? Touchez ici pour qu'on vous l'explique. | A question about a page? Tap here to have it explained.
+tipHomeSections | Votre agenda ici ; dans « Entre amis », les rendez-vous ouverts par vos amis. | Your agenda here; in “Friends”, the events your friends opened to their friends.
+tipHomeAddFirst | Commencez ici : ajoutez une personne que vous aimeriez revoir. | Start here: add someone you'd like to see again.
+tipHomeInvite | On vous invite : répondez ici, vous pourrez changer d'avis. | You're invited: answer here, you can change your mind later.
+tipHomeBirthday | Un anniversaire aujourd'hui : envoyez un mot ou proposez de vous voir. | A birthday today: send a message or suggest meeting up.
+tipHomeToConfirm | Ce rendez-vous est passé : confirmez qu'il a eu lieu et le compteur repart à zéro. | This event is over: confirm it happened and the counter starts over.
+tipHomeDue | Il est temps de revoir cette personne : planifiez, notez « Vu » ou reportez. | Time to see this person: plan, tap “Seen” or snooze.
+tipHomeAgenda | Vos prochains rendez-vous, par semaine ou par mois ; touchez un jour pour filtrer. | Your next events, by week or month; tap a day to filter.
+tipHomeFab | Créez un rendez-vous, même sans invité pour l'instant. | Create an event, even with nobody invited yet.
+tipHomeFeed | Les rendez-vous que vos amis ouvrent à leurs amis : rejoignez ceux qui vous tentent. | Events your friends open to their friends: join the ones you like.
+tipContactsAdd | Un contact est une fiche privée ; un ami SeeU a un compte et partage rendez-vous et photos. | A contact is a private card; a SeeU friend has an account and shares events and photos.
+tipContactsImport | Importez des personnes depuis le carnet de votre téléphone. | Import people from your phone's address book.
+tipContactsUnlinked | Un ami SeeU sans fiche : créez-la pour choisir à quel rythme le revoir. | A SeeU friend without a card: create one to choose how often to see them.
+tipContactsRequest | Une demande d'ami : acceptez pour partager rendez-vous et photos. | A friend request: accept to share events and photos.
+tipContactsSort | Triez par échéance pour voir qui revoir en premier. | Sort by due date to see who to meet first.
+tipContactFollowUp | Dernière rencontre et prochain rappel ; touchez la fréquence pour la changer. | Last meeting and next reminder; tap the frequency to change it.
+tipContactActions | Planifiez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro. | Plan an event, or note that you've met: the counter starts over.
+tipContactSeeSoon | « À voir bientôt » le met en tête de l'accueil jusqu'à votre prochaine rencontre. | “See soon” puts them at the top of Home until you next meet.
+tipContactFriend | C'est aussi un ami SeeU : vos rendez-vous communs et vos photos se partagent. | They're also a SeeU friend: your events together and your photos are shared.
+tipContactFormLastSeen | Votre dernière rencontre : le premier rappel se calcule à partir d'elle. | Your last meeting: the first reminder is counted from it.
+tipContactFormFrequency | À quel rythme le revoir ? « Aucun rappel » garde juste la fiche. | How often to see them? “No reminder” just keeps the card.
+tipImportPick | Cochez seulement les personnes à revoir, pas tout le répertoire. | Only tick the people you want to see, not your whole address book.
+tipImportFrequency | Choisissez un rythme ; il se reporte sur les personnes suivantes. | Choose a rhythm; it carries over to the next people.
+tipFormVisibility | Privé : seulement vos invités. Entre amis : tous vos amis SeeU peuvent le rejoindre. | Private: only your guests. Friends: all your SeeU friends can join.
+tipFormWithWhom | Vos amis SeeU reçoivent une invitation ; vous pourrez aussi inviter par lien. | Your SeeU friends get an invitation; you can also invite by link later.
+tipFormDateMode | Une date fixe, ou plusieurs créneaux pour laisser chacun voter. | A fixed date, or several timeslots so everyone can vote.
+tipFormSlots | Proposez jusqu'à 10 créneaux, puis retenez celui qui convient le mieux. | Suggest up to 10 timeslots, then pick the one that suits best.
+tipFormGuests | Activé, vos invités peuvent inviter d'autres personnes, directement ou par lien. | When on, your guests can invite other people, directly or by link.
+tipFormNotes | Vos notes restent privées, même sur un rendez-vous partagé. | Your notes stay private, even on a shared event.
+tipEventEdit | Modifiez la date, le lieu ou les réglages du rendez-vous. | Change the date, place or settings of the event.
+tipEventMenu | Lien d'invitation, notifications de ce rendez-vous et signalement sont ici. | Invite link, this event's notifications and reporting are here.
+tipEventRsvp | Votre réponse : changez-la quand vous voulez, l'organisateur est prévenu. | Your answer: change it any time, the organizer is told.
+tipEventDidItHappen | Le rendez-vous est passé : dites s'il a eu lieu. | The event is over: say whether it happened.
+tipEventPollGuest | Pour chaque créneau, répondez oui, peut-être ou non, puis envoyez. | For each timeslot, answer yes, maybe or no, then send.
+tipEventPollOrganizer | Suivez les réponses, puis retenez le créneau qui convient. | Follow the answers, then pick the timeslot that works.
+tipEventChat | Discutez ici avec tous les participants. | Chat here with everyone taking part.
+tipEventPeople | Ajoutez des personnes, ou créez un lien que n'importe qui peut utiliser. | Add people, or create a link anyone can use.
+tipEventViaLink | Venu par un lien : touchez la ligne pour retirer cette personne si besoin. | Came with a link: tap the row to remove this person if needed.
+tipEventPhotos | Partagez ici vos photos du rendez-vous avec tout le monde. | Share your photos of the event with everyone here.
+tipEventNotes | Vos notes sur ce rendez-vous, visibles de vous seul. | Your notes on this event, only you can see them.
+tipJoinAnswer | Répondez ici : le rendez-vous rejoint votre agenda et l'organisateur est prévenu. | Answer here: the event joins your agenda and the organizer is told.
+tipPreviewJoin | Rejoignez ce rendez-vous : il rejoint votre agenda. | Join this event: it goes into your agenda.
+tipHistoryViews | Vos rencontres passées en liste, en calendrier ou sur une carte. | Your past meetups as a list, a calendar or a map.
+tipHistoryFilter | Filtrez les rendez-vous qui ont eu lieu ou ceux annulés. | Filter the events that happened or the cancelled ones.
+tipDayReview | Les rendez-vous et photos de ce jour ; touchez-en un pour l'ouvrir. | The events and photos of that day; tap one to open it.
+tipProfileAddFriend | Ajoutez-le comme ami SeeU pour partager rendez-vous et photos. | Add them as a SeeU friend to share events and photos.
+tipSettingsShare | Partagez votre profil pour que vos proches vous ajoutent sur SeeU. | Share your profile so people can add you on SeeU.
+tipSettingsPublic | Choisissez si votre profil a une page visible par lien. | Choose whether your profile has a page anyone with the link can see.
+tipSettingsNotifications | Choisissez quand et comment SeeU vous fait signe. | Choose when and how SeeU nudges you.
+tipSettingsReplay | Revoyez ici les écrans de présentation et les bulles d'aide. | See the intro screens and help bubbles again here.
+tipPublicToggle | Activé, toute personne ayant votre lien voit cette page et peut vous ajouter. | When on, anyone with your link sees this page and can add you.

@@ -3656,31 +3656,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutoNext => 'Next';
 
   @override
-  String get tutoGotIt => 'Let\'s go';
+  String get tutoGotIt => 'Got it';
 
   @override
   String get tutoLater => 'Later';
 
   @override
-  String get welcome1Title => 'Never lose touch with the people who matter';
+  String get helpThisPage => 'Help for this page';
+
+  @override
+  String get helpNothingHere => 'Nothing in particular to explain here.';
+
+  @override
+  String get welcome1Title => 'Stay close to the people who matter';
 
   @override
   String get welcome1Body =>
-      'For each person, choose how often you\'d like to see them: every week, every month, twice a year…';
+      'For each person, choose how often you\'d like to see them: every week, every month, twice a year… Your address book stays private.';
 
   @override
   String get welcome2Title => 'SeeU gives you a nudge';
 
   @override
   String get welcome2Body =>
-      'When it\'s time to see someone, they show up on Home. Plan a meetup, or tap “Seen”: the counter starts over.';
+      'When it\'s time, they show up on Home. Plan a meetup or tap “Seen”: the counter starts over. Not now? Snooze it, no guilt.';
 
   @override
-  String get welcome3Title => 'Start with your people';
+  String get welcome3Title => 'Actually meet up';
 
   @override
   String get welcome3Body =>
-      'Pick the people you want to keep seeing from your phone. Nothing is added without your OK.';
+      'Invite your SeeU friends, or anyone with a link. Suggest several times, everyone votes, then chat and share your photos.';
+
+  @override
+  String get welcome3Start => 'To start, add the people you want to see:';
+
+  @override
+  String get welcomeEventSample => 'Dinner at Marie\'s';
 
   @override
   String get welcomeDueToday => 'Time to meet';
@@ -3692,77 +3704,216 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeAddByHand => 'Add someone manually';
 
   @override
-  String get tutoHomeReconnect =>
-      'People it\'s time to see again, based on the rhythm you chose for each. You also get a notification.';
-
-  @override
-  String get tutoHomePlanTitle => 'Plan, or “Seen”';
-
-  @override
-  String get tutoHomePlan =>
-      'Suggest a meetup, or note that you\'ve met: the counter starts over. Not now? Snooze.';
-
-  @override
-  String get tutoHomeAgenda =>
-      'The ones you organize and the ones you\'re invited to, all in one place.';
-
-  @override
-  String get tutoHomeFab =>
-      'A meetup with anyone you like. Then invite by link, even people who don\'t have SeeU.';
-
-  @override
   String get tutoInvitedTitle => 'Welcome to SeeU 👋';
 
   @override
   String get tutoInvitedBody =>
-      'Your event is in your agenda, right here on Home. SeeU also helps you keep in touch: choose how often to see the people you care about, and the app nudges you when it\'s time.';
+      'Your event is in your agenda. SeeU also helps you see the people you care about often enough: it nudges you when it\'s time.';
 
   @override
   String get tutoJoinWelcome =>
       'Welcome to SeeU 👋 Just answer the invitation below: that\'s all you need to get started.';
 
   @override
-  String get tutoGuestRsvpTitle => 'Your answer';
-
-  @override
-  String get tutoGuestRsvp =>
-      'You can change your mind at any time, the organizer is told.';
-
-  @override
-  String get tutoGuestPollTitle => 'When you\'re free';
-
-  @override
-  String get tutoGuestPoll =>
-      'Tick the timeslots that work for you. The organizer will pick the date from the answers.';
-
-  @override
-  String get tutoGuestChatTitle => 'The chat';
-
-  @override
-  String get tutoGuestChat => 'Talk with the other participants here.';
-
-  @override
-  String get tutoGuestPhotosTitle => 'Photos';
-
-  @override
-  String get tutoGuestPhotos =>
-      'After the event, share your photos with everyone here.';
-
-  @override
-  String get tutoRdvForm =>
-      'Choose who and when, everything else is optional. No date yet? Suggest several timeslots and let everyone vote.';
-
-  @override
-  String get tutoImportPick =>
-      'Only tick the people you want to see regularly, not your whole address book.';
-
-  @override
-  String get tutoImportReview =>
-      'Choose how often to see this person: SeeU will nudge you. No frequency, no reminder.';
-
-  @override
   String get tutoReplay => 'Replay the tutorial';
 
   @override
-  String get tutoReplaySub => 'The intro screens and the first tips.';
+  String get tutoReplaySub =>
+      'The intro screens, then the help bubbles across the app.';
+
+  @override
+  String get tipHelp =>
+      'A question about a page? Tap here to have it explained.';
+
+  @override
+  String get tipHomeSections =>
+      'Your agenda here; in “Friends”, the events your friends opened to their friends.';
+
+  @override
+  String get tipHomeAddFirst =>
+      'Start here: add someone you\'d like to see again.';
+
+  @override
+  String get tipHomeInvite =>
+      'You\'re invited: answer here, you can change your mind later.';
+
+  @override
+  String get tipHomeBirthday =>
+      'A birthday today: send a message or suggest meeting up.';
+
+  @override
+  String get tipHomeToConfirm =>
+      'This event is over: confirm it happened and the counter starts over.';
+
+  @override
+  String get tipHomeDue =>
+      'Time to see this person: plan, tap “Seen” or snooze.';
+
+  @override
+  String get tipHomeAgenda =>
+      'Your next events, by week or month; tap a day to filter.';
+
+  @override
+  String get tipHomeFab => 'Create an event, even with nobody invited yet.';
+
+  @override
+  String get tipHomeFeed =>
+      'Events your friends open to their friends: join the ones you like.';
+
+  @override
+  String get tipContactsAdd =>
+      'A contact is a private card; a SeeU friend has an account and shares events and photos.';
+
+  @override
+  String get tipContactsImport =>
+      'Import people from your phone\'s address book.';
+
+  @override
+  String get tipContactsUnlinked =>
+      'A SeeU friend without a card: create one to choose how often to see them.';
+
+  @override
+  String get tipContactsRequest =>
+      'A friend request: accept to share events and photos.';
+
+  @override
+  String get tipContactsSort => 'Sort by due date to see who to meet first.';
+
+  @override
+  String get tipContactFollowUp =>
+      'Last meeting and next reminder; tap the frequency to change it.';
+
+  @override
+  String get tipContactActions =>
+      'Plan an event, or note that you\'ve met: the counter starts over.';
+
+  @override
+  String get tipContactSeeSoon =>
+      '“See soon” puts them at the top of Home until you next meet.';
+
+  @override
+  String get tipContactFriend =>
+      'They\'re also a SeeU friend: your events together and your photos are shared.';
+
+  @override
+  String get tipContactFormLastSeen =>
+      'Your last meeting: the first reminder is counted from it.';
+
+  @override
+  String get tipContactFormFrequency =>
+      'How often to see them? “No reminder” just keeps the card.';
+
+  @override
+  String get tipImportPick =>
+      'Only tick the people you want to see, not your whole address book.';
+
+  @override
+  String get tipImportFrequency =>
+      'Choose a rhythm; it carries over to the next people.';
+
+  @override
+  String get tipFormVisibility =>
+      'Private: only your guests. Friends: all your SeeU friends can join.';
+
+  @override
+  String get tipFormWithWhom =>
+      'Your SeeU friends get an invitation; you can also invite by link later.';
+
+  @override
+  String get tipFormDateMode =>
+      'A fixed date, or several timeslots so everyone can vote.';
+
+  @override
+  String get tipFormSlots =>
+      'Suggest up to 10 timeslots, then pick the one that suits best.';
+
+  @override
+  String get tipFormGuests =>
+      'When on, your guests can invite other people, directly or by link.';
+
+  @override
+  String get tipFormNotes => 'Your notes stay private, even on a shared event.';
+
+  @override
+  String get tipEventEdit => 'Change the date, place or settings of the event.';
+
+  @override
+  String get tipEventMenu =>
+      'Invite link, this event\'s notifications and reporting are here.';
+
+  @override
+  String get tipEventRsvp =>
+      'Your answer: change it any time, the organizer is told.';
+
+  @override
+  String get tipEventDidItHappen =>
+      'The event is over: say whether it happened.';
+
+  @override
+  String get tipEventPollGuest =>
+      'For each timeslot, answer yes, maybe or no, then send.';
+
+  @override
+  String get tipEventPollOrganizer =>
+      'Follow the answers, then pick the timeslot that works.';
+
+  @override
+  String get tipEventChat => 'Chat here with everyone taking part.';
+
+  @override
+  String get tipEventPeople => 'Add people, or create a link anyone can use.';
+
+  @override
+  String get tipEventViaLink =>
+      'Came with a link: tap the row to remove this person if needed.';
+
+  @override
+  String get tipEventPhotos =>
+      'Share your photos of the event with everyone here.';
+
+  @override
+  String get tipEventNotes =>
+      'Your notes on this event, only you can see them.';
+
+  @override
+  String get tipJoinAnswer =>
+      'Answer here: the event joins your agenda and the organizer is told.';
+
+  @override
+  String get tipPreviewJoin => 'Join this event: it goes into your agenda.';
+
+  @override
+  String get tipHistoryViews =>
+      'Your past meetups as a list, a calendar or a map.';
+
+  @override
+  String get tipHistoryFilter =>
+      'Filter the events that happened or the cancelled ones.';
+
+  @override
+  String get tipDayReview =>
+      'The events and photos of that day; tap one to open it.';
+
+  @override
+  String get tipProfileAddFriend =>
+      'Add them as a SeeU friend to share events and photos.';
+
+  @override
+  String get tipSettingsShare =>
+      'Share your profile so people can add you on SeeU.';
+
+  @override
+  String get tipSettingsPublic =>
+      'Choose whether your profile has a page anyone with the link can see.';
+
+  @override
+  String get tipSettingsNotifications => 'Choose when and how SeeU nudges you.';
+
+  @override
+  String get tipSettingsReplay =>
+      'See the intro screens and help bubbles again here.';
+
+  @override
+  String get tipPublicToggle =>
+      'When on, anyone with your link sees this page and can add you.';
 }

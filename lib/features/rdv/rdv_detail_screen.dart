@@ -1,5 +1,4 @@
 // §4.10 Fiche rendez-vous.
-import 'dart:async';
 import 'dart:io';
 
 import 'package:add_2_calendar/add_2_calendar.dart';
@@ -34,7 +33,6 @@ import '../../core/i18n.dart';
 import '../../core/features.dart';
 import '../events/event_share.dart';
 import '../onboarding/coach.dart';
-import '../onboarding/onboarding_state.dart';
 
 class RdvDetailScreen extends ConsumerWidget {
   const RdvDetailScreen({super.key, required this.id, this.openShare = false});
@@ -66,14 +64,23 @@ class RdvDetailScreen extends ConsumerWidget {
       actions: [
         // Only the organizer edits the event; guests add people and their notes on the page.
         if (rdv != null && rdv.isOrganizer)
-          AppIconButton(
-            icon: LucideIcons.pencil,
-            tooltip: tr.edit,
-            color: context.colors.brandText,
-            onPressed: () => context.push('/rdv/$id/edit'),
+          CoachTarget(
+            tip: Tip.eventEdit,
+            circle: true,
+            padding: 2,
+            child: AppIconButton(
+              icon: LucideIcons.pencil,
+              tooltip: tr.edit,
+              color: context.colors.brandText,
+              onPressed: () => context.push('/rdv/$id/edit'),
+            ),
           ),
         if (rdv != null && event != null && rdv.isShared)
-          AppIconButton(
+          CoachTarget(
+            tip: Tip.eventMenu,
+            circle: true,
+            padding: 2,
+            child: AppIconButton(
             icon: LucideIcons.ellipsis,
             tooltip: tr.moreActions,
             onPressed: () => showModerationSheet(context, title: rdv.displayTitle, actions: [
@@ -94,6 +101,7 @@ class RdvDetailScreen extends ConsumerWidget {
                     userId: event.organizerId, name: event.organizerName, muted: event.mutedOrganizer, onBlocked: () => leavePage(context)),
               ],
             ]),
+          ),
           ),
       ],
       body: rdv == null
@@ -128,40 +136,6 @@ class _Body extends ConsumerStatefulWidget {
 
 class _BodyState extends ConsumerState<_Body> {
   Rendezvous get rdv => widget.rdv;
-
-  // Lit by the tutorial for guests.
-  final _rsvpKey = GlobalKey(debugLabel: 'tour-rsvp');
-  final _pollKey = GlobalKey(debugLabel: 'tour-poll');
-  final _chatKey = GlobalKey(debugLabel: 'tour-chat');
-  final _photosKey = GlobalKey(debugLabel: 'tour-photos');
-  bool _tourStarted = false;
-  Timer? _tourTimer;
-
-  @override
-  void dispose() {
-    _tourTimer?.cancel();
-    super.dispose();
-  }
-
-  /// First event I'm invited to: a short tour (answer, timeslots, chat, photos).
-  void _maybeGuestTour() {
-    if (_tourStarted || rdv.isOrganizer || rdv.eventId == null || rdv.status != RdvStatus.planifie) return;
-    if (!ref.read(onboardingProvider).shows(Tip.guestEvent)) return;
-    _tourStarted = true;
-    _tourTimer = Timer(const Duration(milliseconds: 700), () async {
-      if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) {
-        _tourStarted = false;
-        return;
-      }
-      ref.read(onboardingProvider.notifier).markDone(Tip.guestEvent);
-      await showCoachTour(context, [
-        CoachStep(target: _rsvpKey, title: tr.tutoGuestRsvpTitle, body: tr.tutoGuestRsvp),
-        CoachStep(target: _pollKey, title: tr.tutoGuestPollTitle, body: tr.tutoGuestPoll),
-        CoachStep(target: _chatKey, title: tr.tutoGuestChatTitle, body: tr.tutoGuestChat),
-        CoachStep(target: _photosKey, title: tr.tutoGuestPhotosTitle, body: tr.tutoGuestPhotos),
-      ]);
-    });
-  }
 
   @override
   void initState() {
@@ -231,7 +205,6 @@ class _BodyState extends ConsumerState<_Body> {
         : shared.whenData((others) => [...rdv.photos, ...others]..sort((a, b) => b.createdAt.compareTo(a.createdAt)));
     final event = rdv.eventId == null ? null : ref.watch(eventProvider(rdv.eventId!)).value;
     final public = rdv.visibility == EventVisibility.public;
-    if (ref.watch(onboardingProvider.select((s) => s.shows(Tip.guestEvent)))) _maybeGuestTour();
 
     // Not lazy: sections rebuilt at another height when scrolled back into view
     // made the page bounce up and down at the bottom.
@@ -245,11 +218,15 @@ class _BodyState extends ConsumerState<_Body> {
         const SizedBox(height: 8),
         // 0. Invitation from a friend: my answer (à confirmer / accepter / refuser)
         // (events voting on timeslots: the answer comes from the availability, below)
-        if (rdv.rsvp != null && !rdv.slotsOpen) ...[KeyedSubtree(key: _rsvpKey, child: _RsvpCard(rdv: rdv, event: event)), const SizedBox(height: 16)],
+        if (rdv.rsvp != null && !rdv.slotsOpen) ...[CoachTarget(tip: Tip.eventRsvp, radius: Radii.card, padding: 4, child: _RsvpCard(rdv: rdv, event: event)), const SizedBox(height: 16)],
 
         // 1. Amber "did it happen?" banner
         if (rdv.needsConfirmation() && !rdv.slotsOpen) ...[
-          AppCard(
+          CoachTarget(
+            tip: Tip.eventDidItHappen,
+            radius: Radii.card,
+            padding: 4,
+            child: AppCard(
             color: c.tone(Tone.amber).bg,
             borderColor: c.tone(Tone.amber).bg,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -264,6 +241,7 @@ class _BodyState extends ConsumerState<_Body> {
               const SizedBox(height: 12),
               RdvStatusActions(rdv: rdv),
             ]),
+          ),
           ),
           const SizedBox(height: 16),
         ],
@@ -366,15 +344,14 @@ class _BodyState extends ConsumerState<_Body> {
 
         // 2b. Timeslot poll
         if (rdv.slotsOpen && rdv.eventId != null)
-          KeyedSubtree(
-            key: _pollKey,
-            child: SlotPoll(eventId: rdv.eventId!, isOrganizer: rdv.isOrganizer, members: rdv.event?.memberCount ?? 1, currentRsvp: rdv.rsvp),
-          ),
+          SlotPoll(eventId: rdv.eventId!, isOrganizer: rdv.isOrganizer, members: rdv.event?.memberCount ?? 1, currentRsvp: rdv.rsvp),
 
         // 2c. Chat / announcements, right on the page
         if (rdv.isShared && rdv.eventId != null && rdv.rsvp != Rsvp.declined)
-          KeyedSubtree(
-            key: _chatKey,
+          CoachTarget(
+            tip: Tip.eventChat,
+            radius: Radii.card,
+            trim: const EdgeInsets.only(top: 24),
             child: EventChat(
               key: ValueKey('chat-${rdv.eventId}'),
               rdv: rdv,
@@ -395,8 +372,12 @@ class _BodyState extends ConsumerState<_Body> {
         ],
 
         // 6. Photos
-        PhotoSection(
-          key: _photosKey,
+        CoachTarget(
+          tip: Tip.eventPhotos,
+          enabled: rdv.isShared,
+          radius: 12,
+          trim: const EdgeInsets.only(top: 24),
+          child: PhotoSection(
           title: rdv.isShared ? tr.sharedPhotos : tr.photos,
           photos: photos,
           rdvId: rdv.id,
@@ -408,9 +389,10 @@ class _BodyState extends ConsumerState<_Body> {
                   : tr.photosEmptyPrivate,
           canAdd: !public || rdv.isOrganizer,
         ),
+        ),
 
         // 6b. My private notes, clearly apart from what's shared
-        _NotesSection(rdv: rdv),
+        CoachTarget(tip: Tip.eventNotes, radius: Radii.card, trim: const EdgeInsets.only(top: 24), child: _NotesSection(rdv: rdv)),
 
         // 7. Delete (declined: nothing to remove, it's already out of the agenda)
         if (rdv.isOrganizer || rdv.rsvp != Rsvp.declined) ...[

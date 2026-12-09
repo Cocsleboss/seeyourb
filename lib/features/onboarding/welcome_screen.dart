@@ -1,6 +1,10 @@
-// /welcome — 3 short pages for someone opening SeeU for the first time:
-// the idea, how SeeU reminds you, then "start with your people" (import).
-// "Passer" skips the whole tutorial; "Plus tard" only these pages.
+// /welcome — 3 short pages for someone opening SeeU for the first time, with
+// the main principles: a rhythm per person in a private address book; SeeU
+// nudges you (plan, "Vu", or snooze, no guilt); meetups with SeeU friends or
+// anyone with a link, timeslots voted on, chat and photos. Then "start with
+// your people" (import or add by hand).
+// "Passer" also stops the help bubbles ("?" still works); "Plus tard" only
+// leaves these pages.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +14,7 @@ import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../domain/dates.dart';
 import '../../domain/models.dart';
+import '../../domain/text.dart';
 import '../../ui/kit.dart';
 import 'onboarding_state.dart';
 
@@ -83,7 +88,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               children: [
                 _Page(illustration: const _FrequencyIllustration(), title: tr.welcome1Title, body: tr.welcome1Body),
                 _Page(illustration: const _ReminderIllustration(), title: tr.welcome2Title, body: tr.welcome2Body),
-                _Page(illustration: const _BigIcon(LucideIcons.bookUser), title: tr.welcome3Title, body: tr.welcome3Body),
+                _Page(illustration: const _EventIllustration(), title: tr.welcome3Title, body: tr.welcome3Body),
               ],
             ),
           ),
@@ -107,6 +112,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               alignment: Alignment.topCenter,
               child: last
                   ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(tr.welcome3Start,
+                            textAlign: TextAlign.center, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: c.text)),
+                      ),
                       AppButton(tr.welcomeImport,
                           icon: LucideIcons.bookUser, size: ButtonSize.lg, full: true, onPressed: () => _leave('/contacts/import')),
                       const SizedBox(height: 10),
@@ -149,21 +159,6 @@ class _Page extends StatelessWidget {
           ]),
         ),
       ),
-    );
-  }
-}
-
-class _BigIcon extends StatelessWidget {
-  const _BigIcon(this.icon);
-  final IconData icon;
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
-      width: 132,
-      height: 132,
-      decoration: BoxDecoration(color: c.brandSoft, shape: BoxShape.circle),
-      child: Icon(icon, size: 60, color: c.brandText),
     );
   }
 }
@@ -220,6 +215,43 @@ class _ReminderIllustration extends StatelessWidget {
                   icon: LucideIcons.check, size: ButtonSize.sm, variant: ButtonVariant.secondary, full: true, onPressed: () {}),
             ),
           ]),
+        ]),
+      ),
+    );
+  }
+}
+
+/// An event whose date is voted on: two timeslots, who's in.
+class _EventIllustration extends StatelessWidget {
+  const _EventIllustration();
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    // Next Friday at 20:00, and Saturday at 19:00.
+    final now = DateTime.now();
+    final ahead = (DateTime.friday - now.weekday) % 7;
+    final friday = DateTime(now.year, now.month, now.day + (ahead == 0 ? 7 : ahead), 20);
+    final slots = [(friday, 4, true), (friday.add(const Duration(days: 1, hours: -1)), 2, false)];
+    return IgnorePointer(
+      child: AppCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(
+              child: Text(tr.welcomeEventSample, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.text)),
+            ),
+            AvatarStack(people: [for (final n in ['Marie', 'Paul', 'Léa']) ContactLite(id: n, name: n)], size: 28),
+          ]),
+          const SizedBox(height: 12),
+          for (final (at, yes, best) in slots)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(children: [
+                Icon(LucideIcons.calendarClock, size: 18, color: best ? c.brandText : c.textMuted),
+                const SizedBox(width: 8),
+                Expanded(child: Text(capitalize(formatDayTime(at)), style: TextStyle(fontSize: 15, color: c.text))),
+                Pill('✓ $yes', tone: best ? Tone.green : Tone.gray),
+              ]),
+            ),
         ]),
       ),
     );

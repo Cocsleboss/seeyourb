@@ -26,7 +26,8 @@ import 'agenda_calendar.dart';
 import 'to_fix.dart';
 import '../friends/add_friend_sheet.dart';
 import 'feed_section.dart';
-import '../onboarding/home_tour.dart';
+import '../onboarding/coach.dart';
+import '../onboarding/home_onboarding.dart';
 import '../../ads/ads.dart';
 import '../../core/i18n.dart';
 
@@ -130,6 +131,9 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
+          // Home has no top bar: its "?" sits by the settings.
+          const HelpButton(),
+          const SizedBox(width: 6),
           AppIconButton(
             icon: LucideIcons.settings,
             tooltip: tr.settings,
@@ -142,15 +146,22 @@ class HomeScreen extends ConsumerWidget {
     final top = [
       header,
       const SizedBox(height: 16),
-      HomeSectionPicker(
-        value: section,
-        onChanged: ref.read(homeSectionProvider.notifier).set,
+      CoachTarget(
+        tip: Tip.homeSections,
+        radius: 18,
+        padding: 4,
+        child: HomeSectionPicker(
+          value: section,
+          onChanged: ref.read(homeSectionProvider.notifier).set,
+        ),
       ),
     ];
 
     return AppScaffold(
-      fab: FloatingActionButton(
-        key: HomeTourKeys.fab,
+      fab: CoachTarget(
+        tip: Tip.homeFab,
+        circle: true,
+        child: FloatingActionButton(
         onPressed: () => context.push(switch (section) {
           HomeSection.agenda => '/rdv/new',
           HomeSection.friends => '/rdv/new?vis=contacts',
@@ -162,6 +173,7 @@ class HomeScreen extends ConsumerWidget {
         shape: const CircleBorder(),
         elevation: 6,
         child: const Icon(LucideIcons.plus, size: 30),
+      ),
       ),
       body: HomeOnboarding(
         child: SafeArea(
@@ -312,10 +324,10 @@ class _Agenda extends ConsumerWidget {
         const PushBanner(),
         if (invites.isNotEmpty) ...[
           SectionTitle(tr.invitationsReceived(invites.length)),
-          for (final i in invites)
+          for (final (n, i) in invites.indexed)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: InviteCard(invite: i),
+              child: n == 0 ? CoachTarget(tip: Tip.homeInvite, radius: Radii.card, child: InviteCard(invite: i)) : InviteCard(invite: i),
             ),
         ],
         if (contacts.hasError && !contacts.hasValue)
@@ -436,7 +448,7 @@ class _Agenda extends ConsumerWidget {
       for (final b in bdaysToday)
         Padding(
           padding: const EdgeInsets.only(top: 16),
-          child: _BirthdayCard(b),
+          child: CoachTarget(tip: Tip.homeBirthday, radius: Radii.card, child: _BirthdayCard(b)),
         ),
 
       // 5. Counters
@@ -471,11 +483,17 @@ class _Agenda extends ConsumerWidget {
         SectionTitle(tr.didTheyHappen),
         RowsCard(
           children: [
-            for (final r in toConfirm)
-              RdvRow(
-                rdv: r,
-                showStatus: false,
-                footer: RdvStatusActions(rdv: r),
+            for (final (i, r) in toConfirm.indexed)
+              CoachTarget(
+                tip: Tip.homeToConfirm,
+                enabled: i == 0,
+                radius: 12,
+                padding: 2,
+                child: RdvRow(
+                  rdv: r,
+                  showStatus: false,
+                  footer: RdvStatusActions(rdv: r),
+                ),
               ),
           ],
         ),
@@ -486,7 +504,6 @@ class _Agenda extends ConsumerWidget {
       if (!noContacts) ...[
       SectionTitle(
         tr.toReconnect,
-        key: HomeTourKeys.reconnect,
         count: keepHidden && due.isNotEmpty ? due.length : null,
         collapsed: keepHidden,
         onToggle: () => ref.read(homeCollapsedProvider.notifier).toggle('keep'),
@@ -568,7 +585,7 @@ class _Agenda extends ConsumerWidget {
         else
           RowsCard(children: [
             for (final (i, x) in due.take(_maxDue).indexed)
-              _DueRow(x, planKey: i == 0 ? HomeTourKeys.plan : null),
+              CoachTarget(tip: Tip.homeDue, enabled: i == 0, radius: 12, padding: 2, child: _DueRow(x)),
           ]),
       ],
       ],
@@ -608,7 +625,6 @@ class _Agenda extends ConsumerWidget {
       // 9. Next rendezvous, with the week / month calendar
       SectionTitle(
         tr.nextRdvs,
-        key: HomeTourKeys.agenda,
         count: upcomingHidden && (upcoming.length + toFixAll.length) > 0
             ? upcoming.length + toFixAll.length
             : null,
@@ -617,7 +633,7 @@ class _Agenda extends ConsumerWidget {
             ref.read(homeCollapsedProvider.notifier).toggle('upcoming'),
       ),
       if (!upcomingHidden) ...[
-        AgendaCalendar(planned: plannedList, held: held),
+        CoachTarget(tip: Tip.homeAgenda, radius: Radii.card, padding: 4, child: AgendaCalendar(planned: plannedList, held: held)),
         const SizedBox(height: 12),
         if (pickedDay != null)
           Padding(
@@ -810,14 +826,18 @@ class _Welcome extends ConsumerWidget {
                 size: ButtonSize.lg,
                 onPressed: () => context.go('/contacts'),
               ),
-            AppButton(
-              tr.addFirstContact,
-              icon: LucideIcons.userPlus,
-              size: toSetUp ? ButtonSize.md : ButtonSize.lg,
-              variant: toSetUp
-                  ? ButtonVariant.secondary
-                  : ButtonVariant.primary,
-              onPressed: () => context.push('/contacts/new'),
+            CoachTarget(
+              tip: Tip.homeAddFirst,
+              action: true,
+              child: AppButton(
+                tr.addFirstContact,
+                icon: LucideIcons.userPlus,
+                size: toSetUp ? ButtonSize.md : ButtonSize.lg,
+                variant: toSetUp
+                    ? ButtonVariant.secondary
+                    : ButtonVariant.primary,
+                onPressed: () => context.push('/contacts/new'),
+              ),
             ),
             AppButton(
               tr.addSeeuFriend,
@@ -1017,11 +1037,8 @@ class _BirthdayCard extends StatelessWidget {
 
 /// A row of "À recontacter" with its three actions.
 class _DueRow extends ConsumerWidget {
-  const _DueRow(this.contact, {this.planKey});
+  const _DueRow(this.contact);
   final Contact contact;
-
-  /// Lit by the tutorial (first row only).
-  final GlobalKey? planKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1041,7 +1058,6 @@ class _DueRow extends ConsumerWidget {
                     flex: 4,
                     child: AppButton(
                       tr.plan,
-                      key: planKey,
                       icon: icons ? LucideIcons.calendarPlus : null,
                       size: ButtonSize.sm,
                       full: true,

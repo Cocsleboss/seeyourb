@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/theme.dart';
 import '../core/i18n.dart';
+import '../features/onboarding/coach.dart';
 
 class TabItem {
   const TabItem(this.path, this._label, this.icon);
@@ -102,6 +103,7 @@ class AppScaffold extends StatelessWidget {
     this.fab,
     this.showTabs = true,
     this.bottom,
+    this.help = true,
   });
 
   final String? title;
@@ -117,6 +119,9 @@ class AppScaffold extends StatelessWidget {
 
   /// Optional sticky bottom area (e.g. a form's submit button).
   final Widget? bottom;
+
+  /// The "?" at the top right: explains the page (see onboarding/coach.dart).
+  final bool help;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +153,7 @@ class AppScaffold extends StatelessWidget {
                         style: TextStyle(fontSize: 14, color: c.textMuted, fontWeight: FontWeight.w400)),
                 ],
               ),
-              actions: [...actions, const SizedBox(width: 10)],
+              actions: [...actions, if (help) const HelpButton(), const SizedBox(width: 10)],
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(1),
                 child: Container(height: 1, color: c.isDark ? Palette.gray800 : const Color(0xB3E5E7EB)),

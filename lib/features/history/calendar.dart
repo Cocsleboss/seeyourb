@@ -14,6 +14,7 @@ import '../../ui/kit.dart';
 import '../../ui/rows.dart';
 import '../../ui/scaffold.dart';
 import '../photos/photo_section.dart';
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 
 class HistoryCalendar extends ConsumerStatefulWidget {
@@ -214,7 +215,8 @@ class DayReviewScreen extends ConsumerWidget {
                 tr.dayMetCount(rdvs.where((r) => r.status == RdvStatus.valide).length),
                 style: TextStyle(color: c.textMuted, fontSize: 15),
               ),
-              for (final r in rdvs) _DayEvent(rdv: r),
+              for (final (i, r) in rdvs.indexed)
+                CoachTarget(tip: Tip.dayReview, enabled: i == 0, radius: Radii.card, padding: 3, trim: const EdgeInsets.only(top: 16), child: _DayEvent(rdv: r)),
             ],
           );
         },

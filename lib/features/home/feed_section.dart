@@ -17,6 +17,7 @@ import '../../ui/forms.dart';
 import '../../ui/kit.dart';
 import '../../ui/scaffold.dart';
 import '../events/event_widgets.dart';
+import '../onboarding/coach.dart';
 import '../friends/add_friend_sheet.dart';
 
 class FeedSection extends ConsumerStatefulWidget {
@@ -107,7 +108,10 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
       final all = [...feed.requireValue, ..._more];
       if (all.isEmpty) {
         body = [
-          AppCard(
+          CoachTarget(
+            tip: Tip.homeFeed,
+            radius: Radii.card,
+            child: AppCard(
             child: EmptyState(
               icon: _query.isNotEmpty ? LucideIcons.searchX : (_public ? LucideIcons.compass : LucideIcons.partyPopper),
               title: _query.isNotEmpty ? tr.noResults : (_public ? tr.exploreEmptyTitle : tr.friendsFeedEmptyTitle),
@@ -119,6 +123,7 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
                       icon: LucideIcons.userPlus, variant: ButtonVariant.secondary, onPressed: () => showAddFriendSheet(context)),
               ],
             ),
+          ),
           ),
         ];
       } else {
@@ -134,7 +139,7 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
                 AppChip(tr.filterMine, icon: LucideIcons.crown, selected: _mineOnly, onTap: () => setState(() => _mineOnly = true)),
               ]),
             ),
-          ...withAds([for (final e in shown) EventCard(event: e)], _public ? AdPlacement.exploreFeed : AdPlacement.friendsFeed,
+          ...withAds([for (final (i, e) in shown.indexed) CoachTarget(tip: Tip.homeFeed, enabled: i == 0, radius: Radii.card, child: EventCard(event: e))], _public ? AdPlacement.exploreFeed : AdPlacement.friendsFeed,
               first: _public ? 3 : 1, every: 5),
           if (!_end && first.length >= 30)
             Padding(

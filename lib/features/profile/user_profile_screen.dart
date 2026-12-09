@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
@@ -119,12 +120,16 @@ class _BodyState extends ConsumerState<_Body> {
     final actions = <Widget>[
       switch (p.relation) {
         ProfileRelation.self => AppButton(tr.shareMyProfile, icon: LucideIcons.share2, full: true, size: ButtonSize.lg, onPressed: () => shareProfile(p.username, public: p.publicProfile)),
-        ProfileRelation.none => AppButton(tr.addAsFriend,
-            icon: LucideIcons.userPlus,
-            full: true,
-            size: ButtonSize.lg,
-            loading: _busy == 'add',
-            onPressed: busy ? null : () => _run('add', () => api.sendFriendRequest(p.username), tr.requestSentTo(p.displayName))),
+        ProfileRelation.none => CoachTarget(
+            tip: Tip.profileAddFriend,
+            action: true,
+            child: AppButton(tr.addAsFriend,
+                icon: LucideIcons.userPlus,
+                full: true,
+                size: ButtonSize.lg,
+                loading: _busy == 'add',
+                onPressed: busy ? null : () => _run('add', () => api.sendFriendRequest(p.username), tr.requestSentTo(p.displayName))),
+          ),
         ProfileRelation.sent => AppButton(tr.requestSentButton, icon: LucideIcons.hourglass, full: true, size: ButtonSize.lg, variant: ButtonVariant.secondary),
         ProfileRelation.received => AppButton(tr.acceptRequest,
             icon: LucideIcons.userCheck,
@@ -170,6 +175,7 @@ class _BodyState extends ConsumerState<_Body> {
     ];
 
     return PageList(
+      lazy: false,
       onRefresh: () => ref.refresh(userProfileProvider(p.username).future),
       children: [
         const SizedBox(height: 12),

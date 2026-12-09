@@ -5945,7 +5945,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutoGotIt.
   ///
   /// In fr, this message translates to:
-  /// **'C\'est parti'**
+  /// **'Compris'**
   String get tutoGotIt;
 
   /// No description provided for @tutoLater.
@@ -5954,16 +5954,28 @@ abstract class AppLocalizations {
   /// **'Plus tard'**
   String get tutoLater;
 
+  /// No description provided for @helpThisPage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide sur cette page'**
+  String get helpThisPage;
+
+  /// No description provided for @helpNothingHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de particulier à expliquer ici.'**
+  String get helpNothingHere;
+
   /// No description provided for @welcome1Title.
   ///
   /// In fr, this message translates to:
-  /// **'Ne perdez plus de vue ceux qui comptent'**
+  /// **'Gardez le lien avec ceux qui comptent'**
   String get welcome1Title;
 
   /// No description provided for @welcome1Body.
   ///
   /// In fr, this message translates to:
-  /// **'Pour chaque proche, choisissez à quel rythme vous aimeriez le revoir : chaque semaine, chaque mois, deux fois par an…'**
+  /// **'Pour chaque proche, choisissez à quel rythme le revoir : chaque semaine, chaque mois, deux fois par an… Votre carnet reste privé.'**
   String get welcome1Body;
 
   /// No description provided for @welcome2Title.
@@ -5975,20 +5987,32 @@ abstract class AppLocalizations {
   /// No description provided for @welcome2Body.
   ///
   /// In fr, this message translates to:
-  /// **'Quand il est temps de revoir quelqu\'un, il apparaît sur l\'accueil. Planifiez un rendez-vous, ou notez « Vu » : le compteur repart à zéro.'**
+  /// **'Le moment venu, la personne apparaît sur l\'accueil. Planifiez un rendez-vous ou notez « Vu » : le compteur repart à zéro. Pas le moment ? Reportez, sans culpabilité.'**
   String get welcome2Body;
 
   /// No description provided for @welcome3Title.
   ///
   /// In fr, this message translates to:
-  /// **'Commencez par vos proches'**
+  /// **'Retrouvez-vous pour de vrai'**
   String get welcome3Title;
 
   /// No description provided for @welcome3Body.
   ///
   /// In fr, this message translates to:
-  /// **'Choisissez dans votre téléphone les personnes que vous voulez revoir. Rien n\'est ajouté sans votre accord.'**
+  /// **'Invitez vos amis SeeU, ou n\'importe qui avec un lien. Proposez plusieurs créneaux, chacun vote, puis discutez et partagez vos photos.'**
   String get welcome3Body;
+
+  /// No description provided for @welcome3Start.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour commencer, ajoutez les personnes à revoir :'**
+  String get welcome3Start;
+
+  /// No description provided for @welcomeEventSample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dîner chez Marie'**
+  String get welcomeEventSample;
 
   /// No description provided for @welcomeDueToday.
   ///
@@ -6008,36 +6032,6 @@ abstract class AppLocalizations {
   /// **'Ajouter quelqu\'un à la main'**
   String get welcomeAddByHand;
 
-  /// No description provided for @tutoHomeReconnect.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les personnes qu\'il est temps de revoir, selon le rythme choisi pour chacune. Vous êtes aussi prévenu par notification.'**
-  String get tutoHomeReconnect;
-
-  /// No description provided for @tutoHomePlanTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Planifier, ou « Vu »'**
-  String get tutoHomePlanTitle;
-
-  /// No description provided for @tutoHomePlan.
-  ///
-  /// In fr, this message translates to:
-  /// **'Proposez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro. Pas le moment ? Reportez.'**
-  String get tutoHomePlan;
-
-  /// No description provided for @tutoHomeAgenda.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ceux que vous organisez et ceux où l\'on vous invite, tous au même endroit.'**
-  String get tutoHomeAgenda;
-
-  /// No description provided for @tutoHomeFab.
-  ///
-  /// In fr, this message translates to:
-  /// **'Un rendez-vous avec qui vous voulez. Invitez ensuite par lien, même quelqu\'un qui n\'a pas SeeU.'**
-  String get tutoHomeFab;
-
   /// No description provided for @tutoInvitedTitle.
   ///
   /// In fr, this message translates to:
@@ -6047,7 +6041,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutoInvitedBody.
   ///
   /// In fr, this message translates to:
-  /// **'Votre rendez-vous est dans votre agenda, ici sur l\'accueil. SeeU vous aide aussi à ne perdre personne de vue : choisissez à quel rythme revoir vos proches, l\'app vous fait signe le moment venu.'**
+  /// **'Votre rendez-vous est dans votre agenda. SeeU vous aide aussi à revoir vos proches au bon rythme : il vous fait signe le moment venu.'**
   String get tutoInvitedBody;
 
   /// No description provided for @tutoJoinWelcome.
@@ -6055,72 +6049,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Bienvenue sur SeeU 👋 Répondez à l\'invitation ci-dessous : c\'est tout ce qu\'il faut pour commencer.'**
   String get tutoJoinWelcome;
-
-  /// No description provided for @tutoGuestRsvpTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Votre réponse'**
-  String get tutoGuestRsvpTitle;
-
-  /// No description provided for @tutoGuestRsvp.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vous pouvez changer d\'avis à tout moment, l\'organisateur est prévenu.'**
-  String get tutoGuestRsvp;
-
-  /// No description provided for @tutoGuestPollTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vos disponibilités'**
-  String get tutoGuestPollTitle;
-
-  /// No description provided for @tutoGuestPoll.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cochez les créneaux qui vous conviennent. L\'organisateur fixera la date selon les réponses.'**
-  String get tutoGuestPoll;
-
-  /// No description provided for @tutoGuestChatTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'La discussion'**
-  String get tutoGuestChatTitle;
-
-  /// No description provided for @tutoGuestChat.
-  ///
-  /// In fr, this message translates to:
-  /// **'Échangez ici avec les autres participants.'**
-  String get tutoGuestChat;
-
-  /// No description provided for @tutoGuestPhotosTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les photos'**
-  String get tutoGuestPhotosTitle;
-
-  /// No description provided for @tutoGuestPhotos.
-  ///
-  /// In fr, this message translates to:
-  /// **'Après le rendez-vous, partagez vos photos avec tout le monde ici.'**
-  String get tutoGuestPhotos;
-
-  /// No description provided for @tutoRdvForm.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisissez avec qui et quand, le reste est facultatif. Pas encore de date ? Proposez plusieurs créneaux et laissez chacun voter.'**
-  String get tutoRdvForm;
-
-  /// No description provided for @tutoImportPick.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cochez seulement les personnes que vous voulez revoir régulièrement, pas tout votre répertoire.'**
-  String get tutoImportPick;
-
-  /// No description provided for @tutoImportReview.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisissez à quel rythme revoir cette personne : SeeU vous fera signe. Sans fréquence, pas de rappel.'**
-  String get tutoImportReview;
 
   /// No description provided for @tutoReplay.
   ///
@@ -6131,8 +6059,314 @@ abstract class AppLocalizations {
   /// No description provided for @tutoReplaySub.
   ///
   /// In fr, this message translates to:
-  /// **'Les écrans de présentation et les conseils de départ.'**
+  /// **'Les écrans de présentation, puis les bulles d\'aide au fil de l\'app.'**
   String get tutoReplaySub;
+
+  /// No description provided for @tipHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question sur une page ? Touchez ici pour qu\'on vous l\'explique.'**
+  String get tipHelp;
+
+  /// No description provided for @tipHomeSections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre agenda ici ; dans « Entre amis », les rendez-vous ouverts par vos amis.'**
+  String get tipHomeSections;
+
+  /// No description provided for @tipHomeAddFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencez ici : ajoutez une personne que vous aimeriez revoir.'**
+  String get tipHomeAddFirst;
+
+  /// No description provided for @tipHomeInvite.
+  ///
+  /// In fr, this message translates to:
+  /// **'On vous invite : répondez ici, vous pourrez changer d\'avis.'**
+  String get tipHomeInvite;
+
+  /// No description provided for @tipHomeBirthday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un anniversaire aujourd\'hui : envoyez un mot ou proposez de vous voir.'**
+  String get tipHomeBirthday;
+
+  /// No description provided for @tipHomeToConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce rendez-vous est passé : confirmez qu\'il a eu lieu et le compteur repart à zéro.'**
+  String get tipHomeToConfirm;
+
+  /// No description provided for @tipHomeDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il est temps de revoir cette personne : planifiez, notez « Vu » ou reportez.'**
+  String get tipHomeDue;
+
+  /// No description provided for @tipHomeAgenda.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos prochains rendez-vous, par semaine ou par mois ; touchez un jour pour filtrer.'**
+  String get tipHomeAgenda;
+
+  /// No description provided for @tipHomeFab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez un rendez-vous, même sans invité pour l\'instant.'**
+  String get tipHomeFab;
+
+  /// No description provided for @tipHomeFeed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rendez-vous que vos amis ouvrent à leurs amis : rejoignez ceux qui vous tentent.'**
+  String get tipHomeFeed;
+
+  /// No description provided for @tipContactsAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un contact est une fiche privée ; un ami SeeU a un compte et partage rendez-vous et photos.'**
+  String get tipContactsAdd;
+
+  /// No description provided for @tipContactsImport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importez des personnes depuis le carnet de votre téléphone.'**
+  String get tipContactsImport;
+
+  /// No description provided for @tipContactsUnlinked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un ami SeeU sans fiche : créez-la pour choisir à quel rythme le revoir.'**
+  String get tipContactsUnlinked;
+
+  /// No description provided for @tipContactsRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une demande d\'ami : acceptez pour partager rendez-vous et photos.'**
+  String get tipContactsRequest;
+
+  /// No description provided for @tipContactsSort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Triez par échéance pour voir qui revoir en premier.'**
+  String get tipContactsSort;
+
+  /// No description provided for @tipContactFollowUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière rencontre et prochain rappel ; touchez la fréquence pour la changer.'**
+  String get tipContactFollowUp;
+
+  /// No description provided for @tipContactActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Planifiez un rendez-vous, ou notez que vous vous êtes vus : le compteur repart à zéro.'**
+  String get tipContactActions;
+
+  /// No description provided for @tipContactSeeSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'« À voir bientôt » le met en tête de l\'accueil jusqu\'à votre prochaine rencontre.'**
+  String get tipContactSeeSoon;
+
+  /// No description provided for @tipContactFriend.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est aussi un ami SeeU : vos rendez-vous communs et vos photos se partagent.'**
+  String get tipContactFriend;
+
+  /// No description provided for @tipContactFormLastSeen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre dernière rencontre : le premier rappel se calcule à partir d\'elle.'**
+  String get tipContactFormLastSeen;
+
+  /// No description provided for @tipContactFormFrequency.
+  ///
+  /// In fr, this message translates to:
+  /// **'À quel rythme le revoir ? « Aucun rappel » garde juste la fiche.'**
+  String get tipContactFormFrequency;
+
+  /// No description provided for @tipImportPick.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez seulement les personnes à revoir, pas tout le répertoire.'**
+  String get tipImportPick;
+
+  /// No description provided for @tipImportFrequency.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un rythme ; il se reporte sur les personnes suivantes.'**
+  String get tipImportFrequency;
+
+  /// No description provided for @tipFormVisibility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privé : seulement vos invités. Entre amis : tous vos amis SeeU peuvent le rejoindre.'**
+  String get tipFormVisibility;
+
+  /// No description provided for @tipFormWithWhom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos amis SeeU reçoivent une invitation ; vous pourrez aussi inviter par lien.'**
+  String get tipFormWithWhom;
+
+  /// No description provided for @tipFormDateMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une date fixe, ou plusieurs créneaux pour laisser chacun voter.'**
+  String get tipFormDateMode;
+
+  /// No description provided for @tipFormSlots.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposez jusqu\'à 10 créneaux, puis retenez celui qui convient le mieux.'**
+  String get tipFormSlots;
+
+  /// No description provided for @tipFormGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé, vos invités peuvent inviter d\'autres personnes, directement ou par lien.'**
+  String get tipFormGuests;
+
+  /// No description provided for @tipFormNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos notes restent privées, même sur un rendez-vous partagé.'**
+  String get tipFormNotes;
+
+  /// No description provided for @tipEventEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifiez la date, le lieu ou les réglages du rendez-vous.'**
+  String get tipEventEdit;
+
+  /// No description provided for @tipEventMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien d\'invitation, notifications de ce rendez-vous et signalement sont ici.'**
+  String get tipEventMenu;
+
+  /// No description provided for @tipEventRsvp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse : changez-la quand vous voulez, l\'organisateur est prévenu.'**
+  String get tipEventRsvp;
+
+  /// No description provided for @tipEventDidItHappen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rendez-vous est passé : dites s\'il a eu lieu.'**
+  String get tipEventDidItHappen;
+
+  /// No description provided for @tipEventPollGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour chaque créneau, répondez oui, peut-être ou non, puis envoyez.'**
+  String get tipEventPollGuest;
+
+  /// No description provided for @tipEventPollOrganizer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivez les réponses, puis retenez le créneau qui convient.'**
+  String get tipEventPollOrganizer;
+
+  /// No description provided for @tipEventChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discutez ici avec tous les participants.'**
+  String get tipEventChat;
+
+  /// No description provided for @tipEventPeople.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez des personnes, ou créez un lien que n\'importe qui peut utiliser.'**
+  String get tipEventPeople;
+
+  /// No description provided for @tipEventViaLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Venu par un lien : touchez la ligne pour retirer cette personne si besoin.'**
+  String get tipEventViaLink;
+
+  /// No description provided for @tipEventPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagez ici vos photos du rendez-vous avec tout le monde.'**
+  String get tipEventPhotos;
+
+  /// No description provided for @tipEventNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos notes sur ce rendez-vous, visibles de vous seul.'**
+  String get tipEventNotes;
+
+  /// No description provided for @tipJoinAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondez ici : le rendez-vous rejoint votre agenda et l\'organisateur est prévenu.'**
+  String get tipJoinAnswer;
+
+  /// No description provided for @tipPreviewJoin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoignez ce rendez-vous : il rejoint votre agenda.'**
+  String get tipPreviewJoin;
+
+  /// No description provided for @tipHistoryViews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos rencontres passées en liste, en calendrier ou sur une carte.'**
+  String get tipHistoryViews;
+
+  /// No description provided for @tipHistoryFilter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtrez les rendez-vous qui ont eu lieu ou ceux annulés.'**
+  String get tipHistoryFilter;
+
+  /// No description provided for @tipDayReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rendez-vous et photos de ce jour ; touchez-en un pour l\'ouvrir.'**
+  String get tipDayReview;
+
+  /// No description provided for @tipProfileAddFriend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez-le comme ami SeeU pour partager rendez-vous et photos.'**
+  String get tipProfileAddFriend;
+
+  /// No description provided for @tipSettingsShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partagez votre profil pour que vos proches vous ajoutent sur SeeU.'**
+  String get tipSettingsShare;
+
+  /// No description provided for @tipSettingsPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez si votre profil a une page visible par lien.'**
+  String get tipSettingsPublic;
+
+  /// No description provided for @tipSettingsNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez quand et comment SeeU vous fait signe.'**
+  String get tipSettingsNotifications;
+
+  /// No description provided for @tipSettingsReplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revoyez ici les écrans de présentation et les bulles d\'aide.'**
+  String get tipSettingsReplay;
+
+  /// No description provided for @tipPublicToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activé, toute personne ayant votre lien voit cette page et peut vous ajouter.'**
+  String get tipPublicToggle;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
@@ -113,7 +114,9 @@ class _PeopleSectionState extends ConsumerState<PeopleSection> {
       // Add people: my contacts (friends get invited), or a link anyone can use. Only where I may invite.
       if (canInvite) ...[
         const SizedBox(height: 10),
-        Row(children: [
+        CoachTarget(
+          tip: Tip.eventPeople,
+          child: Row(children: [
           Expanded(
             child: AppButton(tr.addPeople,
                 icon: LucideIcons.userPlus,
@@ -135,6 +138,7 @@ class _PeopleSectionState extends ConsumerState<PeopleSection> {
             ),
           ],
         ]),
+        ),
       ],
     ]);
   }
@@ -190,7 +194,7 @@ class _PeopleSectionState extends ConsumerState<PeopleSection> {
             ? () => context.push('/contacts/${contact.id}')
             : (p.username != null ? () => context.push('/u/${p.username}') : null);
     final name = contact?.name ?? p.name;
-    return _PersonTile(
+    final tile = _PersonTile(
       avatar: FriendAvatar(name: name, path: contact?.photoPath, size: 40, isFriend: p.isFriend, seeu: true, userId: p.userId),
       title: me ? tr.you : name,
       subtitle: cancellable
@@ -206,6 +210,8 @@ class _PeopleSectionState extends ConsumerState<PeopleSection> {
       // The organizer may also remove someone (e.g. who came by a link).
       onTap: rdv.isOrganizer && !me && !p.isOrganizer && rdv.eventId != null ? () => _memberActions(p, name, open) : open,
     );
+    // Someone who came with a link: the organizer may remove them.
+    return CoachTarget(tip: Tip.eventViaLink, enabled: p.viaLink && rdv.isOrganizer, radius: 12, padding: 2, child: tile);
   }
 
   Future<void> _memberActions(Participant p, String name, VoidCallback? open) async {

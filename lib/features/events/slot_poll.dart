@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
@@ -173,7 +174,11 @@ class _SlotPollState extends ConsumerState<SlotPoll> {
             Text(widget.isOrganizer ? tr.slotsPollHelpOrganizer : tr.slotsPollHelp,
                 style: TextStyle(color: c.textMuted, fontSize: 14, height: 1.35)),
             const SizedBox(height: 10),
-            RowsCard(children: [
+            CoachTarget(
+              tip: widget.isOrganizer ? Tip.eventPollOrganizer : Tip.eventPollGuest,
+              radius: Radii.card,
+              padding: 3,
+              child: RowsCard(children: [
               for (final s in slots)
                 _SlotRow(
                   slot: s,
@@ -186,6 +191,7 @@ class _SlotPollState extends ConsumerState<SlotPoll> {
                   choosing: _busy == s.id,
                 ),
             ]),
+            ),
             const SizedBox(height: 12),
             // My answers: what they mean, and the button to send them
             if (widget.isOrganizer)

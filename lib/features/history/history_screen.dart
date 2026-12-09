@@ -16,6 +16,7 @@ import '../../ui/scaffold.dart';
 import 'calendar.dart';
 import 'history_map.dart';
 import '../../ads/ads.dart';
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 
 enum _View { list, month, map }
@@ -44,12 +45,17 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     return AppScaffold(
       title: tr.historyTitle,
       actions: [
-        SizedBox(
-          width: 186,
-          child: SegmentedControl<_View>(
-            options: [(_View.list, tr.historyList), (_View.month, tr.historyMonth), (_View.map, tr.historyMap)],
-            value: _view,
-            onChanged: (v) => setState(() => _view = v),
+        CoachTarget(
+          tip: Tip.historyViews,
+          padding: 3,
+          // Narrow phones: a little room left for the title next to the "?".
+          child: SizedBox(
+            width: MediaQuery.sizeOf(context).width < 400 ? 160 : 186,
+            child: SegmentedControl<_View>(
+              options: [(_View.list, tr.historyList), (_View.month, tr.historyMonth), (_View.map, tr.historyMap)],
+              value: _view,
+              onChanged: (v) => setState(() => _view = v),
+            ),
           ),
         ),
       ],
@@ -100,14 +106,17 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   onRefresh: () => ref.refresh(historyProvider.future),
                   children: [
                     const SizedBox(height: 12),
-                    SegmentedControl<RdvStatus?>(
-                      options: [
-                        (null, tr.filterAll),
-                        (RdvStatus.valide, tr.filterDone),
-                        (RdvStatus.annule, tr.filterCancelled),
-                      ],
-                      value: _filter,
-                      onChanged: (v) => setState(() => _filter = v),
+                    CoachTarget(
+                      tip: Tip.historyFilter,
+                      child: SegmentedControl<RdvStatus?>(
+                        options: [
+                          (null, tr.filterAll),
+                          (RdvStatus.valide, tr.filterDone),
+                          (RdvStatus.annule, tr.filterCancelled),
+                        ],
+                        value: _filter,
+                        onChanged: (v) => setState(() => _filter = v),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     SearchField(

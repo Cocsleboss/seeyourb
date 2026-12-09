@@ -131,24 +131,40 @@ Les erreurs s'affichent dans un encart rouge sous le formulaire, en français cl
 
 Un compte sans nom d'utilisateur (créé par lien magique, par exemple) ne peut pas entrer dans l'app. À la place de n'importe quel écran, il voit « Complétez votre profil » : nom d'utilisateur (pré-rempli avec une suggestion tirée du prénom ou de l'email), nom affiché, date de naissance facultative, bouton « Continuer ». En bas : « Connecté avec… » et un lien pour se déconnecter.
 
-### 4.2 bis Tutoriel de départ
+### 4.2 bis Tutoriel
 
-Court, jamais bloquant : chaque étape s'affiche une seule fois (par compte, sur ce téléphone) et se passe d'un geste. Deux parcours selon la façon d'arriver.
+Rien n'est expliqué d'avance : chaque élément de l'app s'explique lui-même, en une phrase, **la première fois qu'il apparaît à l'écran**. L'écran s'assombrit, l'élément reste éclairé (au plus près de sa forme), une bulle avec une flèche pointe vers lui. « Compris » referme. Chaque bulle ne s'affiche qu'une fois (par compte, sur ce téléphone).
 
-**Arrivé de nulle part (découverte).**
+- **Une bulle à la fois, une par visite.** Parmi les éléments présents à l'arrivée sur une page, un seul s'explique (le plus haut, ou d'abord celui qu'il faut toucher). Les autres attendent la prochaine visite. Un élément qui apparaît ensuite (après un choix, un défilement) s'explique aussitôt : par exemple, passer à « Plusieurs créneaux » explique les créneaux la première fois.
+- **Jamais par-dessus autre chose** : pas de bulle tant qu'un panneau, une fenêtre, le clavier ou une autre page couvre l'élément.
+- **Bulles d'action.** Quand la bulle invite à faire quelque chose (« Ajoutez une personne », « Répondez ici »), l'élément éclairé reste utilisable : le toucher fait l'action et ferme la bulle. « Passer » referme sans rien faire.
+- **Le « ? » de chaque page** (en haut à droite ; sur l'accueil, à côté des réglages) explique toute la page : chaque élément présent, l'un après l'autre (« Suivant », « Passer »), en faisant défiler jusqu'à lui.
 
-1. Trois écrans de présentation, en plein écran, avec « Passer » en haut à droite (qui coupe tout le tutoriel) : l'idée (un rythme par personne), le rappel (« Planifier » ou « Vu », le compteur repart à zéro), puis « Commencez par vos proches » avec trois choix : « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ».
-2. Dans l'import, deux conseils refermables : ne cocher que les personnes à revoir (pas tout le répertoire), puis choisir un rythme (sans fréquence, pas de rappel). Une fois l'import fini, retour à l'accueil.
-3. Dès qu'il y a des contacts, une visite de l'accueil en 4 bulles (l'écran s'assombrit, l'élément expliqué reste éclairé) : « Garder le contact », le bouton « Planifier » / « Vu », « Prochains rendez-vous », le bouton +. « Passer » arrête la visite, un tap n'importe où passe à la suivante.
-4. Au premier « Nouveau rendez-vous », un conseil en haut du formulaire : avec qui et quand suffisent, plusieurs créneaux possibles.
+**Arrivé de nulle part (découverte).** Trois écrans de présentation, en plein écran, avec « Passer » en haut à droite (qui coupe aussi les bulles automatiques ; le « ? » reste) :
 
-**Arrivé par un lien d'invitation à un rendez-vous.** Le rendez-vous passe d'abord, sans écrans de présentation.
+1. « Gardez le lien avec ceux qui comptent » : un rythme par personne, un carnet privé.
+2. « SeeU vous fait signe » : la personne apparaît sur l'accueil, « Planifier » ou « Vu » remet le compteur à zéro, « Reporter » sans culpabilité.
+3. « Retrouvez-vous pour de vrai » : inviter ses amis SeeU ou n'importe qui par lien, voter pour un créneau, discuter, partager les photos. Puis « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ».
 
-1. Sur la page d'invitation, une phrase d'accueil : il suffit de répondre pour commencer.
-2. Sur la fiche du rendez-vous (première fois invité), une visite en bulles de ce qui existe : la réponse (modifiable), les disponibilités si la date se vote, la discussion, les photos.
-3. En revenant à l'accueil, un seul panneau bas présente SeeU (le rendez-vous est dans l'agenda, et l'app sert aussi à garder le contact) avec « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ». Sans contacts, l'accueil montre quand même ses rendez-vous.
+**Arrivé par un lien d'invitation à un rendez-vous.** Le rendez-vous passe d'abord : une phrase d'accueil sur la page d'invitation, la bulle sur la réponse, puis, en revenant à l'accueil, un panneau bas qui présente SeeU (« Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard »).
 
-Un compte qui a déjà des contacts au premier lancement (réinstallation, autre téléphone) ne voit rien. **Réglages → Application → Revoir le tutoriel** remet tout à zéro et relance les écrans de présentation.
+Un compte qui a déjà des contacts au premier lancement (réinstallation, autre téléphone) ne voit pas les écrans de présentation, seulement les bulles. **Réglages → Application → Revoir le tutoriel** remet tout à zéro.
+
+Ce qui s'explique, et quand :
+
+| Où | Élément (bulle la première fois qu'il est là) |
+| --- | --- |
+| Partout | Le « ? » de la page |
+| Accueil | « Mon agenda / Entre amis » ; « Ajouter mon premier contact » (action) ; la première invitation reçue ; un anniversaire du jour ; un rendez-vous passé à confirmer ; la première personne de « Garder le contact » ; le calendrier des prochains rendez-vous ; le bouton + ; le premier rendez-vous (ou l'état vide) de « Entre amis » |
+| Contacts | Contact ou ami SeeU ; l'import ; les amis sans fiche ; une demande d'ami reçue ; le tri |
+| Fiche contact | Le suivi (fréquence modifiable) ; Planifier / Vu / Reporter ; « À voir bientôt » ; la pastille d'ami SeeU |
+| Nouveau contact, import | La dernière rencontre ; la fréquence (« Aucun rappel ») ; ne cocher que les personnes à revoir ; le rythme qui se reporte |
+| Nouveau rendez-vous | Qui peut le voir ; avec qui ; une date ou plusieurs créneaux ; les créneaux (au premier passage en mode créneaux) ; « Les invités peuvent inviter » ; les notes privées |
+| Fiche rendez-vous | Modifier ; le menu ⋯ ; ma réponse ; « A-t-il eu lieu ? » ; le vote des créneaux (invité) ou les réponses (organisateur) ; la discussion ; ajouter des personnes / lien ; une personne venue par lien (organisateur) ; les photos partagées ; mes notes |
+| Invitation par lien, aperçu d'un rendez-vous | Répondre / rejoindre (action) |
+| Historique, jour | Liste / Mois / Carte ; le filtre ; les rendez-vous du jour |
+| Profil d'une personne | « Ajouter comme ami » (action) |
+| Réglages, profil public | Partager mon profil ; le profil public ; les notifications ; revoir le tutoriel ; l'interrupteur du profil public |
 
 ### 4.3 Accueil
 

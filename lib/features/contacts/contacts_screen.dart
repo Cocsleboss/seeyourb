@@ -19,6 +19,7 @@ import '../../ui/scaffold.dart';
 import '../friends/add_friend_sheet.dart';
 import '../friends/friend_sheets.dart';
 import '../friends/quick_contact_row.dart';
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 
 enum _Sort { due, name }
@@ -94,7 +95,12 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
     return AppScaffold(
       title: tr.contactsTitle,
       actions: [
-        AppIconButton(icon: LucideIcons.bookUser, tooltip: tr.importContacts, onPressed: () => context.push('/contacts/import')),
+        CoachTarget(
+          tip: Tip.contactsImport,
+          circle: true,
+          padding: 2,
+          child: AppIconButton(icon: LucideIcons.bookUser, tooltip: tr.importContacts, onPressed: () => context.push('/contacts/import')),
+        ),
       ],
       body: AsyncBody(
         value: contacts,
@@ -169,13 +175,13 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             // Side by side; icon above the label so the full wording fits.
             child: Stack(clipBehavior: Clip.none, children: [
-              IntrinsicHeight(
+              CoachTarget(tip: Tip.contactsAdd, radius: 16, child: IntrinsicHeight(
                 child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Expanded(child: _AddButton(icon: LucideIcons.userSearch, label: tr.addSeeuFriend, primary: true, onTap: () => showAddFriendSheet(context))),
                   const SizedBox(width: 10),
                   Expanded(child: _AddButton(icon: LucideIcons.userPlus, label: tr.addContact, onTap: () => context.push('/contacts/new'))),
                 ]),
-              ),
+              )),
               // (?) SeeU friend vs contact
               Positioned(
                 right: -6,
@@ -204,7 +210,12 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                 SectionTitle(tr.friendsToAssociate, count: unlinkedShown.length),
                 Text(tr.friendsToAssociateHelp, style: TextStyle(color: c.textMuted, fontSize: 13.5, height: 1.35)),
                 const SizedBox(height: 10),
-                RowsCard(children: [for (final f in unlinkedShown) FriendToContactCard(key: ValueKey(f.userId), friend: f)]),
+                CoachTarget(
+                  tip: Tip.contactsUnlinked,
+                  radius: Radii.card,
+                  padding: 3,
+                  child: RowsCard(children: [for (final f in unlinkedShown) FriendToContactCard(key: ValueKey(f.userId), friend: f)]),
+                ),
               ]),
             ),
 
@@ -215,7 +226,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (received.isNotEmpty) ...[
                   SectionTitle(tr.friendRequestsReceived),
-                  RowsCard(children: [
+                  CoachTarget(tip: Tip.contactsRequest, radius: Radii.card, padding: 3, child: RowsCard(children: [
                     for (final f in received)
                       _PersonRow(
                         userId: f.userId,
@@ -245,7 +256,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                           ]);
                         }),
                       ),
-                  ]),
+                  ])),
                 ],
                 if (sent.isNotEmpty) ...[
                   SectionTitle(tr.friendRequestsSent),
@@ -309,14 +320,16 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                     style: TextStyle(color: c.textMuted, fontSize: 14.5),
                   ),
                 ),
-                SizedBox(
+                CoachTarget(
+                  tip: Tip.contactsSort,
+                  child: SizedBox(
                   width: 170,
                   child: SegmentedControl<_Sort>(
                     options: [(_Sort.due, tr.sortDue), (_Sort.name, tr.sortName)],
                     value: _sort,
                     onChanged: (s) => setState(() => _sort = s),
                   ),
-                ),
+                )),
               ]),
             ),
             Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 0), child: Column(children: sections)),

@@ -1,0 +1,127 @@
+// Everything the tutorial explains, one sentence each. Each element of the app
+// wraps itself in a CoachTarget with its Tip: the bubble shows the first time
+// it's on screen, and again from the "?" of its page.
+import '../../core/i18n.dart';
+
+enum Tip {
+  /// The 3 intro pages, or the "invited" welcome sheet (not a bubble).
+  intro,
+
+  /// The "?" of the pages.
+  help,
+
+  // Home
+  homeSections,
+  homeAddFirst,
+  homeInvite,
+  homeBirthday,
+  homeToConfirm,
+  homeDue,
+  homeAgenda,
+  homeFab,
+  homeFeed,
+
+  // Contacts
+  contactsAdd,
+  contactsImport,
+  contactsUnlinked,
+  contactsRequest,
+  contactsSort,
+  contactFollowUp,
+  contactActions,
+  contactSeeSoon,
+  contactFriend,
+  contactFormLastSeen,
+  contactFormFrequency,
+  importPick,
+  importFrequency,
+
+  // New / edit event
+  formVisibility,
+  formWithWhom,
+  formDateMode,
+  formSlots,
+  formGuests,
+  formNotes,
+
+  // Event page
+  eventEdit,
+  eventMenu,
+  eventRsvp,
+  eventDidItHappen,
+  eventPollGuest,
+  eventPollOrganizer,
+  eventChat,
+  eventPeople,
+  eventViaLink,
+  eventPhotos,
+  eventNotes,
+  joinAnswer,
+  previewJoin,
+
+  // History, profiles, settings
+  historyViews,
+  historyFilter,
+  dayReview,
+  profileAddFriend,
+  settingsShare,
+  settingsPublic,
+  settingsNotifications,
+  settingsReplay,
+  publicToggle;
+
+  String get text => switch (this) {
+        intro => tr.welcome1Title,
+        help => tr.tipHelp,
+        homeSections => tr.tipHomeSections,
+        homeAddFirst => tr.tipHomeAddFirst,
+        homeInvite => tr.tipHomeInvite,
+        homeBirthday => tr.tipHomeBirthday,
+        homeToConfirm => tr.tipHomeToConfirm,
+        homeDue => tr.tipHomeDue,
+        homeAgenda => tr.tipHomeAgenda,
+        homeFab => tr.tipHomeFab,
+        homeFeed => tr.tipHomeFeed,
+        contactsAdd => tr.tipContactsAdd,
+        contactsImport => tr.tipContactsImport,
+        contactsUnlinked => tr.tipContactsUnlinked,
+        contactsRequest => tr.tipContactsRequest,
+        contactsSort => tr.tipContactsSort,
+        contactFollowUp => tr.tipContactFollowUp,
+        contactActions => tr.tipContactActions,
+        contactSeeSoon => tr.tipContactSeeSoon,
+        contactFriend => tr.tipContactFriend,
+        contactFormLastSeen => tr.tipContactFormLastSeen,
+        contactFormFrequency => tr.tipContactFormFrequency,
+        importPick => tr.tipImportPick,
+        importFrequency => tr.tipImportFrequency,
+        formVisibility => tr.tipFormVisibility,
+        formWithWhom => tr.tipFormWithWhom,
+        formDateMode => tr.tipFormDateMode,
+        formSlots => tr.tipFormSlots,
+        formGuests => tr.tipFormGuests,
+        formNotes => tr.tipFormNotes,
+        eventEdit => tr.tipEventEdit,
+        eventMenu => tr.tipEventMenu,
+        eventRsvp => tr.tipEventRsvp,
+        eventDidItHappen => tr.tipEventDidItHappen,
+        eventPollGuest => tr.tipEventPollGuest,
+        eventPollOrganizer => tr.tipEventPollOrganizer,
+        eventChat => tr.tipEventChat,
+        eventPeople => tr.tipEventPeople,
+        eventViaLink => tr.tipEventViaLink,
+        eventPhotos => tr.tipEventPhotos,
+        eventNotes => tr.tipEventNotes,
+        joinAnswer => tr.tipJoinAnswer,
+        previewJoin => tr.tipPreviewJoin,
+        historyViews => tr.tipHistoryViews,
+        historyFilter => tr.tipHistoryFilter,
+        dayReview => tr.tipDayReview,
+        profileAddFriend => tr.tipProfileAddFriend,
+        settingsShare => tr.tipSettingsShare,
+        settingsPublic => tr.tipSettingsPublic,
+        settingsNotifications => tr.tipSettingsNotifications,
+        settingsReplay => tr.tipSettingsReplay,
+        publicToggle => tr.tipPublicToggle,
+      };
+}

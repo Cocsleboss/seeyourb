@@ -17,9 +17,9 @@ import '../../domain/selectors.dart';
 import '../../ui/kit.dart';
 import '../../ui/pickers.dart';
 import '../../ui/scaffold.dart';
-import '../../core/i18n.dart';
+import '../onboarding/coach.dart';
 import '../onboarding/onboarding_state.dart';
-import '../onboarding/tip_card.dart';
+import '../../core/i18n.dart';
 
 enum _Step { source, review, confirm }
 
@@ -209,8 +209,9 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     if (n == null) return;
     showToast(tr.nImported(n));
     refreshData(ref);
-    // Still discovering the app: Home, where its short tour starts.
-    context.go(ref.read(onboardingProvider).shows(Tip.home) ? '/' : '/contacts');
+    // Still discovering the app: Home, where they now show up to be seen again.
+    final ob = ref.read(onboardingProvider);
+    context.go(ob.autoTips && ob.shows(Tip.homeDue) ? '/' : '/contacts');
   }
 
   /* ------------------------------- build ------------------------------- */
@@ -305,7 +306,6 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     final list = _phoneBook!.where((x) => matchesAny([x.name, x.phone, x.email], _q.text)).toList();
     final allPicked = list.isNotEmpty && list.every((x) => _picked.contains(x.key));
     return Column(children: [
-      TipCard(tip: Tip.importPick, text: tr.tutoImportPick, padding: const EdgeInsets.fromLTRB(16, 12, 16, 0)),
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
         child: SearchField(controller: _q, hint: tr.searchEllipsis, onChanged: (_) => setState(() {})),
@@ -327,7 +327,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
           itemBuilder: (_, i) {
             final x = list[i];
             final on = _picked.contains(x.key);
-            return CheckboxListTile(
+            final tile = CheckboxListTile(
               value: on,
               activeColor: Palette.brand600,
               onChanged: (_) => setState(() => on ? _picked.remove(x.key) : _picked.add(x.key)),
@@ -335,6 +335,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
               title: Text(x.name, style: TextStyle(fontWeight: FontWeight.w500, color: c.text)),
               subtitle: (x.phone ?? x.email) == null ? null : Text((x.phone ?? x.email)!, style: TextStyle(color: c.textMuted, fontSize: 13)),
             );
+            return i == 0 ? CoachTarget(tip: Tip.importPick, radius: 12, padding: 0, child: tile) : tile;
           },
         ),
       ),
@@ -378,8 +379,10 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         ]),
       ),
       const SizedBox(height: 18),
-      TipCard(tip: Tip.importReview, text: tr.tutoImportReview),
-      LabeledField(
+      CoachTarget(
+        tip: Tip.importFrequency,
+        trim: const EdgeInsets.only(bottom: 16),
+        child: LabeledField(
         label: tr.frequency,
         error: _current.value < 1 ? tr.frequencyMin : null,
         child: FrequencyPicker(
@@ -391,6 +394,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
             _current.unit = u;
           }),
         ),
+      ),
       ),
       LabeledField(
         label: tr.categories,

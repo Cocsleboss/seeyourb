@@ -43,7 +43,6 @@ import 'package:seeu/features/rdv/rdv_form_screen.dart';
 import 'package:seeu/features/settings/settings_screen.dart';
 import 'package:seeu/features/onboarding/coach.dart';
 import 'package:seeu/features/onboarding/onboarding_state.dart';
-import 'package:seeu/features/onboarding/tip_card.dart';
 import 'package:seeu/features/onboarding/welcome_screen.dart';
 
 final now = DateTime(2026, 11, 14, 20, 15);
@@ -263,7 +262,8 @@ class _Onboarding extends OnboardingNotifier {
   OnboardingState build() => initial;
 }
 
-final _tutorialSeen = OnboardingState(loaded: true, done: Tip.values.toSet());
+// Bubbles off ("Passer"), so screenshots show the screens alone; "?" still works.
+const _tutorialSeen = OnboardingState(loaded: true, done: {Tip.intro}, skipped: true);
 
 class _UserId extends UserIdNotifier {
   @override
@@ -285,7 +285,12 @@ Future<void> loadFonts() async {
 }
 
 Widget app(String location, Brightness brightness, List<RouteBase> extra,
-    {List overrides = const [], bool slowData = false, OnboardingState? onboarding, List<Contact>? myContacts, List<Rendezvous>? myPlanned}) {
+    {List overrides = const [],
+    bool slowData = false,
+    OnboardingState? onboarding,
+    List<Contact>? myContacts,
+    List<Rendezvous>? myPlanned,
+    List<IncomingInvite>? myInvites}) {
   final contacts0 = myContacts ?? contacts;
   final planned0 = myPlanned ?? planned;
   Widget tab(Widget w) => w;
@@ -331,7 +336,7 @@ Widget app(String location, Brightness brightness, List<RouteBase> extra,
       historyMonthProvider.overrideWith((ref, month) async => history.where((r) => r.appointmentAt.month == month.month).toList()),
       historyDayProvider.overrideWith((ref, day) async => history.where((r) => dayOf(r.appointmentAt) == day).toList()),
       friendsProvider.overrideWith((ref) async => friends),
-      incomingInvitesProvider.overrideWith((ref) async => invites),
+      incomingInvitesProvider.overrideWith((ref) async => myInvites ?? invites),
       notificationLogProvider.overrideWith((ref) async => [
             NotificationEntry(id: 'n', kind: 'due_digest', title: 'Marie est à recontacter', body: 'Marie (en retard de 9 j)', channel: 'push', createdAt: d(0, 8)),
           ]),
@@ -531,7 +536,29 @@ void main() {
 
   OnboardingState fresh({Set<Tip> done = const {}, bool viaInvite = false}) => OnboardingState(loaded: true, done: done, viaInvite: viaInvite);
 
-  testWidgets('tutorial: first launch from nowhere opens the intro; "Passer" skips it all', (tester) async {
+  /// Intro seen, every bubble seen except [tips].
+  OnboardingState only(Set<Tip> tips) => fresh(done: Tip.values.toSet().difference(tips));
+
+  CoachController coach(WidgetTester tester) => ProviderScope.containerOf(tester.element(find.byType(Navigator).first)).read(coachProvider);
+
+  /// The lit area hugs the element (its padding at most) and stays on screen.
+  void expectHoleOnTarget(WidgetTester tester, {double pad = 6}) {
+    final b = coach(tester).debugBubble!;
+    final hole = b.hole!;
+    final target = b.target!;
+    final screen = Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio;
+    // Not bigger than the element plus its padding (a circle: its diameter)...
+    // (2 px: the lit area follows the element one frame behind while it scrolls)
+    final max = Rect.fromCircle(center: target.center, radius: target.longestSide / 2 + pad + 2);
+    expect(hole.left >= max.left && hole.top >= max.top && hole.right <= max.right && hole.bottom <= max.bottom, isTrue,
+        reason: '${b.tip}: hole $hole too far from target $target');
+    // ... centred on what's visible of it, and on screen.
+    final visible = target.intersect(screen);
+    expect((hole.center.dx - visible.center.dx).abs() < pad + 2, isTrue, reason: '${b.tip}: hole $hole not centred on $visible');
+    expect(screen.inflate(1).contains(hole.topLeft) && screen.inflate(1).contains(hole.bottomRight), isTrue, reason: '${b.tip}: hole $hole off screen');
+  }
+
+  testWidgets('tutorial: first launch from nowhere opens the intro; "Passer" stops the bubbles', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
@@ -542,67 +569,75 @@ void main() {
     final container = ProviderScope.containerOf(tester.element(find.byType(WelcomeScreen)));
     expect(container.read(onboardingProvider).shows(Tip.intro), isFalse);
     await tester.tap(find.text(tr.tutoSkip));
-    await settle(tester);
+    await settle(tester, 30);
     expect(find.byType(WelcomeScreen), findsNothing);
-    expect(container.read(onboardingProvider).done, Tip.values.toSet());
+    expect(container.read(onboardingProvider).autoTips, isFalse);
+    expect(coach(tester).debugBubble, isNull);
   });
 
-  testWidgets('tutorial: the intro ends on importing contacts, "Plus tard" keeps the Home tour', (tester) async {
+  testWidgets('tutorial: after the intro, Home lights "add my first contact", and the tap goes through', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(), myContacts: const [], myPlanned: const []));
+    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(), myContacts: const [], myPlanned: const [],
+        // (no invitation waiting: it would come first, at the top)
+        myInvites: const []));
     await settle(tester);
     await tester.tap(find.text(tr.tutoNext));
     await settle(tester, 4);
     expect(find.text(tr.welcome2Title), findsOneWidget);
     await tester.tap(find.text(tr.tutoNext));
     await settle(tester, 4);
-    expect(find.text(tr.welcomeImport), findsOneWidget);
-    final container = ProviderScope.containerOf(tester.element(find.byType(WelcomeScreen)));
+    expect(find.text(tr.welcome3Start), findsOneWidget);
     await tester.tap(find.text(tr.tutoLater));
-    await settle(tester);
-    expect(find.byType(WelcomeScreen), findsNothing);
-    expect(container.read(onboardingProvider).shows(Tip.home), isTrue);
-    expect(tester.takeException(), isNull);
+    await settle(tester, 30);
+    // The element to tap comes first, before the rest of Home.
+    expect(coach(tester).debugBubble?.tip, Tip.homeAddFirst);
+    expect(find.text(tr.tipHomeAddFirst), findsOneWidget);
+    expectHoleOnTarget(tester);
+    await tester.tap(find.text(tr.addFirstContact), warnIfMissed: false);
+    await settle(tester, 6);
+    expect(coach(tester).debugBubble, isNull);
+    expect(find.byType(ContactFormScreen), findsOneWidget);
   });
 
-  testWidgets('tutorial: Home tour lights its 4 elements, one after the other', (tester) async {
+  testWidgets('tutorial: one bubble per visit on Home; the next ones wait for the next visit', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(done: {Tip.intro})));
-    await settle(tester);
-    expect(find.byType(CoachTour), findsOneWidget);
-    for (final (body, button) in [
-      (tr.tutoHomeReconnect, tr.tutoNext),
-      (tr.tutoHomePlan, tr.tutoNext),
-      (tr.tutoHomeAgenda, tr.tutoNext),
-      (tr.tutoHomeFab, tr.tutoGotIt),
-    ]) {
-      expect(find.text(body), findsOneWidget);
-      if (autoUpdateGoldenFiles && body == tr.tutoHomePlan) {
-        await settle(tester, 6);
-        await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/tutorial_home_light.png'));
-      }
-      await tester.tap(find.text(button));
-      await settle(tester, 6);
-    }
-    expect(find.byType(CoachTour), findsNothing);
+    await settle(tester, 20);
+    final first = coach(tester).debugBubble;
+    expect(first, isNotNull);
+    // The topmost first: the "?" of the page.
+    expect(first!.tip, Tip.help);
+    expectHoleOnTarget(tester, pad: 2);
+    await tester.tap(find.text(tr.tutoGotIt));
+    await settle(tester, 30);
+    expect(coach(tester).debugBubble, isNull);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tutorial: an account that already has contacts sees nothing', (tester) async {
+  testWidgets('tutorial: "Plusieurs créneaux" explains the timeslots the first time', (tester) async {
     applyLanguage('fr');
-    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh()));
-    await settle(tester);
-    expect(find.byType(WelcomeScreen), findsNothing);
-    expect(find.byType(CoachTour), findsNothing);
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/rdv/new?contact=andrea', Brightness.light, const [], onboarding: only({Tip.formSlots})));
+    await settle(tester, 12);
+    expect(coach(tester).debugBubble, isNull);
+    await tester.ensureVisible(find.text(tr.severalSlots));
+    await settle(tester, 4);
+    await tester.tap(find.text(tr.severalSlots));
+    await settle(tester, 12);
+    expect(coach(tester).debugBubble?.tip, Tip.formSlots);
+    expect(find.text(tr.tipFormSlots), findsOneWidget);
+    expectHoleOnTarget(tester);
   });
 
-  testWidgets('tutorial: from an invitation, a welcome on the event, then one sheet on Home showing the event', (tester) async {
+  testWidgets('tutorial: an invited newcomer is welcomed and lit on the answer, then gets one sheet on Home', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
@@ -624,32 +659,47 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tutorial: first event as a guest gets its short tour', (tester) async {
+  testWidgets('tutorial: an account that already has contacts gets no intro', (tester) async {
     applyLanguage('fr');
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/rdv/r4', Brightness.light, const [], onboarding: fresh(done: Tip.values.toSet()..remove(Tip.guestEvent))));
+    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh()));
     await settle(tester);
-    expect(find.text(tr.tutoGuestRsvp), findsOneWidget);
-    await tester.tap(find.text(tr.tutoSkip));
-    await settle(tester, 4);
-    expect(find.byType(CoachTour), findsNothing);
-    expect(tester.takeException(), isNull);
+    expect(find.byType(WelcomeScreen), findsNothing);
   });
 
-  testWidgets('tutorial: tip on the first new rendezvous, closed with ✕', (tester) async {
-    applyLanguage('fr');
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/rdv/new?contact=andrea', Brightness.light, const [], onboarding: fresh(done: {Tip.intro, Tip.home})));
-    await settle(tester, 4);
-    expect(find.text(tr.tutoRdvForm), findsOneWidget);
-    await tester.tap(find.descendant(of: find.byType(TipCard), matching: find.byType(InkResponse)));
-    await settle(tester, 2);
-    expect(find.text(tr.tutoRdvForm), findsNothing);
-  });
+  // The "?" of each page: every element in turn, each lit right on it, at 375
+  // and 320 pt; screenshots of the first ones with --update-goldens.
+  for (final width in [375.0, 320.0]) {
+    for (final location in ['/', '/rdv/r4', '/rdv/r3', '/rdv/new', '/contacts', '/contacts/andrea', '/contacts/new', '/settings', '/history', '/j/tok']) {
+      testWidgets('tutorial "?" ${width.toInt()} $location', (tester) async {
+        applyLanguage('fr');
+        tester.view.physicalSize = Size(width * 3, 2001);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(app(location, Brightness.light, const []));
+        await settle(tester, 6);
+        await tester.tap(find.byType(HelpButton).first);
+        // (the page scrolls to the first one first)
+        await settle(tester, 6);
+        final seen = <Tip>[];
+        for (var i = 0; i < 20 && coach(tester).debugBubble != null; i++) {
+          final b = coach(tester).debugBubble!;
+          seen.add(b.tip);
+          expectHoleOnTarget(tester, pad: 6);
+          if (autoUpdateGoldenFiles && i < 3) {
+            final name = location == '/' ? 'home' : location.substring(1).replaceAll('/', '_');
+            await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/tuto_${name}_${width.toInt()}_$i.png'));
+          }
+          final next = find.text(tr.tutoNext).evaluate().isNotEmpty ? find.text(tr.tutoNext) : find.text(tr.tutoGotIt);
+          await tester.tap(next.last);
+          // (the page scrolls to the next one first)
+          await settle(tester, 6);
+        }
+        expect(seen, isNotEmpty);
+        expect(coach(tester).debugBubble, isNull);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 
   // Narrow phones (375 and 320 pt): event pages, pills and participants must fit.
   for (final width in [375.0, 320.0]) {

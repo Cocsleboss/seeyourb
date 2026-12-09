@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../onboarding/coach.dart';
 import '../../core/i18n.dart';
 import '../../core/features.dart';
 import '../../core/theme.dart';
@@ -81,16 +82,20 @@ class _PublicProfileSettingsScreenState extends ConsumerState<PublicProfileSetti
     return AppScaffold(
       title: tr.publicProfileTitle,
       back: true,
-      body: PageList(children: [
+      body: PageList(lazy: false, children: [
         // Public web page first: the link only exists when it's on.
         const SizedBox(height: 8),
         AppCard(
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            ToggleRow(
-              title: tr.publicProfileToggle,
-              subtitle: tr.publicProfileToggleSub,
-              value: on,
-              onChanged: (v) => _set({'public_profile': v}),
+            CoachTarget(
+              tip: Tip.publicToggle,
+              radius: 12,
+              child: ToggleRow(
+                title: tr.publicProfileToggle,
+                subtitle: tr.publicProfileToggleSub,
+                value: on,
+                onChanged: (v) => _set({'public_profile': v}),
+              ),
             ),
             if (!on) ...[
               const SizedBox(height: 8),
