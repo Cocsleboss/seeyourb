@@ -763,6 +763,24 @@ void main() {
     }
   }
 
+  testWidgets('partners: only the categories that have partners here get a chip', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/partners', Brightness.light, const [], overrides: [adsDemoProvider.overrideWith(() => _Ads())]));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // Demo partners: a café, an activity, a party; no bar, restaurant or culture.
+    for (final shown in [tr.filterAll, tr.adCatCafe, tr.adCatActivity, tr.adCatParty]) {
+      expect(find.text(shown), findsWidgets, reason: shown);
+    }
+    for (final hidden in [tr.adCatBar, tr.adCatRestaurant, tr.adCatCulture]) {
+      expect(find.text(hidden), findsNothing, reason: hidden);
+    }
+  });
+
   // French in light + dark, English in light (catches longer strings overflowing).
   for (final (lang, brightness) in [('fr', Brightness.light), ('fr', Brightness.dark), ('en', Brightness.light)]) {
     for (final MapEntry(key: name, value: (location, overrides)) in screens.entries) {

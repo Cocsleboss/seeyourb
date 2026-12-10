@@ -23,14 +23,13 @@ import '../ui/scaffold.dart';
 import 'ads.dart';
 import 'partner_widgets.dart';
 
-typedef _SearchKey = ({double? lat, double? lng, String? category});
+typedef _SearchKey = ({double? lat, double? lng});
 
-/// Partners covering the point (null: my home city), nearest first.
+/// Every partner covering the point (null: my home city), nearest first. The
+/// category chips filter this list, so only categories present here get a chip.
 final _partnerSearchProvider = FutureProvider.autoDispose.family<List<PartnerAd>, _SearchKey>((ref, k) async {
-  if (ref.watch(adsDemoProvider)) {
-    return demoPartners.where((a) => k.category == null || a.category == k.category).toList();
-  }
-  return ref.watch(apiProvider).partnerAdsSearch(lat: k.lat, lng: k.lng, category: k.category);
+  if (ref.watch(adsDemoProvider)) return demoPartners;
+  return ref.watch(apiProvider).partnerAdsSearch(lat: k.lat, lng: k.lng, limit: 100);
 });
 
 /// The partner the screen opens on (it may be outside the list: another city, a filter…).
@@ -178,6 +177,10 @@ class _PartnersScreenState extends ConsumerState<PartnersScreen> {
     final waitingPosition = quiet != null && !quiet.hasValue && !quiet.hasError;
     final origin = _origin ?? quiet?.value;
     final lat = roundCoord(origin?.latitude), lng = roundCoord(origin?.longitude);
+    final all = waitingPosition ? null : ref.watch(_partnerSearchProvider((lat: lat, lng: lng)));
+    // No empty tabs: a chip only for the categories that have partners here.
+    final available = {...?all?.value?.map((a) => a.category)};
+    final category = available.contains(_category) ? _category : null;
 
     Widget content;
     if (_focus.hasFocus && (_q.text.trim().length >= 2 && _q.text != _cityName)) {
@@ -185,7 +188,7 @@ class _PartnersScreenState extends ConsumerState<PartnersScreen> {
     } else if (waitingPosition) {
       content = const Center(child: CircularProgressIndicator());
     } else {
-      final results = ref.watch(_partnerSearchProvider((lat: lat, lng: lng, category: _category)));
+      final results = all!;
       final start = widget.startId != null && _useStart ? ref.watch(_startAdProvider((id: widget.startId!, lat: lat, lng: lng))) : null;
       if ((results.isLoading && !results.hasValue) || (start != null && start.isLoading && !start.hasValue)) {
         content = const Center(child: CircularProgressIndicator());
@@ -196,7 +199,10 @@ class _PartnersScreenState extends ConsumerState<PartnersScreen> {
         );
       } else {
         final first = start?.value;
-        final ads = [?first, ...results.requireValue.where((a) => a.id != first?.id)];
+        final ads = [
+          ?first,
+          ...results.requireValue.where((a) => a.id != first?.id && (category == null || a.category == category)),
+        ];
         content = ads.isEmpty
             ? ListView(padding: const EdgeInsets.all(16), children: [
                 EmptyState(
@@ -246,9 +252,13 @@ class _PartnersScreenState extends ConsumerState<PartnersScreen> {
           ),
           ChipRow(children: [
             AppChip(tr.partnersAroundMe, icon: LucideIcons.locateFixed, selected: _cityName == null, onTap: _aroundMe),
-            AppChip(tr.filterAll, selected: _category == null, onTap: () => _setCategory(null)),
-            for (final cat in partnerCategories)
-              AppChip(partnerCategoryLabel(cat), icon: partnerCategoryIcon(cat), selected: _category == cat, onTap: () => _setCategory(cat)),
+            // "Tous" and the categories only when there is a choice to make.
+            if (available.length > 1) ...[
+              AppChip(tr.filterAll, selected: category == null, onTap: () => _setCategory(null)),
+              for (final cat in partnerCategories)
+                if (available.contains(cat))
+                  AppChip(partnerCategoryLabel(cat), icon: partnerCategoryIcon(cat), selected: category == cat, onTap: () => _setCategory(cat)),
+            ],
           ]),
           const SizedBox(height: 10),
           Expanded(child: content),

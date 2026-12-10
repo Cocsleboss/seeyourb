@@ -4,6 +4,9 @@
 // An account that already has contacts on its first launch here (a reinstall,
 // another phone) has seen the intro: only the bubbles remain, each the first
 // time its element shows up (coach.dart).
+// Once the intro is over (or already seen), Home asks for the approximate
+// location, once per launch: partner places and ads around the user, nearby
+// places first in the place search.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -13,6 +16,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/i18n.dart';
 import '../../data/providers.dart';
+import '../../maps/maps.dart';
 import '../../ui/feedback.dart';
 import '../../ui/kit.dart';
 import 'onboarding_state.dart';
@@ -28,6 +32,17 @@ class _HomeOnboardingState extends ConsumerState<HomeOnboarding> {
   GoRouter? _router;
   bool _busy = false;
   Timer? _timer;
+  bool _askedLocation = false;
+
+  /// The location prompt, never over the intro; then every ad uses the position.
+  void _maybeAskLocation() {
+    final ob = ref.read(onboardingProvider);
+    if (_askedLocation || !mounted || !ob.loaded || ob.shows(Tip.intro) || !_homeVisible) return;
+    _askedLocation = true;
+    ref.read(devicePositionProvider.future).then((p) {
+      if (p != null && mounted) ref.invalidate(quietPositionProvider);
+    }).catchError((_) {});
+  }
 
   @override
   void didChangeDependencies() {
@@ -49,6 +64,7 @@ class _HomeOnboardingState extends ConsumerState<HomeOnboarding> {
 
   /// Checked a little after things settle (data loaded, page transition over).
   void _schedule() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeAskLocation());
     if (_busy || (_timer?.isActive ?? false)) return;
     if (!ref.read(onboardingProvider).shows(Tip.intro) && ref.read(onboardingProvider).loaded) return;
     _timer = Timer(const Duration(milliseconds: 600), () {

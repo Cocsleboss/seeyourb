@@ -17,9 +17,9 @@ The admins switch each source on/off and set the feed rhythm in `ad_settings`
 
 **Where the user is**, in this order: the rendezvous' place (form banner once a place is picked,
 rendezvous page), the phone's approximate position (rounded to ~1 km), else the server uses the
-profile's home city. Only the **form** asks for the location permission (creating an event is
-about places); the other slots use the position if it is already allowed. Once allowed in the
-form, the other slots of the session use it too.
+profile's home city. The app asks for the location **when Home opens** (once per launch, never
+over the first-launch intro: `HomeOnboarding`), and the new rendezvous form asks too if it still
+has none. Every slot then uses it.
 
 ## Placements (`AdPlacement`)
 
@@ -47,7 +47,8 @@ twice in a row (a network ad fills the other slots).
   undoes it.
 - **Carousel** (`/partners?start=<id>&pick=1&lat=&lng=`, `PartnersScreen`): city search
   (Photon, towns only), « Autour de moi » (asks for location here, since the user asked),
-  category chips, one sheet per partner (picture 16:9, category, title, description, address,
+  category chips (only the categories that have partners in the area; none if there is just
+  one), one sheet per partner (picture 16:9, category, title, description, address,
   map, « Créer un rdv ici » / « Choisir ce lieu », Itinéraire, Site web, Instagram, Appeler).
   « Créer un rdv ici » opens `/rdv/new` with `RdvPrefill` (place, position, link).
 - **Counters** (`track_ad`, daily totals, no user id): `impression` once per tile and per
