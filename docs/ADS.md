@@ -1,46 +1,96 @@
-# Ads — what is ready, how to turn them on
+# Ads: how they work
 
-Nothing is shown today. The app has the **placements**, a provider-agnostic
-**`AdsService`** and a clean **"Sponsorisé" tile**; plugging an ad network is a
-self-contained change in `lib/ads/`.
+Code: `lib/ads/`. Backend: migration 0016 ([`API_SITE.md`](API_SITE.md) §3.4). Admin pages:
+the website's `/admin/ads` (SeeU_WebSite repo).
+
+## What is shown in a slot
+
+1. **A partner** (café, bar, party… created by the admins on the website) whose area (point +
+   radius, 20 km by default) covers the user, and that the admins placed there.
+2. Else **a Google / Meta native ad** (AdMob, Meta Audience Network through AdMob mediation).
+3. Else **our own tile** « Votre lieu ici ? » (`HouseAdTile` / `HouseAdBanner`), which opens the
+   website's `/partenaires` page. A slot is never empty while ads are on (`ads_enabled`); it is
+   empty only while its ad is loading.
+
+The admins switch each source on/off and set the feed rhythm in `ad_settings`
+(`get_ad_settings`, read once per session; everything on, 3 / 6 if it can't be read).
+
+**Where the user is**, in this order: the rendezvous' place (form banner once a place is picked,
+rendezvous page), the phone's approximate position (rounded to ~1 km), else the server uses the
+profile's home city. Only the **form** asks for the location permission (creating an event is
+about places); the other slots use the position if it is already allowed. Once allowed in the
+form, the other slots of the session use it too.
 
 ## Placements (`AdPlacement`)
 
-| Placement | Where | Frequency |
-| --- | --- | --- |
-| `homeAgenda` | Home → Mon agenda, under the upcoming events | 1 tile |
-| `friendsFeed` | Home → Entre amis | after the 3rd event, then every 5 |
-| `exploreFeed` | Home → Explorer (public events) | after the 3rd event, then every 5 |
-| `history` | History list, after the first month | 1 tile |
-| `publicEvent` | Public event page (preview), under the details | 1 tile |
+| Placement | Where | Server value | Frequency |
+| --- | --- | --- | --- |
+| `homeAgenda` | Home → Mon agenda, after the first day | `agenda` | 1 tile |
+| `friendsFeed`, `exploreFeed` | Home → Entre amis / Explorer | `feed` | after `feed_first` events, then every `feed_every` |
+| `history` | History list, after the first month | `history` | 1 tile |
+| `publicEvent` | Public event page, under the details | `public_event` | 1 tile |
+| `rdvDetail` | My rendezvous' page (any visibility), before the photos, around its place | `public_event` (« Page d'un événement » on the site) | 1 tile |
+| `rdvForm` | New rendezvous form, small banner under « Lieu » (not when editing): around me first, then around the place picked | `rdv_form` | 1 banner |
 
-Never in: chats, forms, invitations, settings, private events. Those would feel
-intrusive in a "people you care about" app.
+Never in: chats, invitations, settings.
 
-Other places that could work later: the day review of the history calendar (one
-tile under the photos), the end of the contact import flow ("all done" screen),
-and sponsored public events in Explorer (a native "event" format sold directly,
-marked *Sponsorisé*, which fits better than generic banners).
+In a feed, neighbouring tiles show different partners (`slot`); a single partner isn't shown
+twice in a row (a network ad fills the other slots).
 
-To review the placements with grey placeholders:
-`flutter run --dart-define-from-file=config/env.json --dart-define=ADS_DEMO=true`.
+## Partners
 
-## Going live (Google AdMob + Meta through mediation)
+- **Tile** (`PartnerTile`): « Sponsorisé », picture, title, 2 lines, « Lieu · Ville », « Voir ».
+  A tap counts a `click` and opens the carousel on that partner.
+- **Form banner** (`FormAdBanner`): picture, place, « Ville · Sponsorisé », chevron. A tap opens
+  the carousel in **pick** mode: « Choisir ce lieu » fills the place, the map position and the
+  link (if empty); `rdv_created` is counted when the rendezvous is saved. Typing another place
+  undoes it.
+- **Carousel** (`/partners?start=<id>&pick=1&lat=&lng=`, `PartnersScreen`): city search
+  (Photon, towns only), « Autour de moi » (asks for location here, since the user asked),
+  category chips, one sheet per partner (picture 16:9, category, title, description, address,
+  map, « Créer un rdv ici » / « Choisir ce lieu », Itinéraire, Site web, Instagram, Appeler).
+  « Créer un rdv ici » opens `/rdv/new` with `RdvPrefill` (place, position, link).
+- **Counters** (`track_ad`, daily totals, no user id): `impression` once per tile and per
+  session, `click`, `website`, `directions`, `rdv_created`.
 
-1. Create an AdMob account, an app per platform and **native** ad units (one per placement).
-2. `flutter pub add google_mobile_ads` and add the AdMob app ids:
-   - Android `AndroidManifest.xml`: `<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-…~…"/>`
-   - iOS `Info.plist`: `GADApplicationIdentifier`, `SKAdNetworkItems`, and
-     `NSUserTrackingUsageDescription` (+ the `app_tracking_transparency` package).
-3. **Consent first** (EU/UK users — GDPR): use the UMP SDK (`ConsentInformation` /
-   `ConsentForm` in google_mobile_ads) at startup, then the iOS ATT prompt, and only
-   then `MobileAds.instance.initialize()`. Without consent, request non-personalized ads.
-4. Implement `AdsService` (e.g. `AdMobAdsService`) that preloads one `NativeAd` per
-   placement (a `NativeTemplateStyle` "small" template matches the tile) and returns an
-   `AdWidget` from `nativeAd()`, or `null` when nothing is loaded. Register it in
-   `adsServiceProvider`. `AdTile` already adds the "Sponsorisé" label and takes no space
-   when there is no ad.
-5. **Meta Audience Network**: add it as a mediation network in AdMob, then add the
-   `gma_mediation_meta` package. No code change in the app.
-6. Store listings: declare ads ("Contains ads" on Google Play, data collection in the
-   App Store privacy labels) and add an ad-free option to the privacy policy if relevant.
+The look matches the admin site's preview (`AdForm.tsx`, `.app-*` classes).
+
+## Google / Meta (AdMob)
+
+- Packages: `google_mobile_ads`, `app_tracking_transparency`, `gma_mediation_meta`.
+- Ids (`lib/ads/admob.dart`, `AdMobIds`): debug builds always use Google's **test** units, and
+  so does a release built with `--dart-define=ADMOB_TEST=true` (to check the integration on a
+  phone before AdMob serves real ads).
+  Release Android: the native unit `ca-app-pub-2677762049193782/5707578972`. Release iOS: none
+  yet, so no network ads on iOS until the iOS app exists in AdMob.
+- App ids: Android `AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`, the real
+  one). iOS `Info.plist` `GADApplicationIdentifier` is **Google's test app id** for now: replace
+  it with the real one when the iOS app is created in AdMob (and set `_iosNative`).
+- **Consent**, the first time a network ad is needed in a launch (`adMobReadyProvider`): Google
+  UMP (`requestConsentInfoUpdate` + `loadAndShowConsentFormIfRequired`), then the iOS ATT prompt,
+  then `MobileAds.instance.initialize()`. Ads load only if `canRequestAds()`. The SDK applies the
+  choice (personalized or not) itself. Settings → Application shows « Choix publicitaires » when
+  Google requires it (EEA / UK) to change that choice.
+- The UMP form only appears if a **GDPR message is published** in AdMob → Privacy & messaging.
+- One `NativeAd` per tile, « small » template in the app's colours, loaded when the tile is
+  built and freed with it. No consent, no fill or an error: our own tile instead. The reason is
+  logged (`adb logcat | grep AdMob`).
+- **Real ads need AdMob's approval of the app**: until the app is published on Google Play and
+  linked in AdMob (Apps → App settings → Add store), AdMob serves few or no real ads (« no fill »,
+  error code 3). New ad units can also take a few hours to serve.
+- Meta: add Meta Audience Network as a mediation network in the AdMob console (the adapter
+  package is already in the app).
+
+## Demo mode
+
+Settings → Application → Demo ads (debug builds), or
+`flutter run --dart-define-from-file=config/env.json --dart-define=ADS_DEMO=true`: fake partners
+(carousel included) on even slots, fake network ads on odd ones, no server call, nothing
+counted. Screen tests: `test/screens_test.dart` (`*_ads*`, `partners*`).
+
+## Stores
+
+- Google Play: « Contains ads », and the Data safety form (advertising ID, approximate location).
+- App Store: privacy labels (identifiers used for advertising if ATT is allowed, coarse location).
+- Privacy policy (website `/confidentialite`): personalized ads and consent, approximate
+  position used to choose partner ads.
