@@ -4,8 +4,8 @@ Supabase Postgres, project **SeeU** (`klqzmegiydmwtmxfguvl`). This page describe
 `public` schema as deployed (generated from production's catalog on 2026-11-16, after
 migration `0011`), plus the storage buckets, jobs and the main flows. Migrations `0012`–`0014`
 (moderation & activity, public profiles, travel hints; applied 2026-11-18) and `0015`
-(event invitation links, removing a member; written 2026-11-18) are included below and marked
-*(0012)* … *(0015)*.
+(event invitation links, removing a member; written 2026-11-18) and `0016` (partner ads;
+written 2026-12-10) are included below and marked *(0012)* … *(0016)*.
 The website's entry point is [`API_SITE.md`](API_SITE.md).
 Source of truth: [`supabase/migrations/`](../supabase/migrations) (applied in order);
 SQL scenario tests: [`supabase/tests/`](../supabase/tests/README.md).
@@ -772,7 +772,7 @@ Columns `user_id` (**PK**, FK → `auth.users`), `note`, `created_at`. RLS enabl
 ### `admin_actions` *(0012)*
 
 Log of every admin action, written by the admin RPCs: `id`, `admin_id`, `action`
-(`ban` \| `unban` \| `report_status` \| `report_note`), `target_user`, `report_id`, `details` (jsonb:
+(`ban` \| `unban` \| `report_status` \| `report_note`; *(0016)* `ad_create` \| `ad_update` \| `ad_activate` \| `ad_deactivate` \| `ad_delete` \| `ad_settings`), `target_user`, `report_id`, `details` (jsonb:
 reason, from/to status, note), `created_at`. RLS enabled, no policy, no grants (read with `admin_list_actions`).
 
 ### `app_sessions` *(0012)*
@@ -781,6 +781,34 @@ One row per app session (foreground with gaps under 30 minutes), written by `tou
 Columns `id`, `user_id`, `started_at`, `last_seen_at`, `platform` (`android` \| `ios` \| `web` \| `other`),
 `app_version`. Indexes on `(user_id, last_seen_at desc)`, `started_at`, `last_seen_at`.
 RLS: `app_sessions_select_own`; no insert / update / delete for clients. Purged after 400 days (`seeu-purge-sessions`).
+
+### `partner_ads` *(0016)*
+
+Ads of partner venues, managed on the admin website (see [`API_SITE.md`](API_SITE.md) §3.4 for
+every column and rule). An ad covers the circle of `radius_km` around `lat`/`lng`; it is live when
+`active` and within `starts_at`/`ends_at` (`partner_ad_status()`: `active` \| `scheduled` \|
+`expired` \| `disabled`). Image in the public bucket `partner-ads` (admins write, storage
+policies `partner_ads_storage_*_admin`). RLS enabled, no policy, no grants.
+
+App RPCs (authenticated): `partner_ads_near(p_lat, p_lng, p_placement, p_limit)` — live ads
+covering the point (my `home_lat`/`home_lng` when none is sent) for a placement, weighted random
+order; `partner_ads_search(p_lat, p_lng, p_query, p_category, p_limit, p_offset)` — the
+"Partenaires" screen, nearest first; `get_partner_ad(p_id, p_lat, p_lng)`; `track_ad(p_ad, p_kind)`.
+They return jsonb `{id, title, description, category, image_path, place_name, address, city,
+country, lat, lng, website, phone, instagram, km}` and nothing when `ad_settings` switches
+partners off.
+
+### `ad_stats_daily` *(0016)*
+
+Counters per ad and day (Brussels time): `ad_id` (FK → `partner_ads`, on delete cascade), `day`,
+`kind` (`impression` \| `click` \| `website` \| `directions` \| `rdv_created`), `count`.
+**PK** `(ad_id, day, kind)`. No user id. RLS enabled, no policy, no grants (written by `track_ad`).
+
+### `ad_settings` *(0016)*
+
+One row (`id` = true): `ads_enabled`, `partners_enabled`, `networks_enabled` (Google / Meta),
+`feed_first` (3), `feed_every` (6), `updated_by`, `updated_at`. Read with `get_ad_settings()`,
+changed with `admin_update_ad_settings()`. RLS enabled, no policy, no grants.
 
 ### `event_links` *(0015)*
 

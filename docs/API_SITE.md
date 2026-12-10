@@ -217,6 +217,54 @@ reported photos only (storage policy `photos_storage_select_reported`).
 
 The account email is included for support; show it only inside `/admin`.
 
+### 3.4 Partner ads *(0016)*
+
+Cafés, bars, parties… created by admins and shown in the app to users near them (the device
+position, the place of the rendezvous being created, else their home city). Where no partner
+covers the user, the app shows Google / Meta ads instead (if switched on).
+
+**Targeting:** an ad covers the circle of `radius_km` (1–300, default 20) around its `lat`/`lng`.
+The site fills `lat`/`lng`/`city`/`country` from the address (Photon search, like the app:
+`https://photon.komoot.io/api/?q=…&lang=fr`), and may let the admin move the pin and the radius.
+
+**Image:** public bucket **`partner-ads`** (jpeg / png / webp, 2 MB max). Admins upload with their
+own session (storage policies check `is_admin()`); store the object path in `image_path`.
+Public URL: `<SUPABASE_URL>/storage/v1/object/public/partner-ads/<image_path>`. Suggested path:
+`<ad id or random uuid>.<ext>`. `admin_delete_ad` returns the path: remove the file afterwards.
+
+| RPC | Returns | Notes |
+| --- | --- | --- |
+| `admin_list_ads(p_status text = 'all', p_query text = null, p_category text = null, p_placement text = null, p_limit int = 50, p_offset int = 0)` | rows `ad jsonb, total_count bigint` | `p_status`: `all` \| `active` \| `scheduled` \| `expired` \| `disabled`; `p_query`: title, place or city (contains); newest first |
+| `admin_get_ad(p_id uuid)` | jsonb \| null | same `ad` object |
+| `admin_save_ad(p jsonb)` | uuid | creates (no `id`) or updates (`id`); on update a missing key is kept, `null` clears it; logs `ad_create` / `ad_update` |
+| `admin_set_ad_active(p_id uuid, p_active boolean)` | void | logs `ad_activate` / `ad_deactivate` |
+| `admin_delete_ad(p_id uuid)` | text (image path) | deletes the ad and its counters; logs `ad_delete` |
+| `admin_ad_stats(p_ad uuid = null, p_days int = 30)` | rows `day date, impressions, clicks, website, directions, rdv_created` | oldest first, days without data at 0, max 366; `p_ad` null = all ads |
+| `get_ad_settings()` | jsonb | `ads_enabled, partners_enabled, networks_enabled, feed_first, feed_every, updated_at` |
+| `admin_update_ad_settings(p jsonb)` | jsonb (new settings) | same keys, missing = unchanged; logs `ad_settings` |
+
+**`ad` object** (`admin_list_ads`, `admin_get_ad`): every column of `partner_ads`, plus `status`,
+`created_by_username`, `updated_by_username` and `stats_30d`
+(`{ impression, click, website, directions, rdv_created }`).
+
+| Key (for `admin_save_ad`) | Rules |
+| --- | --- |
+| `title` | required, 1–80 |
+| `description` | ≤ 1000 |
+| `category` | `cafe` \| `bar` \| `party` \| `restaurant` \| `activity` \| `culture` \| `other` (default) |
+| `image_path` | path in `partner-ads` |
+| `place_name` (≤ 120), `address` (≤ 200), `city` (≤ 120), `country` (≤ 80) | shown in the app |
+| `lat`, `lng` | required |
+| `radius_km` | 1–300, default 20 |
+| `website` | `https://` added when missing; `phone` (≤ 40); `instagram` (leading `@` removed) |
+| `placements` | array, subset of `feed`, `agenda`, `rdv_form`, `public_event`, `history` (default: all) |
+| `starts_at`, `ends_at` | ISO dates, both optional, `ends_at` after `starts_at` |
+| `active` | default true |
+| `weight` | 1–10, default 1: how often it comes up compared to the others around |
+
+Counters (`impression`, `click`, `website`, `directions`, `rdv_created`) are written by the app per
+day (Brussels time), with no user id.
+
 ### What a ban does
 
 `admin_ban_user` → `profiles.banned_at` set, `auth.users.banned_until` set (sign-in refused,
@@ -237,9 +285,12 @@ RPCs raise `seeu:<code>` in the message:
 | `user_not_found`, `report_not_found` | unknown id |
 | `bad_answer` | invalid status / reason value |
 | `banned` | any request made by a banned account |
+| `ad_not_found` | *(0016)* unknown ad id |
+| `ad_title_required`, `ad_place_required`, `ad_bad_dates` | *(0016)* `admin_save_ad`: no title, no lat/lng, end before start |
 
 ## 5. App-side RPCs (for reference, not for the site)
 
 `report_content`, `get_user_profile`, `people_near`, `touch_session`; *(0015)* `create_event_link`,
 `get_my_event_link`, `revoke_event_link`, `get_event_by_link`, `join_event_by_link`,
-`remove_event_member`: see [`DATABASE.md`](DATABASE.md) §6.
+`remove_event_member`; *(0016)* `partner_ads_near`, `partner_ads_search`, `get_partner_ad`, `track_ad`:
+see [`DATABASE.md`](DATABASE.md) §6.
