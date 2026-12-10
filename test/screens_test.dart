@@ -705,11 +705,22 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tutorial: an account that already has contacts gets no intro', (tester) async {
+  testWidgets('tutorial: an account that already has contacts gets no tutorial at all', (tester) async {
     applyLanguage('fr');
     await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh()));
-    await settle(tester);
+    await settle(tester, 20);
     expect(find.byType(WelcomeScreen), findsNothing);
+    final container = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
+    expect(container.read(onboardingProvider).autoTips, isFalse);
+    expect(coach(tester).debugBubble, isNull);
+  });
+
+  test('tutorial: an account older than 48 h is an existing one', () {
+    final now = DateTime(2026, 12, 11, 12);
+    expect(isExistingAccount(now.subtract(const Duration(days: 30)), now: now), isTrue);
+    expect(isExistingAccount(now.subtract(const Duration(hours: 49)), now: now), isTrue);
+    expect(isExistingAccount(now.subtract(const Duration(minutes: 5)), now: now), isFalse);
+    expect(isExistingAccount(null, now: now), isFalse);
   });
 
   // The "?" of each page: every element in turn, each lit right on it, at 375

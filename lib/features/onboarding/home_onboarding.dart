@@ -1,9 +1,9 @@
 // Starts the tutorial from Home, once Home is really on screen:
 //   • new account, no contacts, came from nowhere → the intro pages (/welcome);
 //   • new account that came from an invitation    → one short "welcome" sheet.
-// An account that already has contacts on its first launch here (a reinstall,
-// another phone) has seen the intro: only the bubbles remain, each the first
-// time its element shows up (coach.dart).
+// An existing account (older than existingAccountAge, or that already has
+// contacts on its first launch here: a reinstall, another phone) gets no
+// tutorial at all: no intro, no automatic bubbles (the "?" still explains).
 // Once the intro is over (or already seen), Home asks for the approximate
 // location, once per launch: partner places and ads around the user, nearby
 // places first in the place search.
@@ -86,7 +86,7 @@ class _HomeOnboardingState extends ConsumerState<HomeOnboarding> {
     if (!ob.loaded || !ob.shows(Tip.intro) || contacts == null) return;
     final notifier = ref.read(onboardingProvider.notifier);
 
-    if (contacts.isNotEmpty) return notifier.markDone(Tip.intro);
+    if (contacts.isNotEmpty) return notifier.skipAll();
     final planned = ref.read(plannedRdvProvider).value;
     if (planned == null) return;
     _busy = true;

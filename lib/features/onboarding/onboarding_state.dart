@@ -10,6 +10,9 @@
 // and the "?" of every page explains the whole page again.
 // "Passer" on the intro pages stops the automatic bubbles ("?" still works);
 // Settings → "Revoir le tutoriel" starts over.
+// The tutorial is for new accounts only: an account opened on this phone for
+// the first time that is older than [existingAccountAge] (or already has
+// contacts, see home_onboarding.dart) gets no intro and no automatic bubbles.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,6 +48,13 @@ class OnboardingState {
       );
 }
 
+/// Older than this when first opened on a phone: an existing account, no tutorial.
+const existingAccountAge = Duration(hours: 48);
+
+/// An account created more than [existingAccountAge] ago (false when unknown).
+bool isExistingAccount(DateTime? created, {DateTime? now}) =>
+    created != null && (now ?? DateTime.now()).difference(created) > existingAccountAge;
+
 final onboardingProvider = NotifierProvider<OnboardingNotifier, OnboardingState>(OnboardingNotifier.new);
 
 class OnboardingNotifier extends Notifier<OnboardingState> {
@@ -70,6 +80,12 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       final done = (p.getStringList(_doneKey) ?? const []).map((n) => Tip.values.where((t) => t.name == n).firstOrNull).nonNulls.toSet();
       // The intro seen with the first tutorial counts.
       if (p.getStringList('onboarding.$uid.done')?.contains('intro') ?? false) done.add(Tip.intro);
+      // First time this account opens on this phone, and it isn't new: no tutorial.
+      if (!p.containsKey(_doneKey) && done.isEmpty && isExistingAccount(ref.read(sessionProvider).accountCreatedAt)) {
+        state = const OnboardingState(loaded: true, done: {Tip.intro}, skipped: true);
+        _save();
+        return;
+      }
       state = OnboardingState(
         loaded: true,
         done: {...state.done, ...done},
@@ -99,7 +115,8 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
     _save();
   }
 
-  /// "Passer" on the intro pages: no more bubbles on their own.
+  /// "Passer" on the intro pages, or an existing account: no more bubbles on
+  /// their own.
   void skipAll() {
     state = state.copyWith(done: {...state.done, Tip.intro}, skipped: true);
     _save();

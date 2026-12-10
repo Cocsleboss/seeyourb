@@ -58,6 +58,9 @@ class SessionController extends ChangeNotifier {
   bool get isBanned => signedIn && (banned || profile?.bannedAt != null);
 
   String? get userId => session?.user.id;
+
+  /// When the signed-in account was created (null when unknown).
+  DateTime? get accountCreatedAt => DateTime.tryParse(session?.user.createdAt ?? '');
   bool get signedIn => session != null;
   bool get needsUsername => signedIn && profile != null && (profile!.username == null || profile!.username!.isEmpty);
 
