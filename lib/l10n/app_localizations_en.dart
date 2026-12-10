@@ -1838,7 +1838,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get time => 'Time';
 
   @override
-  String get titleOptional => 'Title';
+  String get titleOptional => 'Title (optional)';
 
   @override
   String get placeOptional => 'Place';
@@ -3376,6 +3376,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get houseAdShort => 'Become a SeeU partner';
+
+  @override
+  String autoTitleWith(String names) {
+    return 'Meetup with $names';
+  }
+
+  @override
+  String autoTitleWithMore(String names, int n) {
+    return 'Meetup with $names and $n others';
+  }
+
+  @override
+  String autoTitleAt(String place) {
+    return 'Meetup at $place';
+  }
+
+  @override
+  String get autoTitleAtMine => 'Meetup at my place';
+
+  @override
+  String get autoTitleDefault => 'Meetup';
+
+  @override
+  String get formCheckBelow =>
+      'Date, title, place: check the details, then confirm.';
 
   @override
   String get publicProfileTitle => 'Public profile & sharing';

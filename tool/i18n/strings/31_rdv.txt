@@ -43,7 +43,7 @@ saveChanges | Enregistrer les modifications | Save changes
 planTheRdv | Planifier le rendez-vous | Plan the event
 date | Date | Date
 time | Heure | Time
-titleOptional | Titre | Title
+titleOptional | Titre (facultatif) | Title (optional)
 placeOptional | Lieu | Place
 placeHint | Café, adresse, visio… | Café, address, video call…
 notesOptional | Notes | Notes

@@ -24,3 +24,11 @@ adPrivacyChoicesSub | Modifier votre accord pour les pubs personnalisées | Chan
 houseAdTitle | Votre lieu ici ? | Your place here?
 houseAdBody | Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin. | Café, bar, party… Show your place to SeeU users nearby.
 houseAdShort | Devenez partenaire SeeU | Become a SeeU partner
+
+# Rendezvous form: optional title (the hint shows the title it gets), first tap shows the fields below
+autoTitleWith | Rdv avec {names} | Meetup with {names}
+autoTitleWithMore | Rdv avec {names} et {n} autres | Meetup with {names} and {n} others
+autoTitleAt | Rdv à {place} | Meetup at {place}
+autoTitleAtMine | Rdv chez moi | Meetup at my place
+autoTitleDefault | Rendez-vous | Meetup
+formCheckBelow | Date, titre, lieu : vérifiez les détails, puis validez. | Date, title, place: check the details, then confirm.

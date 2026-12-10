@@ -1151,7 +1151,7 @@
   "planTheRdv": "Planifier le rendez-vous",
   "date": "Date",
   "time": "Heure",
-  "titleOptional": "Titre",
+  "titleOptional": "Titre (facultatif)",
   "placeOptional": "Lieu",
   "placeHint": "Café, adresse, visio…",
   "notesOptional": "Notes",
@@ -1969,6 +1969,36 @@
   "houseAdTitle": "Votre lieu ici ?",
   "houseAdBody": "Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin.",
   "houseAdShort": "Devenez partenaire SeeU",
+  "autoTitleWith": "Rdv avec {names}",
+  "@autoTitleWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "autoTitleWithMore": "Rdv avec {names} et {n} autres",
+  "@autoTitleWithMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "autoTitleAt": "Rdv à {place}",
+  "@autoTitleAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "autoTitleAtMine": "Rdv chez moi",
+  "autoTitleDefault": "Rendez-vous",
+  "formCheckBelow": "Date, titre, lieu : vérifiez les détails, puis validez.",
   "publicProfileTitle": "Profil public et partage",
   "publicProfileRowSub": "Votre lien, ce que les autres voient, vos événements publics",
   "myProfileLink": "Votre lien de profil",

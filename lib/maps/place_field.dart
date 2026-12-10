@@ -36,9 +36,25 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
   bool _searching = false;
   bool _failed = false;
   int _seq = 0;
+  final _fieldKey = GlobalKey();
+  Timer? _revealTimer;
+
+  /// Typing a place: the field goes to the top of the page, so the
+  /// suggestions under it aren't hidden by the keyboard.
+  void _reveal() {
+    _revealTimer?.cancel();
+    // After the keyboard has opened (the visible height has shrunk).
+    _revealTimer = Timer(const Duration(milliseconds: 350), () {
+      final ctx = _fieldKey.currentContext;
+      if (mounted && ctx != null) {
+        Scrollable.ensureVisible(ctx, alignment: 0.02, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      }
+    });
+  }
 
   @override
   void dispose() {
+    _revealTimer?.cancel();
     _debounce?.cancel();
     super.dispose();
   }
@@ -60,7 +76,10 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
       try {
         final near = await ref.read(searchBiasProvider.future).catchError((_) => null);
         final r = await ref.read(placeSearchProvider).search(v, lang: lang, near: near, cities: widget.cities);
-        if (mounted && seq == _seq) setState(() => (_results = r, _failed = false));
+        if (mounted && seq == _seq) {
+          setState(() => (_results = r, _failed = false));
+          if (r.isNotEmpty) _reveal();
+        }
       } catch (_) {
         if (mounted && seq == _seq) setState(() => (_results = const [], _failed = true));
       } finally {
@@ -106,7 +125,14 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
     final c = context.colors;
     final picked = widget.lat != null && widget.lng != null;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      AppTextField(
+      Focus(
+        key: _fieldKey,
+        canRequestFocus: false,
+        skipTraversal: true,
+        onFocusChange: (focused) {
+          if (focused) _reveal();
+        },
+        child: AppTextField(
         controller: widget.controller,
         hint: widget.hint ?? tr.placeSearchHint,
         maxLength: 200,
@@ -134,6 +160,7 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
                   ),
               ])
             : null,
+      ),
       ),
       // Places that aren't addresses: one tap.
       if (widget.controller.text.isEmpty && !widget.cities)

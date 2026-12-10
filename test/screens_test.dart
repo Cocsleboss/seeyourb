@@ -781,6 +781,19 @@ void main() {
     }
   });
 
+  testWidgets('rdv form: the title is optional, its hint is the title it gets', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/rdv/new?contact=andrea', Brightness.light, const []));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text(tr.autoTitleWith('Andrea')), findsOneWidget);
+    expect(find.text(tr.titleRequired), findsNothing);
+  });
+
   // French in light + dark, English in light (catches longer strings overflowing).
   for (final (lang, brightness) in [('fr', Brightness.light), ('fr', Brightness.dark), ('en', Brightness.light)]) {
     for (final MapEntry(key: name, value: (location, overrides)) in screens.entries) {

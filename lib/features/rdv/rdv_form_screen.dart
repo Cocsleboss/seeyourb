@@ -2,6 +2,8 @@
 // visibility (privé / entre amis / public), one date or several timeslots,
 // my contacts, invitations to friends. Members (not organizer) only edit
 // their personal fields (notes, contacts, status).
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -190,16 +192,53 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
   bool get _contactsRequired => false;
 
 
-  bool _titleMissing = false;
   bool _linkInvalid = false;
 
+  /// Where the date / title / place start, and the fields that can be wrong.
+  final _whenKey = GlobalKey();
+  final _linkKey = GlobalKey();
+  final _slotsKey = GlobalKey();
+
+  /// The first tap on "Planifier" with nothing below the contacts filled in
+  /// shows those fields (on small phones the contacts fill the screen).
+  bool _reviewed = false;
+
+  void _reveal(GlobalKey key) {
+    final ctx = key.currentContext;
+    if (ctx != null) Scrollable.ensureVisible(ctx, alignment: 0.05, duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
+  }
+
+  /// The title is optional: "Rdv avec Léa, Tom", else "Rdv à Café Belga", else "Rendez-vous".
+  String get _autoTitle {
+    final names = _selectedContacts.map((c) => c.name).toList();
+    if (names.isNotEmpty) {
+      return names.length <= 3 ? tr.autoTitleWith(names.join(', ')) : tr.autoTitleWithMore(names.take(2).join(', '), names.length - 2);
+    }
+    final place = _location.text.split(',').first.trim();
+    if (place.isNotEmpty && place != tr.placeVideo && place != tr.placeTbd) {
+      return place == tr.placeAtMine ? tr.autoTitleAtMine : tr.autoTitleAt(place);
+    }
+    return tr.autoTitleDefault;
+  }
+
   Future<void> _save() async {
-    setState(() => _titleMissing = _organizer && _title.text.trim().isEmpty);
+    FocusScope.of(context).unfocus();
     if (_contactsRequired && _selected.isEmpty) return setState(() => _error = tr.chooseOneContact);
-    if (_titleMissing) return;
-    if (_organizer && _link.text.trim().isNotEmpty && normalizeLink(_link.text) == null) return setState(() => _linkInvalid = true);
+    if (_organizer && _link.text.trim().isNotEmpty && normalizeLink(_link.text) == null) {
+      setState(() => _linkInvalid = true);
+      return _reveal(_linkKey);
+    }
     final slots = (_slots.toSet().toList()..sort());
-    if (_multi && slots.length < 2) return setState(() => _error = tr.slotsAtLeastTwo);
+    if (_multi && slots.length < 2) {
+      setState(() => _error = tr.slotsAtLeastTwo);
+      return _reveal(_slotsKey);
+    }
+    if (!_editing && _organizer && !_reviewed && _title.text.trim().isEmpty && _location.text.trim().isEmpty) {
+      _reviewed = true;
+      _reveal(_whenKey);
+      showToast(tr.formCheckBelow, kind: ToastKind.info);
+      return;
+    }
     setState(() {
       _error = null;
       _busy = true;
@@ -211,7 +250,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
     final input = EventInput(
       rdvId: widget.existing?.id,
       visibility: _visibility,
-      title: _title.text,
+      title: _organizer && _title.text.trim().isEmpty ? _autoTitle : _title.text,
       location: _location.text,
       description: _description.text,
       notes: _notes.text,
@@ -367,7 +406,8 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                     AppCard(
                       padding: EdgeInsets.zero,
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 260),
+                        // Small phones: the fields below the contacts must still show.
+                        constraints: BoxConstraints(maxHeight: math.min(260, MediaQuery.sizeOf(context).height * 0.26)),
                         child: shown.isEmpty
                             ? Padding(
                                 padding: const EdgeInsets.all(20),
@@ -399,6 +439,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
 
           // 2. When: one date or several timeslots (organizer)
           if (_organizer) ...[
+            SizedBox(key: _whenKey, height: 0),
             if (_visibility != EventVisibility.public && !(_editing && !_multi && e!.status != RdvStatus.planifie)) ...[
               const SizedBox(height: 16),
               CoachTarget(
@@ -420,6 +461,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                 tip: Tip.formSlots,
                 trim: _fieldGap,
                 child: _SlotsEditor(
+                  key: _slotsKey,
                   slots: _slots,
                   error: _error == tr.slotsAtLeastTwo ? _error : null,
                   onChanged: (v) => setState(() => _slots = v),
@@ -472,19 +514,11 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                 );
               }),
             // 3. Title, place, description
+            // Optional: left empty, the hint is the title it gets.
             LabeledField(
               label: tr.titleOptional,
               icon: LucideIcons.type,
-              required: true,
-              error: _titleMissing ? tr.titleRequired : null,
-              child: AppTextField(
-                controller: _title,
-                hint: tr.titleExample,
-                maxLength: 120,
-                onChanged: (v) {
-                  if (_titleMissing && v.trim().isNotEmpty) setState(() => _titleMissing = false);
-                },
-              ),
+              child: AppTextField(controller: _title, hint: _autoTitle, maxLength: 120),
             ),
             LabeledField(
               label: tr.placeOptional,
@@ -503,6 +537,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
               ]),
             ),
             LabeledField(
+              key: _linkKey,
               label: tr.linkLabel,
               icon: LucideIcons.link,
               error: _linkInvalid ? tr.errBadLink : null,
@@ -674,7 +709,7 @@ class VisibilityPicker extends StatelessWidget {
 }
 
 class _SlotsEditor extends StatelessWidget {
-  const _SlotsEditor({required this.slots, required this.onChanged, this.error});
+  const _SlotsEditor({super.key, required this.slots, required this.onChanged, this.error});
   final List<DateTime> slots;
   final ValueChanged<List<DateTime>> onChanged;
   final String? error;

@@ -2915,7 +2915,7 @@ abstract class AppLocalizations {
   /// No description provided for @titleOptional.
   ///
   /// In fr, this message translates to:
-  /// **'Titre'**
+  /// **'Titre (facultatif)'**
   String get titleOptional;
 
   /// No description provided for @placeOptional.
@@ -5485,6 +5485,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Devenez partenaire SeeU'**
   String get houseAdShort;
+
+  /// No description provided for @autoTitleWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rdv avec {names}'**
+  String autoTitleWith(String names);
+
+  /// No description provided for @autoTitleWithMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rdv avec {names} et {n} autres'**
+  String autoTitleWithMore(String names, int n);
+
+  /// No description provided for @autoTitleAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rdv à {place}'**
+  String autoTitleAt(String place);
+
+  /// No description provided for @autoTitleAtMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rdv chez moi'**
+  String get autoTitleAtMine;
+
+  /// No description provided for @autoTitleDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous'**
+  String get autoTitleDefault;
+
+  /// No description provided for @formCheckBelow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date, titre, lieu : vérifiez les détails, puis validez.'**
+  String get formCheckBelow;
 
   /// No description provided for @publicProfileTitle.
   ///
