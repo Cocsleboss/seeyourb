@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <!-- Approximate location: nearby places first in the place search -->
+    <!-- Approximate location: nearby places first in the place search, partner places around me -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <application
         android:label="SeeU"
@@ -59,6 +59,11 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="seeu_default" />
+        <!-- AdMob app id (Google / Meta ads where no partner covers the user, see lib/ads/admob.dart).
+             Required by the SDK: the app crashes at launch without it. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-2677762049193782~3409939880"/>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

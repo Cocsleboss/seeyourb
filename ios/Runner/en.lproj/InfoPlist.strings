@@ -5,4 +5,5 @@
 "NSCalendarsUsageDescription" = "Add your SeeU events to your calendar.";
 "NSCalendarsWriteOnlyAccessUsageDescription" = "Add your SeeU events to your calendar.";
 "NSCalendarsFullAccessUsageDescription" = "Add your SeeU events to your calendar.";
-"NSLocationWhenInUseUsageDescription" = "SeeU uses your approximate location to suggest nearby places first when you search for a place.";
+"NSLocationWhenInUseUsageDescription" = "SeeU uses your approximate location to suggest nearby places first when you search for a place, and to show partner places near you.";
+"NSUserTrackingUsageDescription" = "Your consent lets us show ads that better match your interests. Without it, you'll see as many ads, just less relevant ones.";

@@ -30,7 +30,29 @@
 		<string>maps</string>
 	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>SeeU utilise votre position approximative pour proposer d'abord les lieux proches quand vous cherchez un endroit.</string>
+	<string>SeeU utilise votre position approximative pour proposer d'abord les lieux proches quand vous cherchez un endroit, et pour montrer les lieux partenaires près de chez vous.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Votre accord permet d'afficher des publicités plus adaptées à vos centres d'intérêt. Sans accord, vous verrez autant de pubs, mais moins pertinentes.</string>
+	<!-- AdMob: Google's TEST app id until the iOS app exists in AdMob (replace it then; see lib/ads/admob.dart).
+	     Required by the SDK: the app crashes at launch without it. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<!-- SKAdNetwork ids: Google, then Meta Audience Network (mediation). -->
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>v9wttpbfk9.skadnetwork</string>
+		</dict>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>n38lu8286q.skadnetwork</string>
+		</dict>
+	</array>
 	<key>NSContactsUsageDescription</key>
 	<string>SeeU lit les contacts que vous choisissez d'importer (nom, téléphone, email, anniversaire, notes). Rien n'est envoyé sans votre confirmation.</string>
 	<key>NSCameraUsageDescription</key>

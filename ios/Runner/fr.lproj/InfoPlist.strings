@@ -5,4 +5,5 @@
 "NSCalendarsUsageDescription" = "Ajoutez vos rendez-vous SeeU à votre calendrier.";
 "NSCalendarsWriteOnlyAccessUsageDescription" = "Ajoutez vos rendez-vous SeeU à votre calendrier.";
 "NSCalendarsFullAccessUsageDescription" = "Ajoutez vos rendez-vous SeeU à votre calendrier.";
-"NSLocationWhenInUseUsageDescription" = "SeeU utilise votre position approximative pour proposer d'abord les lieux proches quand vous cherchez un endroit.";
+"NSLocationWhenInUseUsageDescription" = "SeeU utilise votre position approximative pour proposer d'abord les lieux proches quand vous cherchez un endroit, et pour montrer les lieux partenaires près de chez vous.";
+"NSUserTrackingUsageDescription" = "Votre accord permet d'afficher des publicités plus adaptées à vos centres d'intérêt. Sans accord, vous verrez autant de pubs, mais moins pertinentes.";
