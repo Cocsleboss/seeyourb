@@ -4265,7 +4265,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoAdsHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Affiche de fausses annonces pour juger de leur intégration (mode développement).'**
+  /// **'Affiche de faux partenaires et de fausses pubs pour juger de leur intégration (mode développement).'**
   String get demoAdsHelp;
 
   /// No description provided for @adCta.
@@ -5335,6 +5335,156 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vos amis SeeU le verront et pourront le rejoindre. Vous pourrez aussi inviter avec un lien.'**
   String get withWhomEmptyFriends;
+
+  /// No description provided for @adSee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get adSee;
+
+  /// No description provided for @adCatCafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café'**
+  String get adCatCafe;
+
+  /// No description provided for @adCatBar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bar'**
+  String get adCatBar;
+
+  /// No description provided for @adCatParty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soirée'**
+  String get adCatParty;
+
+  /// No description provided for @adCatRestaurant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurant'**
+  String get adCatRestaurant;
+
+  /// No description provided for @adCatActivity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité'**
+  String get adCatActivity;
+
+  /// No description provided for @adCatCulture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Culture'**
+  String get adCatCulture;
+
+  /// No description provided for @adCatOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get adCatOther;
+
+  /// No description provided for @partnersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieux partenaires'**
+  String get partnersTitle;
+
+  /// No description provided for @partnersCityHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher une ville'**
+  String get partnersCityHint;
+
+  /// No description provided for @partnersAroundMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autour de moi'**
+  String get partnersAroundMe;
+
+  /// No description provided for @partnersNoneIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de partenaires à {city}'**
+  String partnersNoneIn(String city);
+
+  /// No description provided for @partnersNoneHere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de partenaires par ici'**
+  String get partnersNoneHere;
+
+  /// No description provided for @partnersTryCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cherchez une autre ville en haut de l\'écran.'**
+  String get partnersTryCity;
+
+  /// No description provided for @partnersNoLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position indisponible : cherchez une ville.'**
+  String get partnersNoLocation;
+
+  /// No description provided for @partnerCreateRdv.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un rdv ici'**
+  String get partnerCreateRdv;
+
+  /// No description provided for @partnerPickPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir ce lieu'**
+  String get partnerPickPlace;
+
+  /// No description provided for @partnerDirections.
+  ///
+  /// In fr, this message translates to:
+  /// **'Itinéraire'**
+  String get partnerDirections;
+
+  /// No description provided for @partnerWebsite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Site web'**
+  String get partnerWebsite;
+
+  /// No description provided for @partnerCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler'**
+  String get partnerCall;
+
+  /// No description provided for @adPrivacyChoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix publicitaires'**
+  String get adPrivacyChoices;
+
+  /// No description provided for @adPrivacyChoicesSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier votre accord pour les pubs personnalisées'**
+  String get adPrivacyChoicesSub;
+
+  /// No description provided for @houseAdTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre lieu ici ?'**
+  String get houseAdTitle;
+
+  /// No description provided for @houseAdBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin.'**
+  String get houseAdBody;
+
+  /// No description provided for @houseAdShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devenez partenaire SeeU'**
+  String get houseAdShort;
 
   /// No description provided for @publicProfileTitle.
   ///

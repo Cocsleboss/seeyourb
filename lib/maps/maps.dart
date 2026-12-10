@@ -101,25 +101,42 @@ class PhotonPlaceSearch implements PlaceSearch {
 
 final placeSearchProvider = Provider<PlaceSearch>((ref) => PhotonPlaceSearch());
 
+LatLng _round(double lat, double lng) => LatLng((lat * 100).round() / 100, (lng * 100).round() / 100);
+
+/// The phone's approximate position, rounded to ~1 km (0.01°) before it
+/// leaves the phone. [ask]: show the permission prompt when it was never asked.
+/// Never waits forever: past 10 s (prompt included: 60 s), no position.
+Future<LatLng?> _devicePosition({required bool ask}) =>
+    _readPosition(ask: ask).timeout(Duration(seconds: ask ? 60 : 10), onTimeout: () => null);
+
+Future<LatLng?> _readPosition({required bool ask}) async {
+  try {
+    if (!await Geolocator.isLocationServiceEnabled()) return null;
+    var perm = await Geolocator.checkPermission();
+    if (ask && perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+    if (perm != LocationPermission.whileInUse && perm != LocationPermission.always) return null;
+    final pos = await Geolocator.getLastKnownPosition() ??
+        await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 5)));
+    return _round(pos.latitude, pos.longitude);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Approximate position, asking for the permission once (place search, "around me").
+final devicePositionProvider = FutureProvider<LatLng?>((ref) => _devicePosition(ask: true));
+
+/// Approximate position only if location is already allowed: never shows the
+/// prompt (ads must not ask for it). Null: the server uses my home city.
+/// Invalidated once [devicePositionProvider] got a position.
+final quietPositionProvider = FutureProvider<LatLng?>((ref) => _devicePosition(ask: false));
+
 /// Where to look first in the place search ("Belga Café" → Brussels, not
 /// Argentina). The phone's approximate position (asked once, rounded to
 /// ~1 km before it leaves the phone), else the area of my events, else none.
 final searchBiasProvider = FutureProvider<LatLng?>((ref) async {
-  LatLng round(double lat, double lng) => LatLng((lat * 100).round() / 100, (lng * 100).round() / 100);
-  try {
-    if (await Geolocator.isLocationServiceEnabled()) {
-      var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.whileInUse || perm == LocationPermission.always) {
-        final pos = await Geolocator.getLastKnownPosition() ??
-            await Geolocator.getCurrentPosition(
-                locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 5)));
-        return round(pos.latitude, pos.longitude);
-      }
-    }
-  } catch (_) {
-    // no location: fall back below
-  }
+  final device = await ref.watch(devicePositionProvider.future);
+  if (device != null) return device;
   final events = [...?ref.read(plannedRdvProvider).value, ...?ref.read(historyProvider).value]
       .where((r) => r.event?.lat != null && r.event?.lng != null)
       .take(20)
@@ -127,7 +144,7 @@ final searchBiasProvider = FutureProvider<LatLng?>((ref) async {
   if (events.isEmpty) return null;
   final lat = events.map((r) => r.event!.lat!).reduce((a, b) => a + b) / events.length;
   final lng = events.map((r) => r.event!.lng!).reduce((a, b) => a + b) / events.length;
-  return round(lat, lng);
+  return _round(lat, lng);
 });
 
 IconData placeIcon(String? kind) => switch (kind) {

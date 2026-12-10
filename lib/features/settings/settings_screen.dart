@@ -31,6 +31,7 @@ import '../home/push_banner.dart';
 import '../onboarding/coach.dart';
 import '../onboarding/onboarding_state.dart';
 import '../../core/i18n.dart';
+import '../../ads/admob.dart';
 import '../../ads/ads.dart';
 import '../../ui/language.dart';
 import '../../maps/place_field.dart';
@@ -494,6 +495,16 @@ class _AppSection extends ConsumerWidget {
           },
         ),
         ),
+        // EEA / UK: Google asks for a way to change the ad consent.
+        if (ref.watch(adPrivacyOptionsProvider).value ?? false)
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            leading: Icon(LucideIcons.shieldCheck, color: context.colors.brandText),
+            title: Text(tr.adPrivacyChoices, style: TextStyle(fontWeight: FontWeight.w600, color: context.colors.text)),
+            subtitle: Text(tr.adPrivacyChoicesSub, style: TextStyle(color: context.colors.textMuted, fontSize: 13.5)),
+            trailing: Icon(LucideIcons.chevronRight, color: context.colors.textMuted),
+            onTap: showAdPrivacyOptions,
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           child: _ReadOnly(label: tr.version, value: info == null ? '…' : '${info.version} (${info.buildNumber})'),

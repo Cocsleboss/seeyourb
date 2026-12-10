@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../ads/ads.dart';
+import '../../ads/partner_widgets.dart';
 import '../../core/i18n.dart';
 import '../../core/features.dart';
 import 'travel_hint.dart';
@@ -29,12 +31,29 @@ import '../onboarding/coach.dart';
 
 const maxSlots = 10;
 
+/// A new rendezvous started from a partner ("Créer un rdv ici"): its place.
+class RdvPrefill {
+  const RdvPrefill({required this.location, this.lat, this.lng, this.link, this.partnerAdId});
+
+  factory RdvPrefill.fromPartner(PartnerAd ad) =>
+      RdvPrefill(location: ad.placeLabel, lat: ad.lat, lng: ad.lng, link: ad.website, partnerAdId: ad.id);
+
+  final String location;
+  final double? lat;
+  final double? lng;
+  final String? link;
+
+  /// Counted as "rdv_created" for the partner once the rendezvous is saved.
+  final String? partnerAdId;
+}
+
 /// The space a LabeledField leaves under itself: not part of what a bubble lights.
 const _fieldGap = EdgeInsets.only(bottom: 16);
 
 class RdvFormScreen extends ConsumerWidget {
-  const RdvFormScreen({super.key, this.editId, this.preselectContactId, this.initialVisibility});
+  const RdvFormScreen({super.key, this.editId, this.preselectContactId, this.initialVisibility, this.prefill});
   final String? editId;
+  final RdvPrefill? prefill;
   final String? preselectContactId;
   final EventVisibility? initialVisibility;
 
@@ -62,12 +81,14 @@ class RdvFormScreen extends ConsumerWidget {
       existingSlots: slots?.value ?? const [],
       preselect: preselectContactId,
       initialVisibility: initialVisibility,
+      prefill: editId == null ? prefill : null,
     );
   }
 }
 
 class _RdvForm extends ConsumerStatefulWidget {
-  const _RdvForm({required this.contacts, this.existing, this.existingSlots = const [], this.preselect, this.initialVisibility});
+  const _RdvForm({required this.contacts, this.existing, this.existingSlots = const [], this.preselect, this.initialVisibility, this.prefill});
+  final RdvPrefill? prefill;
   final List<Contact> contacts;
   final Rendezvous? existing;
   final List<EventSlot> existingSlots;
@@ -97,6 +118,9 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
   /// Map position of the place (picked in the place search); null = free text.
   double? _lat;
   double? _lng;
+
+  /// The place is a partner's (picked in the carousel): counted once saved.
+  String? _partnerAdId;
   bool _busy = false;
   String? _error;
 
@@ -132,6 +156,14 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
     _guestsCanInvite = e?.event?.guestsCanInvite ?? true;
     _lat = e?.event?.lat;
     _lng = e?.event?.lng;
+    final p = widget.prefill;
+    if (p != null) {
+      _location.text = p.location;
+      _lat = p.lat;
+      _lng = p.lng;
+      if (p.link != null && normalizeLink(p.link!) != null) _link.text = p.link!;
+      _partnerAdId = p.partnerAdId;
+    }
     _slots = widget.existingSlots.isNotEmpty
         ? [for (final s in widget.existingSlots) s.startsAt]
         : [at, at.add(const Duration(days: 1))];
@@ -206,6 +238,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
     if (!mounted) return;
     setState(() => _busy = false);
     if (id == null) return;
+    if (!_editing && _partnerAdId != null) ref.read(adTrackerProvider).trackId(_partnerAdId!, 'rdv_created');
     refreshData(ref);
     if (_editing) {
       context.pop();
@@ -213,6 +246,19 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
       final alone = _visibility == EventVisibility.private && _selected.isEmpty;
       context.pushReplacement(alone ? '/rdv/$id?share=1' : '/rdv/$id');
     }
+  }
+
+  /// "Choisir ce lieu" in the carousel: the partner becomes the place.
+  void _usePartner(PartnerAd ad) {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _location.text = ad.placeLabel;
+      _lat = ad.lat;
+      _lng = ad.lng;
+      if (_link.text.trim().isEmpty && ad.website != null && normalizeLink(ad.website!) != null) _link.text = ad.website!;
+      _linkInvalid = false;
+      _partnerAdId = ad.id;
+    });
   }
 
   @override
@@ -448,10 +494,12 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                   controller: _location,
                   lat: _lat,
                   lng: _lng,
-                  onPlace: (p) => setState(() => (_lat = p?.lat, _lng = p?.lng)),
+                  onPlace: (p) => setState(() => (_lat = p?.lat, _lng = p?.lng, _partnerAdId = null)),
                 ),
                 // Far from home: who lives there ("you could see them during your stay")
                 if (_lat != null && _lng != null) TravelFormHint(lat: _lat!, lng: _lng!, eventId: widget.existing?.eventId),
+                // New events only: a partner around the place (or a small ad), not once a partner is the place.
+                if (!_editing && _partnerAdId == null) FormAdBanner(lat: _lat, lng: _lng, onPick: _usePartner),
               ]),
             ),
             LabeledField(

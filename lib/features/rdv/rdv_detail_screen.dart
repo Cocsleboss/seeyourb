@@ -29,6 +29,7 @@ import '../events/chat.dart';
 import '../events/event_widgets.dart';
 import '../events/moderation.dart';
 import '../events/slot_poll.dart';
+import '../../ads/ads.dart';
 import '../../core/i18n.dart';
 import '../../core/features.dart';
 import '../events/event_share.dart';
@@ -371,6 +372,9 @@ class _BodyState extends ConsumerState<_Body> {
           AppButton(tr.addToCalendar,
               icon: LucideIcons.calendarPlus, variant: ButtonVariant.secondary, full: true, onPressed: _addToCalendar),
         ],
+
+        // 5b. Ad: a partner around the event's place (else around me)
+        AdTile(AdPlacement.rdvDetail, padding: const EdgeInsets.only(top: 24), lat: rdv.event?.lat, lng: rdv.event?.lng),
 
         // 6. Photos
         CoachTarget(

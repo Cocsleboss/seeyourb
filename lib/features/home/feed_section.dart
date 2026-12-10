@@ -94,6 +94,7 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
       await ref.read(feedProvider(key).future);
     }
 
+    final adRhythm = ref.watch(adSettingsProvider).value ?? AdSettings.defaults;
     final intro = Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 12),
       child: Text(_public ? tr.exploreIntro : tr.friendsFeedIntro, style: TextStyle(color: c.textMuted, fontSize: 14.5, height: 1.35)),
@@ -140,7 +141,7 @@ class _FeedSectionState extends ConsumerState<FeedSection> {
               ]),
             ),
           ...withAds([for (final (i, e) in shown.indexed) CoachTarget(tip: Tip.homeFeed, enabled: i == 0, radius: Radii.card, child: EventCard(event: e))], _public ? AdPlacement.exploreFeed : AdPlacement.friendsFeed,
-              first: _public ? 3 : 1, every: 5),
+              first: adRhythm.feedFirst, every: adRhythm.feedEvery),
           if (!_end && first.length >= 30)
             Padding(
               padding: const EdgeInsets.only(top: 4),

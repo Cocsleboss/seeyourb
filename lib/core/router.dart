@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../ads/partners_screen.dart';
 import '../data/providers.dart';
 import '../ui/feedback.dart';
 import '../features/auth/complete_profile_screen.dart';
@@ -119,7 +120,23 @@ final routerProvider = Provider<GoRouter>((ref) {
             RdvFormScreen(
               preselectContactId: s.uri.queryParameters['contact'],
               initialVisibility: s.uri.queryParameters['vis'] == null ? null : EventVisibility.parse(s.uri.queryParameters['vis']),
+              prefill: s.extra is RdvPrefill ? s.extra as RdvPrefill : null,
             )),
+      ),
+      // Partners carousel: ?start=<ad id>, ?pick=1 from the form (pops the chosen partner), ?lat=&lng= where to look.
+      GoRoute(
+        path: '/partners',
+        pageBuilder: (_, s) {
+          final q = s.uri.queryParameters;
+          return page(
+              s,
+              PartnersScreen(
+                startId: q['start'],
+                pick: q['pick'] == '1',
+                lat: double.tryParse(q['lat'] ?? ''),
+                lng: double.tryParse(q['lng'] ?? ''),
+              ));
+        },
       ),
       GoRoute(path: '/rdv/:id', pageBuilder: (_, s) => page(s, RdvDetailScreen(id: s.pathParameters['id']!, openShare: s.uri.queryParameters['share'] == '1'))),
       GoRoute(path: '/rdv/:id/edit', pageBuilder: (_, s) => page(s, RdvFormScreen(editId: s.pathParameters['id']))),

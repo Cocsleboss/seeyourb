@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:seeu/ads/ads.dart';
+import 'package:seeu/ads/partners_screen.dart';
 import 'package:seeu/core/i18n.dart';
 import 'package:seeu/data/api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -211,6 +212,18 @@ class _FakeApi extends Api {
   void Function() watchMessages(String eventId, void Function(Map<String, dynamic> row) onInsert, void Function(String id) onDelete) => () {};
   @override
   Future<void> markChatRead(String rdvId) async {}
+  // Ads: default settings, no partner around (each test with partners uses the demo ones).
+  @override
+  Future<AdSettings> adSettings() async => AdSettings.defaults;
+  @override
+  Future<List<PartnerAd>> partnerAdsNear({double? lat, double? lng, required String placement, int limit = 10}) async => const [];
+  @override
+  Future<List<PartnerAd>> partnerAdsSearch({double? lat, double? lng, String? query, String? category, int limit = 30, int offset = 0}) async =>
+      const [];
+  @override
+  Future<PartnerAd?> getPartnerAd(String id, {double? lat, double? lng}) async => null;
+  @override
+  Future<void> trackAd(String adId, String kind) async {}
   @override
   Future<Map<String, String>> profileAvatars(List<String> ids) async => const {};
   @override
@@ -322,6 +335,9 @@ Widget app(String location, Brightness brightness, List<RouteBase> extra,
     GoRoute(path: '/banned', builder: (_, _) => const BannedScreen()),
     GoRoute(path: '/j/:token', builder: (_, s) => JoinLinkScreen(token: s.pathParameters['token']!)),
     GoRoute(path: '/welcome', builder: (_, _) => const WelcomeScreen()),
+    GoRoute(
+        path: '/partners',
+        builder: (_, s) => PartnersScreen(startId: s.uri.queryParameters['start'], pick: s.uri.queryParameters['pick'] == '1')),
     ...extra,
   ]);
   final colors = brightness == Brightness.dark ? AppColors.dark : AppColors.light;
@@ -362,6 +378,9 @@ Widget app(String location, Brightness brightness, List<RouteBase> extra,
       userProfileProvider.overrideWith((ref, username) async => userProfiles[username]),
       peopleNearProvider.overrideWith((ref, k) async => nearby),
       mapsEnabledProvider.overrideWithValue(false),
+      // No location in tests (the plugin never answers): ads use the profile's city.
+      devicePositionProvider.overrideWith((ref) async => null),
+      quietPositionProvider.overrideWith((ref) async => null),
       apiProvider.overrideWithValue(fakeApi),
       eventByLinkProvider.overrideWith((ref, token) async => token == 'bad'
           ? null
@@ -411,6 +430,13 @@ void main() {
     'home_explore_ads_tall': ('/', [...section(HomeSection.explore), adsDemoProvider.overrideWith(() => _Ads())]),
     'home_ads': ('/', [adsDemoProvider.overrideWith(() => _Ads())]),
     'event_preview_ads': ('/event/p2', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'rdv_detail_ads_tall': ('/rdv/r3', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'history_ads_tall': ('/history', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'rdv_form_ads_tall': ('/rdv/new?contact=andrea', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'partners': ('/partners?start=demo-escape', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'partners_tall': ('/partners', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'partners_pick': ('/partners?start=demo-belga&pick=1', [adsDemoProvider.overrideWith(() => _Ads())]),
+    'partners_empty': ('/partners', const []),
     'contacts': ('/contacts', const []),
     'contacts_tall': ('/contacts', const []),
     'contact_detail': ('/contacts/andrea', const []),
@@ -748,6 +774,10 @@ void main() {
         await tester.pumpWidget(app(location, brightness, const [], overrides: overrides));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
+        // A few more frames: ads arrive after several async steps (settings, position, partners).
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
         expect(tester.takeException(), isNull);
         if (autoUpdateGoldenFiles) {
           await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/${name}_${brightness.name}${lang == 'fr' ? '' : '_$lang'}.png'));

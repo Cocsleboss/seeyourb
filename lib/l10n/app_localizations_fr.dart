@@ -2704,7 +2704,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoAdsHelp =>
-      'Affiche de fausses annonces pour juger de leur intégration (mode développement).';
+      'Affiche de faux partenaires et de fausses pubs pour juger de leur intégration (mode développement).';
 
   @override
   String get adCta => 'En savoir plus';
@@ -3378,6 +3378,86 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get withWhomEmptyFriends =>
       'Vos amis SeeU le verront et pourront le rejoindre. Vous pourrez aussi inviter avec un lien.';
+
+  @override
+  String get adSee => 'Voir';
+
+  @override
+  String get adCatCafe => 'Café';
+
+  @override
+  String get adCatBar => 'Bar';
+
+  @override
+  String get adCatParty => 'Soirée';
+
+  @override
+  String get adCatRestaurant => 'Restaurant';
+
+  @override
+  String get adCatActivity => 'Activité';
+
+  @override
+  String get adCatCulture => 'Culture';
+
+  @override
+  String get adCatOther => 'Autre';
+
+  @override
+  String get partnersTitle => 'Lieux partenaires';
+
+  @override
+  String get partnersCityHint => 'Chercher une ville';
+
+  @override
+  String get partnersAroundMe => 'Autour de moi';
+
+  @override
+  String partnersNoneIn(String city) {
+    return 'Pas encore de partenaires à $city';
+  }
+
+  @override
+  String get partnersNoneHere => 'Pas encore de partenaires par ici';
+
+  @override
+  String get partnersTryCity => 'Cherchez une autre ville en haut de l\'écran.';
+
+  @override
+  String get partnersNoLocation =>
+      'Position indisponible : cherchez une ville.';
+
+  @override
+  String get partnerCreateRdv => 'Créer un rdv ici';
+
+  @override
+  String get partnerPickPlace => 'Choisir ce lieu';
+
+  @override
+  String get partnerDirections => 'Itinéraire';
+
+  @override
+  String get partnerWebsite => 'Site web';
+
+  @override
+  String get partnerCall => 'Appeler';
+
+  @override
+  String get adPrivacyChoices => 'Choix publicitaires';
+
+  @override
+  String get adPrivacyChoicesSub =>
+      'Modifier votre accord pour les pubs personnalisées';
+
+  @override
+  String get houseAdTitle => 'Votre lieu ici ?';
+
+  @override
+  String get houseAdBody =>
+      'Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin.';
+
+  @override
+  String get houseAdShort => 'Devenez partenaire SeeU';
 
   @override
   String get publicProfileTitle => 'Profil public et partage';

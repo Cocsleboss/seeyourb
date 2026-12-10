@@ -1,0 +1,26 @@
+# Ads: partner tiles, the "Partenaires" carousel, ad consent
+adSee | Voir | See
+adCatCafe | Café | Café
+adCatBar | Bar | Bar
+adCatParty | Soirée | Party
+adCatRestaurant | Restaurant | Restaurant
+adCatActivity | Activité | Activity
+adCatCulture | Culture | Culture
+adCatOther | Autre | Other
+partnersTitle | Lieux partenaires | Partner places
+partnersCityHint | Chercher une ville | Search for a city
+partnersAroundMe | Autour de moi | Around me
+partnersNoneIn | Pas encore de partenaires à {city} | No partners in {city} yet
+partnersNoneHere | Pas encore de partenaires par ici | No partners around here yet
+partnersTryCity | Cherchez une autre ville en haut de l'écran. | Search for another city at the top.
+partnersNoLocation | Position indisponible : cherchez une ville. | Location unavailable: search for a city.
+partnerCreateRdv | Créer un rdv ici | Plan an event here
+partnerPickPlace | Choisir ce lieu | Choose this place
+partnerDirections | Itinéraire | Directions
+partnerWebsite | Site web | Website
+partnerCall | Appeler | Call
+adPrivacyChoices | Choix publicitaires | Ad choices
+adPrivacyChoicesSub | Modifier votre accord pour les pubs personnalisées | Change your consent to personalized ads
+houseAdTitle | Votre lieu ici ? | Your place here?
+houseAdBody | Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin. | Café, bar, party… Show your place to SeeU users nearby.
+houseAdShort | Devenez partenaire SeeU | Become a SeeU partner

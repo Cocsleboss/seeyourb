@@ -1540,7 +1540,7 @@
     }
   },
   "demoAds": "Publicités de démonstration",
-  "demoAdsHelp": "Affiche de fausses annonces pour juger de leur intégration (mode développement).",
+  "demoAdsHelp": "Affiche de faux partenaires et de fausses pubs pour juger de leur intégration (mode développement).",
   "adCta": "En savoir plus",
   "earlierMessages": "Messages précédents",
   "tagPersonal": "(personnel)",
@@ -1937,6 +1937,38 @@
   "copied": "Copié",
   "withWhomEmptyPrivate": "Personne à ajouter pour l'instant : une fois l'événement créé, vous pourrez inviter avec un lien.",
   "withWhomEmptyFriends": "Vos amis SeeU le verront et pourront le rejoindre. Vous pourrez aussi inviter avec un lien.",
+  "adSee": "Voir",
+  "adCatCafe": "Café",
+  "adCatBar": "Bar",
+  "adCatParty": "Soirée",
+  "adCatRestaurant": "Restaurant",
+  "adCatActivity": "Activité",
+  "adCatCulture": "Culture",
+  "adCatOther": "Autre",
+  "partnersTitle": "Lieux partenaires",
+  "partnersCityHint": "Chercher une ville",
+  "partnersAroundMe": "Autour de moi",
+  "partnersNoneIn": "Pas encore de partenaires à {city}",
+  "@partnersNoneIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "partnersNoneHere": "Pas encore de partenaires par ici",
+  "partnersTryCity": "Cherchez une autre ville en haut de l'écran.",
+  "partnersNoLocation": "Position indisponible : cherchez une ville.",
+  "partnerCreateRdv": "Créer un rdv ici",
+  "partnerPickPlace": "Choisir ce lieu",
+  "partnerDirections": "Itinéraire",
+  "partnerWebsite": "Site web",
+  "partnerCall": "Appeler",
+  "adPrivacyChoices": "Choix publicitaires",
+  "adPrivacyChoicesSub": "Modifier votre accord pour les pubs personnalisées",
+  "houseAdTitle": "Votre lieu ici ?",
+  "houseAdBody": "Café, bar, soirée… Faites découvrir votre lieu aux utilisateurs SeeU du coin.",
+  "houseAdShort": "Devenez partenaire SeeU",
   "publicProfileTitle": "Profil public et partage",
   "publicProfileRowSub": "Votre lien, ce que les autres voient, vos événements publics",
   "myProfileLink": "Votre lien de profil",

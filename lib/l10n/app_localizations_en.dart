@@ -2641,7 +2641,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoAdsHelp =>
-      'Shows fake ads to judge how they fit (development mode).';
+      'Shows fake partners and ads to judge how they fit (development mode).';
 
   @override
   String get adCta => 'Learn more';
@@ -3298,6 +3298,84 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get withWhomEmptyFriends =>
       'Your SeeU friends will see it and can join. You can also invite people with a link.';
+
+  @override
+  String get adSee => 'See';
+
+  @override
+  String get adCatCafe => 'Café';
+
+  @override
+  String get adCatBar => 'Bar';
+
+  @override
+  String get adCatParty => 'Party';
+
+  @override
+  String get adCatRestaurant => 'Restaurant';
+
+  @override
+  String get adCatActivity => 'Activity';
+
+  @override
+  String get adCatCulture => 'Culture';
+
+  @override
+  String get adCatOther => 'Other';
+
+  @override
+  String get partnersTitle => 'Partner places';
+
+  @override
+  String get partnersCityHint => 'Search for a city';
+
+  @override
+  String get partnersAroundMe => 'Around me';
+
+  @override
+  String partnersNoneIn(String city) {
+    return 'No partners in $city yet';
+  }
+
+  @override
+  String get partnersNoneHere => 'No partners around here yet';
+
+  @override
+  String get partnersTryCity => 'Search for another city at the top.';
+
+  @override
+  String get partnersNoLocation => 'Location unavailable: search for a city.';
+
+  @override
+  String get partnerCreateRdv => 'Plan an event here';
+
+  @override
+  String get partnerPickPlace => 'Choose this place';
+
+  @override
+  String get partnerDirections => 'Directions';
+
+  @override
+  String get partnerWebsite => 'Website';
+
+  @override
+  String get partnerCall => 'Call';
+
+  @override
+  String get adPrivacyChoices => 'Ad choices';
+
+  @override
+  String get adPrivacyChoicesSub => 'Change your consent to personalized ads';
+
+  @override
+  String get houseAdTitle => 'Your place here?';
+
+  @override
+  String get houseAdBody =>
+      'Café, bar, party… Show your place to SeeU users nearby.';
+
+  @override
+  String get houseAdShort => 'Become a SeeU partner';
 
   @override
   String get publicProfileTitle => 'Public profile & sharing';

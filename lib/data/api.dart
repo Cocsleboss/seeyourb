@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../ads/ad_models.dart';
 import '../core/errors.dart';
 import '../core/images.dart';
 import '../core/i18n.dart';
@@ -18,6 +19,7 @@ const _rdvSelect = '*, contact_rendezvous(contacts(id, name, photo_path, categor
 const _notDeclined = 'rsvp.is.null,rsvp.in.(pending,accepted)';
 const photosBucket = 'photos';
 const avatarsBucket = 'avatars';
+const partnerAdsBucket = 'partner-ads';
 
 String _randomId() {
   final r = Random.secure();
@@ -512,6 +514,41 @@ class Api {
   }
 
   Future<String> signedUrl(String path) => sb.storage.from(photosBucket).createSignedUrl(path, 3600);
+
+  /* ------------------------------ Partner ads (0016) ------------------------------ */
+
+  Future<AdSettings> adSettings() async {
+    final res = await sb.rpc('get_ad_settings');
+    return res is Map ? AdSettings.fromJson(res.cast<String, dynamic>()) : AdSettings.defaults;
+  }
+
+  static List<PartnerAd> _partners(Object? rows) =>
+      [for (final r in (rows as List? ?? const [])) PartnerAd.fromJson((r as Map).cast<String, dynamic>())];
+
+  /// Live partners covering the point (null: my home city) for one placement, weighted random order.
+  Future<List<PartnerAd>> partnerAdsNear({double? lat, double? lng, required String placement, int limit = 10}) async =>
+      _partners(await sb.rpc('partner_ads_near', params: {'p_lat': lat, 'p_lng': lng, 'p_placement': placement, 'p_limit': limit}));
+
+  /// The "Partenaires" screen: covering the point (null: my home city), nearest first.
+  Future<List<PartnerAd>> partnerAdsSearch({double? lat, double? lng, String? query, String? category, int limit = 30, int offset = 0}) async =>
+      _partners(await sb.rpc('partner_ads_search', params: {
+        'p_lat': lat,
+        'p_lng': lng,
+        'p_query': query,
+        'p_category': category,
+        'p_limit': limit,
+        'p_offset': offset,
+      }));
+
+  Future<PartnerAd?> getPartnerAd(String id, {double? lat, double? lng}) async {
+    final res = await sb.rpc('get_partner_ad', params: {'p_id': id, 'p_lat': lat, 'p_lng': lng});
+    return res is Map ? PartnerAd.fromJson(res.cast<String, dynamic>()) : null;
+  }
+
+  /// [kind]: impression | click | website | directions | rdv_created. Daily counters, no user id.
+  Future<void> trackAd(String adId, String kind) => sb.rpc('track_ad', params: {'p_ad': adId, 'p_kind': kind});
+
+  String partnerAdImageUrl(String path) => sb.storage.from(partnerAdsBucket).getPublicUrl(path);
 
   /// Contact gallery: photos on the contact + photos of its rendezvous
   /// (including the ones friends added to shared rendezvous).
