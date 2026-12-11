@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'palettes/active_palette.dart';
+
 /// Semantic color families used across the app (see description §7).
 enum Tone { red, orange, amber, green, pink, violet, brand, gray }
 
@@ -13,18 +15,19 @@ class ToneColors {
   final Color text;
 }
 
-/// Tailwind-like palette, kept identical to the original web app.
+/// Tailwind-like palette. The brand shades come from the palette picked in
+/// palettes/active_palette.dart; the grays stay the same.
 abstract final class Palette {
-  static const brand50 = Color(0xFFEEF2FF);
-  static const brand100 = Color(0xFFE0E7FF);
-  static const brand200 = Color(0xFFC7D2FE);
-  static const brand300 = Color(0xFFA5B4FC);
-  static const brand400 = Color(0xFF818CF8);
-  static const brand500 = Color(0xFF6366F1);
-  static const brand600 = Color(0xFF4F46E5);
-  static const brand700 = Color(0xFF4338CA);
-  static const brand800 = Color(0xFF3730A3);
-  static const brand900 = Color(0xFF312E81);
+  static const brand50 = ActiveBrand.s50;
+  static const brand100 = ActiveBrand.s100;
+  static const brand200 = ActiveBrand.s200;
+  static const brand300 = ActiveBrand.s300;
+  static const brand400 = ActiveBrand.s400;
+  static const brand500 = ActiveBrand.s500;
+  static const brand600 = ActiveBrand.s600;
+  static const brand700 = ActiveBrand.s700;
+  static const brand800 = ActiveBrand.s800;
+  static const brand900 = ActiveBrand.s900;
 
   static const gray50 = Color(0xFFF9FAFB);
   static const gray100 = Color(0xFFF3F4F6);
@@ -37,6 +40,9 @@ abstract final class Palette {
   static const gray800 = Color(0xFF1F2937);
   static const gray900 = Color(0xFF111827);
   static const night = Color(0xFF0B0B0F);
+
+  /// Brand 900 at 40% opacity, for brand tints in dark mode.
+  static const brandSoftDark = ActiveBrand.soft;
 }
 
 class AppColors extends ThemeExtension<AppColors> {
@@ -106,7 +112,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textSubtle: Palette.gray500,
     brand: Palette.brand600,
     brandText: Palette.brand300,
-    brandSoft: Color(0x66312E81),
+    brandSoft: Palette.brandSoftDark,
     secondaryFill: Palette.gray800,
     inputFill: Palette.gray900,
     inputBorder: Palette.gray700,
@@ -132,7 +138,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Tone.green: ToneColors(bg: Color(0x66064E3B), fg: Color(0xFFA7F3D0), solid: Color(0xFF3F9469), text: Color(0xFF34D399)),
     Tone.pink: ToneColors(bg: Color(0x66831843), fg: Color(0xFFFBCFE8), solid: Color(0xFFDB2777), text: Color(0xFFF9A8D4)),
     Tone.violet: ToneColors(bg: Color(0x664C1D95), fg: Color(0xFFDDD6FE), solid: Color(0xFF8B5CF6), text: Color(0xFFC4B5FD)),
-    Tone.brand: ToneColors(bg: Color(0x66312E81), fg: Palette.brand200, solid: Palette.brand600, text: Palette.brand300),
+    Tone.brand: ToneColors(bg: Palette.brandSoftDark, fg: Palette.brand200, solid: Palette.brand600, text: Palette.brand300),
     Tone.gray: ToneColors(bg: Palette.gray800, fg: Palette.gray300, solid: Palette.gray500, text: Palette.gray400),
   };
 
