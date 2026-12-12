@@ -303,8 +303,10 @@ class _Agenda extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final contacts = ref.watch(contactsProvider);
     final planned = ref.watch(plannedRdvProvider);
-    final invites =
-        ref.watch(incomingInvitesProvider).value ?? const <IncomingInvite>[];
+    final invites = invitesToAnswer(
+      ref.watch(incomingInvitesProvider).value ?? const <IncomingInvite>[],
+      pollOpen: {for (final r in planned.value ?? const <Rendezvous>[]) if (r.slotsOpen) r.id},
+    );
 
     Future<void> refresh() async {
       refreshData(ref);

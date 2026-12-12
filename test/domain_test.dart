@@ -333,4 +333,20 @@ void main() {
     expect(ReportReason.fakeProfile.value, 'fake_profile');
     expect(NearbyPerson.fromJson({'kind': 'friend', 'name': 'Eli', 'city': 'Paris', 'km': 3}).isFriend, isTrue);
   });
+
+  test('invitations: past ones drop off Home, except a shared meetup and an open vote', () {
+    final saved = clock;
+    clock = () => DateTime(2026, 12, 12, 15);
+    addTearDown(() => clock = saved);
+    IncomingInvite inv(String id, DateTime at, {RdvStatus status = RdvStatus.planifie, String? copy}) => IncomingInvite(
+        id: id, rdvId: 'r$id', toRdvId: copy, fromUser: 'u', fromName: 'Marie', appointmentAt: at, rdvStatus: status);
+    final kept = invitesToAnswer([
+      inv('november', DateTime(2026, 11, 20, 20)),
+      inv('this-morning', DateTime(2026, 12, 12, 9)),
+      inv('next-week', DateTime(2026, 12, 19, 20)),
+      inv('shared', DateTime(2026, 11, 20, 20), status: RdvStatus.valide),
+      inv('vote', DateTime(2026, 11, 30, 20), copy: 'mine'),
+    ], pollOpen: {'mine'});
+    expect(kept.map((i) => i.id), ['this-morning', 'next-week', 'shared', 'vote']);
+  });
 }

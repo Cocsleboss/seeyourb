@@ -77,3 +77,16 @@ List<(K, List<T>)> groupOrdered<T, K>(Iterable<T> items, K Function(T) key) {
   }
   return out;
 }
+
+/// Invitations still worth an answer on Home. One for a day already gone is
+/// dropped: nobody answers a November dinner in December (the organizer's
+/// event goes on without me). Kept: a friend sharing a meetup that did happen
+/// (confirming it is the point), and a timeslot vote still open
+/// ([pollOpen]: ids of my copies whose poll is open).
+List<IncomingInvite> invitesToAnswer(List<IncomingInvite> invites, {Set<String> pollOpen = const {}}) {
+  final start = today();
+  return [
+    for (final i in invites)
+      if (i.rdvStatus == RdvStatus.valide || !i.appointmentAt.isBefore(start) || pollOpen.contains(i.toRdvId)) i,
+  ];
+}
