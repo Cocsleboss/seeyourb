@@ -21,7 +21,8 @@ node run.mjs /tmp/seeu-pg/db $T/00_stubs.sql $M/20261115000001_init.sql \
   $T/90_visibility_profiles.sql $T/91_travel_hints.sql $T/92_moderation.sql \
   $M/20261124000015_event_links.sql $T/93_event_links.sql \
   $M/20261210000016_partner_ads.sql $T/94_partner_ads.sql \
-  $M/20261212000017_admin_photos_stats.sql $T/95_admin_photos_stats.sql
+  $M/20261212000017_admin_photos_stats.sql $T/95_admin_photos_stats.sql \
+  $M/20261212000018_storage_hardening.sql $M/20261212000019_admin_mfa.sql $T/96_admin_mfa.sql
 ```
 
 - `90_visibility_profiles.sql`: the three event visibility levels (RPCs and RLS), the public
@@ -44,7 +45,10 @@ node run.mjs /tmp/seeu-pg/db $T/00_stubs.sql $M/20261115000001_init.sql \
   photo (report actioned, journal, files deletable by admins only after that) and an event photo;
   stored dashboard days read by `admin_stats_daily()`, today and other time zones live.
 
-Each file creates its own users; run 90 → 91 → 92 → 93 → 94 → 95 in that order (92 bans and unbans,
+- `96_admin_mfa.sql`: admins need a second factor (`aal2` in the JWT, faked by `auth.jwt()` in
+  `00_stubs.sql`), `admin_mfa_status()`, banned admin, JPEG-only buckets (0018).
+
+Each file creates its own users; run 90 → 91 → 92 → 93 → 94 → 95 → 96 in that order (92 bans and unbans,
 94 and 95 reuse 92's admin).
 
 `00_stubs.sql` fakes what Supabase provides (auth.uid(), storage, vault). pg_cron and
