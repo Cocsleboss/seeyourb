@@ -286,3 +286,208 @@ abstract final class Lagoon {
   static const line70 = Slate.line70;
   static const line80 = Slate.line80;
 }
+
+// ── More palettes ───────────────────────────────────────────────────────
+
+/// Juicy orange on warm stone grays.
+abstract final class Tangerine {
+  static const s50 = Color(0xFFFFF5EC);
+  static const s100 = Color(0xFFFFE8D1);
+  static const s200 = Color(0xFFFFCDA0);
+  static const s300 = Color(0xFFFFAD6B);
+  static const s400 = Color(0xFFFF8A33);
+  static const s500 = Color(0xFFF56E0F);
+  static const s600 = Color(0xFFBD4F0A);
+  static const s700 = Color(0xFF9C3F0A);
+  static const s800 = Color(0xFF7D350E);
+  static const s900 = Color(0xFF66300F);
+  static const soft = Color(0x6666300F);
+
+  static const g50 = Stone.g50;
+  static const g100 = Stone.g100;
+  static const g200 = Stone.g200;
+  static const g300 = Stone.g300;
+  static const g400 = Stone.g400;
+  static const g500 = Stone.g500;
+  static const g600 = Stone.g600;
+  static const g700 = Stone.g700;
+  static const g800 = Stone.g800;
+  static const g900 = Stone.g900;
+  static const night = Stone.night;
+  static const line70 = Stone.line70;
+  static const line80 = Stone.line80;
+}
+
+/// Golden amber on warm stone grays.
+abstract final class Honey {
+  static const s50 = Color(0xFFFFFBEB);
+  static const s100 = Color(0xFFFEF3C7);
+  static const s200 = Color(0xFFFDE68A);
+  static const s300 = Color(0xFFFCD34D);
+  static const s400 = Color(0xFFFBBF24);
+  static const s500 = Color(0xFFF59E0B);
+  static const s600 = Color(0xFFB45309);
+  static const s700 = Color(0xFF963F0B);
+  static const s800 = Color(0xFF7A350F);
+  static const s900 = Color(0xFF6B3410);
+  static const soft = Color(0x666B3410);
+
+  static const g50 = Stone.g50;
+  static const g100 = Stone.g100;
+  static const g200 = Stone.g200;
+  static const g300 = Stone.g300;
+  static const g400 = Stone.g400;
+  static const g500 = Stone.g500;
+  static const g600 = Stone.g600;
+  static const g700 = Stone.g700;
+  static const g800 = Stone.g800;
+  static const g900 = Stone.g900;
+  static const night = Stone.night;
+  static const line70 = Stone.line70;
+  static const line80 = Stone.line80;
+}
+
+/// Lime green on neutral zinc grays.
+abstract final class Matcha {
+  static const s50 = Color(0xFFF7FEE7);
+  static const s100 = Color(0xFFECFCCB);
+  static const s200 = Color(0xFFD9F99D);
+  static const s300 = Color(0xFFBEF264);
+  static const s400 = Color(0xFFA3E635);
+  static const s500 = Color(0xFF84CC16);
+  static const s600 = Color(0xFF4D7C0F);
+  static const s700 = Color(0xFF3F6212);
+  static const s800 = Color(0xFF365314);
+  static const s900 = Color(0xFF2E4A12);
+  static const soft = Color(0x662E4A12);
+
+  static const g50 = Zinc.g50;
+  static const g100 = Zinc.g100;
+  static const g200 = Zinc.g200;
+  static const g300 = Zinc.g300;
+  static const g400 = Zinc.g400;
+  static const g500 = Zinc.g500;
+  static const g600 = Zinc.g600;
+  static const g700 = Zinc.g700;
+  static const g800 = Zinc.g800;
+  static const g900 = Zinc.g900;
+  static const night = Zinc.night;
+  static const line70 = Zinc.line70;
+  static const line80 = Zinc.line80;
+}
+
+/// Teal on cool slate grays.
+abstract final class Aqua {
+  static const s50 = Color(0xFFF0FDFA);
+  static const s100 = Color(0xFFCCFBF1);
+  static const s200 = Color(0xFF99F6E4);
+  static const s300 = Color(0xFF5EEAD4);
+  static const s400 = Color(0xFF2DD4BF);
+  static const s500 = Color(0xFF14B8A6);
+  static const s600 = Color(0xFF0F7A70);
+  static const s700 = Color(0xFF0F665F);
+  static const s800 = Color(0xFF115E59);
+  static const s900 = Color(0xFF134E4A);
+  static const soft = Color(0x66134E4A);
+
+  static const g50 = Slate.g50;
+  static const g100 = Slate.g100;
+  static const g200 = Slate.g200;
+  static const g300 = Slate.g300;
+  static const g400 = Slate.g400;
+  static const g500 = Slate.g500;
+  static const g600 = Slate.g600;
+  static const g700 = Slate.g700;
+  static const g800 = Slate.g800;
+  static const g900 = Slate.g900;
+  static const night = Slate.night;
+  static const line70 = Slate.line70;
+  static const line80 = Slate.line80;
+}
+
+/// Clean red on neutral zinc grays.
+abstract final class Cherry {
+  static const s50 = Color(0xFFFFF1F2);
+  static const s100 = Color(0xFFFFE1E3);
+  static const s200 = Color(0xFFFFC7CB);
+  static const s300 = Color(0xFFFF9CA3);
+  static const s400 = Color(0xFFFB6470);
+  static const s500 = Color(0xFFF23847);
+  static const s600 = Color(0xFFD11A2D);
+  static const s700 = Color(0xFFB01325);
+  static const s800 = Color(0xFF911424);
+  static const s900 = Color(0xFF7A1623);
+  static const soft = Color(0x667A1623);
+
+  static const g50 = Zinc.g50;
+  static const g100 = Zinc.g100;
+  static const g200 = Zinc.g200;
+  static const g300 = Zinc.g300;
+  static const g400 = Zinc.g400;
+  static const g500 = Zinc.g500;
+  static const g600 = Zinc.g600;
+  static const g700 = Zinc.g700;
+  static const g800 = Zinc.g800;
+  static const g900 = Zinc.g900;
+  static const night = Zinc.night;
+  static const line70 = Zinc.line70;
+  static const line80 = Zinc.line80;
+}
+
+/// Electric magenta on neutral zinc grays.
+abstract final class Fuchsia {
+  static const s50 = Color(0xFFFDF4FF);
+  static const s100 = Color(0xFFFAE8FF);
+  static const s200 = Color(0xFFF5D0FE);
+  static const s300 = Color(0xFFF0ABFC);
+  static const s400 = Color(0xFFE879F9);
+  static const s500 = Color(0xFFD946EF);
+  static const s600 = Color(0xFFA21CAF);
+  static const s700 = Color(0xFF86198F);
+  static const s800 = Color(0xFF701A75);
+  static const s900 = Color(0xFF5B175F);
+  static const soft = Color(0x665B175F);
+
+  static const g50 = Zinc.g50;
+  static const g100 = Zinc.g100;
+  static const g200 = Zinc.g200;
+  static const g300 = Zinc.g300;
+  static const g400 = Zinc.g400;
+  static const g500 = Zinc.g500;
+  static const g600 = Zinc.g600;
+  static const g700 = Zinc.g700;
+  static const g800 = Zinc.g800;
+  static const g900 = Zinc.g900;
+  static const night = Zinc.night;
+  static const line70 = Zinc.line70;
+  static const line80 = Zinc.line80;
+}
+
+/// Coffee brown on warm stone grays.
+abstract final class Mocha {
+  static const s50 = Color(0xFFFBF7F4);
+  static const s100 = Color(0xFFF5ECE4);
+  static const s200 = Color(0xFFEAD7C7);
+  static const s300 = Color(0xFFD9B9A0);
+  static const s400 = Color(0xFFC29373);
+  static const s500 = Color(0xFFA87553);
+  static const s600 = Color(0xFF8A5A3B);
+  static const s700 = Color(0xFF704830);
+  static const s800 = Color(0xFF5A3A28);
+  static const s900 = Color(0xFF4A3022);
+  static const soft = Color(0x664A3022);
+
+  static const g50 = Stone.g50;
+  static const g100 = Stone.g100;
+  static const g200 = Stone.g200;
+  static const g300 = Stone.g300;
+  static const g400 = Stone.g400;
+  static const g500 = Stone.g500;
+  static const g600 = Stone.g600;
+  static const g700 = Stone.g700;
+  static const g800 = Stone.g800;
+  static const g900 = Stone.g900;
+  static const night = Stone.night;
+  static const line70 = Stone.line70;
+  static const line80 = Stone.line80;
+}
