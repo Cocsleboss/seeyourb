@@ -47,6 +47,11 @@ supabase/.temp/
 supabase/.branches/
 supabase/functions/.env
 
+# Android release signing (see docs/RELEASE_SIGNING.md)
+android/key.properties
+*.jks
+*.keystore
+
 # Firebase config files are project-specific: add them locally (see README)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
