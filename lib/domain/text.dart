@@ -77,6 +77,9 @@ String joinNames(List<String> names, {int max = 3}) {
 final _emailRe = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 bool isValidEmail(String s) => _emailRe.hasMatch(s.trim());
 
+/// Same minimum as Supabase Auth (Authentication → Providers → Email → minimum password length).
+const minPasswordLength = 8;
+
 /* ------------------------------------------------------------------ */
 /*  Usernames                                                          */
 /* ------------------------------------------------------------------ */

@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/config.dart';
 import '../../core/errors.dart';
+import '../../core/legal.dart';
 import '../../core/links.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
@@ -58,7 +59,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   bool get _valid => switch (_mode) {
         _Mode.login => isValidEmail(_cleanEmail) && _password.text.isNotEmpty,
-        _Mode.signup => isValidEmail(_cleanEmail) && _password.text.length >= 6 && _usernameStatus == UsernameStatus.available,
+        _Mode.signup => isValidEmail(_cleanEmail) && _password.text.length >= minPasswordLength && _usernameStatus == UsernameStatus.available,
         _Mode.magic || _Mode.forgot => isValidEmail(_cleanEmail),
       };
 
@@ -275,6 +276,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           if (_error != null) ...[
             const SizedBox(height: 14),
             InfoBox(tone: Tone.red, child: Text(_error!)),
+          ],
+          if (_mode == _Mode.signup) ...[
+            const SizedBox(height: 14),
+            Text(tr.signupLegal, textAlign: TextAlign.center, style: TextStyle(color: c.textMuted, fontSize: 13)),
+            Wrap(alignment: WrapAlignment.center, children: [
+              TextButton(onPressed: () => openLegalPage(LegalPage.terms), child: Text(tr.termsOfUse, style: TextStyle(color: c.brandText))),
+              TextButton(onPressed: () => openLegalPage(LegalPage.privacy), child: Text(tr.privacyPolicy, style: TextStyle(color: c.brandText))),
+            ]),
           ],
           if (_mode == _Mode.login) ...[
             const SizedBox(height: 18),

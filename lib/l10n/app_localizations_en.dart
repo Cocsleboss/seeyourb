@@ -326,7 +326,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errWeakPassword =>
-      'The password must be at least 6 characters long.';
+      'The password must be at least 8 characters long.';
 
   @override
   String get errRateLimit => 'Too many attempts, try again in a few minutes.';
@@ -802,7 +802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordLabel => 'Password';
 
   @override
-  String get passwordMin => 'At least 6 characters';
+  String get passwordMin => 'At least 8 characters';
 
   @override
   String get hidePassword => 'Hide password';
@@ -4012,4 +4012,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tipPublicToggle =>
       'When on, anyone with your link sees this page and can add you.';
+
+  @override
+  String get legalInfo => 'Legal';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
+  String get legalNotice => 'Legal notice';
+
+  @override
+  String get signupLegal =>
+      'By creating an account, you accept the terms of use and the privacy policy.';
 }

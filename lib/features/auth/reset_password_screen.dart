@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors.dart';
+import '../../domain/text.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
 import '../../ui/feedback.dart';
@@ -32,7 +33,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     super.dispose();
   }
 
-  bool get _valid => _p1.text.length >= 6 && _p1.text == _p2.text;
+  bool get _valid => _p1.text.length >= minPasswordLength && _p1.text == _p2.text;
 
   Future<void> _submit() async {
     setState(() {

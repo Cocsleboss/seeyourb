@@ -234,7 +234,7 @@
   "errBadCredentials": "Email ou mot de passe incorrect.",
   "errEmailNotConfirmed": "Confirmez d'abord votre adresse email (lien reçu par mail).",
   "errEmailTaken": "Un compte existe déjà avec cet email.",
-  "errWeakPassword": "Le mot de passe doit contenir au moins 6 caractères.",
+  "errWeakPassword": "Le mot de passe doit contenir au moins 8 caractères.",
   "errRateLimit": "Trop de tentatives, réessayez dans quelques minutes.",
   "errSignupsDisabled": "Les inscriptions sont désactivées.",
   "errInvalidEmail": "Adresse email invalide.",
@@ -456,7 +456,7 @@
   "emailLabel": "Email",
   "emailHint": "vous@exemple.com",
   "passwordLabel": "Mot de passe",
-  "passwordMin": "6 caractères minimum",
+  "passwordMin": "8 caractères minimum",
   "hidePassword": "Masquer le mot de passe",
   "showPassword": "Afficher le mot de passe",
   "signIn": "Se connecter",
@@ -2234,5 +2234,10 @@
   "tipSettingsPublic": "Choisissez si votre profil a une page visible par lien.",
   "tipSettingsNotifications": "Choisissez quand et comment SeeU vous fait signe.",
   "tipSettingsReplay": "Revoyez ici les écrans de présentation et les bulles d'aide.",
-  "tipPublicToggle": "Activé, toute personne ayant votre lien voit cette page et peut vous ajouter."
+  "tipPublicToggle": "Activé, toute personne ayant votre lien voit cette page et peut vous ajouter.",
+  "legalInfo": "Informations légales",
+  "privacyPolicy": "Politique de confidentialité",
+  "termsOfUse": "Conditions d'utilisation",
+  "legalNotice": "Mentions légales",
+  "signupLegal": "En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité."
 }

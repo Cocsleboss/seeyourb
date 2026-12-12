@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @errWeakPassword.
   ///
   /// In fr, this message translates to:
-  /// **'Le mot de passe doit contenir au moins 6 caractères.'**
+  /// **'Le mot de passe doit contenir au moins 8 caractères.'**
   String get errWeakPassword;
 
   /// No description provided for @errRateLimit.
@@ -1271,7 +1271,7 @@ abstract class AppLocalizations {
   /// No description provided for @passwordMin.
   ///
   /// In fr, this message translates to:
-  /// **'6 caractères minimum'**
+  /// **'8 caractères minimum'**
   String get passwordMin;
 
   /// No description provided for @hidePassword.
@@ -6547,6 +6547,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Activé, toute personne ayant votre lien voit cette page et peut vous ajouter.'**
   String get tipPublicToggle;
+
+  /// No description provided for @legalInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations légales'**
+  String get legalInfo;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get termsOfUse;
+
+  /// No description provided for @legalNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mentions légales'**
+  String get legalNotice;
+
+  /// No description provided for @signupLegal.
+  ///
+  /// In fr, this message translates to:
+  /// **'En créant un compte, vous acceptez les conditions d\'utilisation et la politique de confidentialité.'**
+  String get signupLegal;
 }
 
 class _AppLocalizationsDelegate

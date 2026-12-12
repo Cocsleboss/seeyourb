@@ -333,7 +333,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errWeakPassword =>
-      'Le mot de passe doit contenir au moins 6 caractères.';
+      'Le mot de passe doit contenir au moins 8 caractères.';
 
   @override
   String get errRateLimit =>
@@ -820,7 +820,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get passwordLabel => 'Mot de passe';
 
   @override
-  String get passwordMin => '6 caractères minimum';
+  String get passwordMin => '8 caractères minimum';
 
   @override
   String get hidePassword => 'Masquer le mot de passe';
@@ -4104,4 +4104,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tipPublicToggle =>
       'Activé, toute personne ayant votre lien voit cette page et peut vous ajouter.';
+
+  @override
+  String get legalInfo => 'Informations légales';
+
+  @override
+  String get privacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get termsOfUse => 'Conditions d\'utilisation';
+
+  @override
+  String get legalNotice => 'Mentions légales';
+
+  @override
+  String get signupLegal =>
+      'En créant un compte, vous acceptez les conditions d\'utilisation et la politique de confidentialité.';
 }

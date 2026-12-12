@@ -14,6 +14,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors.dart';
+import '../../core/legal.dart';
 import '../../core/push.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
@@ -553,11 +554,11 @@ class _DataSectionState extends ConsumerState<_DataSection> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    Widget row(IconData icon, String title, String subtitle, VoidCallback onTap, {bool loading = false}) => ListTile(
+    Widget row(IconData icon, String title, String? subtitle, VoidCallback onTap, {bool loading = false}) => ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           leading: Icon(icon, color: c.brandText),
           title: Text(title, style: TextStyle(fontWeight: FontWeight.w600, color: c.text)),
-          subtitle: Text(subtitle, style: TextStyle(color: c.textMuted, fontSize: 13.5)),
+          subtitle: subtitle == null ? null : Text(subtitle, style: TextStyle(color: c.textMuted, fontSize: 13.5)),
           trailing: loading
               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : Icon(LucideIcons.chevronRight, color: c.textMuted),
@@ -570,6 +571,12 @@ class _DataSectionState extends ConsumerState<_DataSection> {
             () => context.push('/contacts/import')),
         row(LucideIcons.download, tr.exportData, tr.exportDataSub, _export, loading: _exporting),
         row(LucideIcons.shieldBan, tr.mutedAndBlocked, tr.mutedAndBlockedSub, () => context.push('/settings/moderation')),
+      ]),
+      SectionTitle(tr.legalInfo),
+      RowsCard(children: [
+        row(LucideIcons.shieldCheck, tr.privacyPolicy, null, () => openLegalPage(LegalPage.privacy)),
+        row(LucideIcons.fileText, tr.termsOfUse, null, () => openLegalPage(LegalPage.terms)),
+        row(LucideIcons.landmark, tr.legalNotice, null, () => openLegalPage(LegalPage.notice)),
       ]),
     ]);
   }
@@ -640,7 +647,7 @@ class _PasswordSheetState extends ConsumerState<_PasswordSheet> {
   }
 
   Future<void> _save() async {
-    if (_p1.text.length < 6) return setState(() => _error = tr.errWeakPassword);
+    if (_p1.text.length < minPasswordLength) return setState(() => _error = tr.errWeakPassword);
     if (_p1.text != _p2.text) return setState(() => _error = tr.passwordsNoMatch);
     setState(() {
       _busy = true;

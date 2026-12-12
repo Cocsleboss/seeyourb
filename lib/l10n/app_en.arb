@@ -60,7 +60,7 @@
   "errBadCredentials": "Wrong email or password.",
   "errEmailNotConfirmed": "Please confirm your email address first (link sent by email).",
   "errEmailTaken": "An account already exists with this email.",
-  "errWeakPassword": "The password must be at least 6 characters long.",
+  "errWeakPassword": "The password must be at least 8 characters long.",
   "errRateLimit": "Too many attempts, try again in a few minutes.",
   "errSignupsDisabled": "Sign-ups are disabled.",
   "errInvalidEmail": "Invalid email address.",
@@ -195,7 +195,7 @@
   "emailLabel": "Email",
   "emailHint": "you@example.com",
   "passwordLabel": "Password",
-  "passwordMin": "At least 6 characters",
+  "passwordMin": "At least 8 characters",
   "hidePassword": "Hide password",
   "showPassword": "Show password",
   "signIn": "Sign in",
@@ -1074,5 +1074,10 @@
   "tipSettingsPublic": "Choose whether your profile has a page anyone with the link can see.",
   "tipSettingsNotifications": "Choose when and how SeeU nudges you.",
   "tipSettingsReplay": "See the intro screens and help bubbles again here.",
-  "tipPublicToggle": "When on, anyone with your link sees this page and can add you."
+  "tipPublicToggle": "When on, anyone with your link sees this page and can add you.",
+  "legalInfo": "Legal",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
+  "legalNotice": "Legal notice",
+  "signupLegal": "By creating an account, you accept the terms of use and the privacy policy."
 }
