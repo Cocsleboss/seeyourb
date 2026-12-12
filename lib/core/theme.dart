@@ -16,33 +16,37 @@ class ToneColors {
 }
 
 /// Tailwind-like palette. The brand shades come from the palette picked in
-/// palettes/active_palette.dart; the grays stay the same.
+/// palettes/active_palette.dart, and so do the grays.
 abstract final class Palette {
-  static const brand50 = ActiveBrand.s50;
-  static const brand100 = ActiveBrand.s100;
-  static const brand200 = ActiveBrand.s200;
-  static const brand300 = ActiveBrand.s300;
-  static const brand400 = ActiveBrand.s400;
-  static const brand500 = ActiveBrand.s500;
-  static const brand600 = ActiveBrand.s600;
-  static const brand700 = ActiveBrand.s700;
-  static const brand800 = ActiveBrand.s800;
-  static const brand900 = ActiveBrand.s900;
+  static const brand50 = ActivePalette.s50;
+  static const brand100 = ActivePalette.s100;
+  static const brand200 = ActivePalette.s200;
+  static const brand300 = ActivePalette.s300;
+  static const brand400 = ActivePalette.s400;
+  static const brand500 = ActivePalette.s500;
+  static const brand600 = ActivePalette.s600;
+  static const brand700 = ActivePalette.s700;
+  static const brand800 = ActivePalette.s800;
+  static const brand900 = ActivePalette.s900;
 
-  static const gray50 = Color(0xFFF9FAFB);
-  static const gray100 = Color(0xFFF3F4F6);
-  static const gray200 = Color(0xFFE5E7EB);
-  static const gray300 = Color(0xFFD1D5DB);
-  static const gray400 = Color(0xFF9CA3AF);
-  static const gray500 = Color(0xFF6B7280);
-  static const gray600 = Color(0xFF4B5563);
-  static const gray700 = Color(0xFF374151);
-  static const gray800 = Color(0xFF1F2937);
-  static const gray900 = Color(0xFF111827);
-  static const night = Color(0xFF0B0B0F);
+  static const gray50 = ActivePalette.g50;
+  static const gray100 = ActivePalette.g100;
+  static const gray200 = ActivePalette.g200;
+  static const gray300 = ActivePalette.g300;
+  static const gray400 = ActivePalette.g400;
+  static const gray500 = ActivePalette.g500;
+  static const gray600 = ActivePalette.g600;
+  static const gray700 = ActivePalette.g700;
+  static const gray800 = ActivePalette.g800;
+  static const gray900 = ActivePalette.g900;
+  static const night = ActivePalette.night;
+
+  /// Light-mode borders: gray200 at 70% / 80%.
+  static const line70 = ActivePalette.line70;
+  static const line80 = ActivePalette.line80;
 
   /// Brand 900 at 40% opacity, for brand tints in dark mode.
-  static const brandSoftDark = ActiveBrand.soft;
+  static const brandSoftDark = ActivePalette.soft;
 }
 
 class AppColors extends ThemeExtension<AppColors> {
@@ -88,7 +92,7 @@ class AppColors extends ThemeExtension<AppColors> {
     brightness: Brightness.light,
     background: Palette.gray50,
     card: Colors.white,
-    border: Color(0xB3E5E7EB),
+    border: Palette.line70,
     divider: Palette.gray100,
     text: Palette.gray900,
     textMuted: Palette.gray500,

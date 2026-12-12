@@ -47,7 +47,7 @@ class AppBottomBar extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: c.background.withValues(alpha: 0.92),
-            border: Border(top: BorderSide(color: c.isDark ? Palette.gray800 : const Color(0xCCE5E7EB))),
+            border: Border(top: BorderSide(color: c.isDark ? Palette.gray800 : Palette.line80)),
           ),
           child: SafeArea(
             top: false,
@@ -156,7 +156,7 @@ class AppScaffold extends StatelessWidget {
               actions: [...actions, if (help) const HelpButton(), const SizedBox(width: 10)],
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(1),
-                child: Container(height: 1, color: c.isDark ? Palette.gray800 : const Color(0xB3E5E7EB)),
+                child: Container(height: 1, color: c.isDark ? Palette.gray800 : Palette.line70),
               ),
             ),
       body: body,

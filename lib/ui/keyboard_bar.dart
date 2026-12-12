@@ -77,7 +77,7 @@ class _KeyboardDoneBarState extends State<KeyboardDoneBar> {
             right: 0,
             bottom: inset,
             child: Material(
-              color: c.isDark ? Palette.gray800 : const Color(0xFFF1F2F4),
+              color: c.isDark ? Palette.gray800 : Palette.gray100,
               child: Container(
                 height: 44,
                 decoration: BoxDecoration(
