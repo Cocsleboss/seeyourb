@@ -151,7 +151,7 @@ Le tutoriel n'explique d'office que **l'essentiel** : ce qu'on comprendrait de t
 
 Un compte existant (créé il y a plus de 48 h, ou qui a déjà des contacts au premier lancement sur ce téléphone) n'a ni présentation ni visites automatiques ; le « ? » reste. **Réglages → Application → Revoir le tutoriel** remet tout à zéro.
 
-Visites automatiques (la première ouverture de l'écran où l'élément est là) :
+Visites automatiques (une seule par écran : la première fois qu'il s'ouvre avec au moins un élément essentiel ; ce qui n'y était pas ce jour-là ne s'explique plus que par le « ? ») :
 
 | Écran | Essentiel |
 | --- | --- |

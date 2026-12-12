@@ -168,7 +168,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
         await ref.read(contactsProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.only(bottom: 32, top: 0),
+        padding: const EdgeInsets.only(bottom: 32, top: 0), // (the add row has its own, for its (?))
         children: [
           // Add people
           Padding(
@@ -178,7 +178,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
             // Stack's bounds are lost), with a 44 pt touch area.
             child: Stack(children: [
               Padding(
-                padding: const EdgeInsets.only(top: 12, right: 8),
+                padding: const EdgeInsets.only(top: 16, right: 16),
                 child: IntrinsicHeight(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Expanded(
@@ -214,8 +214,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
                     child: SizedBox(
                       width: 44,
                       height: 44,
-                      child: Align(
-                        alignment: Alignment.topRight,
+                      child: Center(
                         child: Container(
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(color: c.card, shape: BoxShape.circle, border: Border.all(color: c.border)),
