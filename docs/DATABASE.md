@@ -5,7 +5,8 @@ Supabase Postgres, project **SeeU** (`klqzmegiydmwtmxfguvl`). This page describe
 migration `0011`), plus the storage buckets, jobs and the main flows. Migrations `0012`–`0014`
 (moderation & activity, public profiles, travel hints; applied 2026-11-18) and `0015`
 (event invitation links, removing a member; written 2026-11-18) and `0016` (partner ads;
-written 2026-12-10) are included below and marked *(0012)* … *(0016)*.
+written 2026-12-10) and `0017` (admins remove photos, stored dashboard days; written 2026-12-12)
+are included below and marked *(0012)* … *(0017)*.
 The website's entry point is [`API_SITE.md`](API_SITE.md).
 Source of truth: [`supabase/migrations/`](../supabase/migrations) (applied in order);
 SQL scenario tests: [`supabase/tests/`](../supabase/tests/README.md).
@@ -772,7 +773,7 @@ Columns `user_id` (**PK**, FK → `auth.users`), `note`, `created_at`. RLS enabl
 ### `admin_actions` *(0012)*
 
 Log of every admin action, written by the admin RPCs: `id`, `admin_id`, `action`
-(`ban` \| `unban` \| `report_status` \| `report_note`; *(0016)* `ad_create` \| `ad_update` \| `ad_activate` \| `ad_deactivate` \| `ad_delete` \| `ad_settings`), `target_user`, `report_id`, `details` (jsonb:
+(`ban` \| `unban` \| `report_status` \| `report_note`; *(0016)* `ad_create` \| `ad_update` \| `ad_activate` \| `ad_deactivate` \| `ad_delete` \| `ad_settings`; *(0017)* `photo_delete`), `target_user`, `report_id`, `details` (jsonb:
 reason, from/to status, note), `created_at`. RLS enabled, no policy, no grants (read with `admin_list_actions`).
 
 ### `app_sessions` *(0012)*
@@ -781,6 +782,13 @@ One row per app session (foreground with gaps under 30 minutes), written by `tou
 Columns `id`, `user_id`, `started_at`, `last_seen_at`, `platform` (`android` \| `ios` \| `web` \| `other`),
 `app_version`. Indexes on `(user_id, last_seen_at desc)`, `started_at`, `last_seen_at`.
 RLS: `app_sessions_select_own`; no insert / update / delete for clients. Purged after 400 days (`seeu-purge-sessions`).
+
+### `admin_stats_days` *(0017)*
+
+The dashboard curves for closed days (Europe/Paris): `day` (**PK**), `new_users`, `active_users`,
+`sessions`, `computed_at`. Written by `admin_stats_rollup(p_days)` (job `seeu-admin-stats`, 03:40 UTC,
+redoes the last 3 days; backfilled over 400 days by the migration), read by `admin_stats_daily()`.
+Kept after the sessions are purged. RLS enabled, no policy, no grants.
 
 ### `partner_ads` *(0016)*
 

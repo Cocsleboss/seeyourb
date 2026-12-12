@@ -150,7 +150,7 @@ All `security definer`, callable with the admin's session. Lists accept `p_limit
 | --- | --- | --- |
 | `is_admin()` | boolean | false for anonymous / non-admins |
 | `admin_stats(p_tz text = 'Europe/Paris')` | jsonb | dashboard tiles, §3.1 |
-| `admin_stats_daily(p_days int = 30, p_tz text = 'Europe/Paris')` | rows `day date, new_users int, active_users int, sessions int` | oldest first, max 366 days, for the curves |
+| `admin_stats_daily(p_days int = 30, p_tz text = 'Europe/Paris')` | rows `day date, new_users int, active_users int, sessions int` | oldest first, max 366 days, for the curves. *(0017)* Closed days come from `admin_stats_days` (filled nightly, Europe/Paris), today is computed live; another `p_tz` is computed live |
 | `admin_list_reports(p_status text = 'pending', p_reported_user uuid = null, p_report_id uuid = null, p_limit int = 50, p_offset int = 0)` | report rows, §3.2 | `p_status`: `pending` \| `reviewed` \| `dismissed` \| `actioned` \| `all`; newest first |
 | `admin_get_report(p_id uuid)` | jsonb (same fields as a row) \| null | |
 | `admin_update_report(p_id uuid, p_status text, p_note text = null)` | void | sets the status; a non-empty `p_note` replaces the admin note; logs `report_status` (or `report_note` if the status is unchanged) |
@@ -159,6 +159,8 @@ All `security definer`, callable with the admin's session. Lists accept `p_limit
 | `admin_search_users(p_query text = null, p_limit int = 30, p_offset int = 0)` | rows `user_id, username, display_name, avatar_path, created_at, last_seen_at, banned_at, is_admin, reports_received, total_count` | username prefix or display-name substring; empty query = newest accounts |
 | `admin_get_user(p_user uuid)` | jsonb, §3.3 | the "fiche utilisateur" |
 | `admin_list_actions(p_limit int = 50, p_offset int = 0, p_user uuid = null)` | rows `id, created_at, action, admin_id, admin_username, target_user, target_username, report_id, details, total_count` | the moderation log; `p_user` filters on the target |
+| `admin_list_event_photos(p_event uuid)` *(0017)* | rows `id, user_id, username, display_name, storage_path, thumb_path, caption, created_at, reports_count` | the photos of an event (every member's), newest first, max 200; empty unless the event (or something in it) was reported |
+| `admin_delete_photo(p_photo uuid, p_report uuid = null, p_reason text = null)` *(0017)* | jsonb `{storage_path, thumb_path}` | deletes the photo row (gone from the app), pending reports on it and `p_report` become `actioned`, logs `photo_delete`; the site then removes the returned files (`seeu:photo_not_found`) |
 
 Every admin action is logged automatically in `public.admin_actions` (who, what, when,
 details): the site doesn't write the log itself.
@@ -189,7 +191,7 @@ To add a metric: add a key in `admin_stats()` (new migration, `create or replace
 | `admin_note`, `reviewed_at`, `reviewed_by`, `reviewed_by_username` | |
 | `target_type` | `user` \| `event` \| `photo` \| `message` |
 | `event_id`, `photo_id`, `message_id` | null once the content is deleted |
-| `snapshot` | jsonb kept at report time: `reported {username, display_name, avatar_path}` + event `{title, description, location, at, visibility}` or message `{message, message_at}` or photo `{storage_path, thumb_path, caption}` |
+| `snapshot` | jsonb kept at report time: `reported {username, display_name, avatar_path}`, plus the content's fields **at the top level** (not nested): event `title, description, location, at, visibility`; message `message, message_at`; photo `storage_path, thumb_path, caption`. E.g. `snapshot.storage_path`, `snapshot.title` |
 | `reporter_id`, `reporter_username`, `reporter_name` | the reporter is never shown to the reported person |
 | `reported_user_id`, `reported_username`, `reported_name`, `reported_banned_at` | |
 | `reported_reports_total`, `reported_reports_pending` | reports this person received |
@@ -197,7 +199,11 @@ To add a metric: add a key in `admin_stats()` (new migration, `create or replace
 
 Reported photo: the `photos` bucket is private; with the admin's session,
 `sb.storage.from('photos').createSignedUrl(snapshot.storage_path, 3600)` works for
-reported photos only (storage policy `photos_storage_select_reported`).
+reported photos only (storage policy `photos_storage_select_reported`). *(0017)* The same
+policy covers the photos of a reported event (`admin_list_event_photos`). After
+`admin_delete_photo`, `sb.storage.from('photos').remove([storage_path, thumb_path])` works with
+the admin's session for the files of photos an admin removed only (policies
+`photos_storage_select_removed`, `photos_storage_delete_admin`, checked against the journal).
 
 #### 3.3 `admin_get_user(p_user)`
 

@@ -20,7 +20,8 @@ node run.mjs /tmp/seeu-pg/db $T/00_stubs.sql $M/20261115000001_init.sql \
   $M/20261123000012_moderation.sql $M/20261123000013_public_profiles.sql $M/20261123000014_travel_hints.sql \
   $T/90_visibility_profiles.sql $T/91_travel_hints.sql $T/92_moderation.sql \
   $M/20261124000015_event_links.sql $T/93_event_links.sql \
-  $M/20261210000016_partner_ads.sql $T/94_partner_ads.sql
+  $M/20261210000016_partner_ads.sql $T/94_partner_ads.sql \
+  $M/20261212000017_admin_photos_stats.sql $T/95_admin_photos_stats.sql
 ```
 
 - `90_visibility_profiles.sql`: the three event visibility levels (RPCs and RLS), the public
@@ -39,9 +40,12 @@ node run.mjs /tmp/seeu-pg/db $T/00_stubs.sql $M/20261115000001_init.sql \
 - `94_partner_ads.sql`: partner ads (admin only, validation, statuses, journal), what the app
   gets near a point / from the home city / per placement, the carousel search, counters, the
   switches in `ad_settings`, deleting.
+- `95_admin_photos_stats.sql`: an admin lists the photos of a reported event, removes a reported
+  photo (report actioned, journal, files deletable by admins only after that) and an event photo;
+  stored dashboard days read by `admin_stats_daily()`, today and other time zones live.
 
-Each file creates its own users; run 90 → 91 → 92 → 93 → 94 in that order (92 bans and unbans,
-94 reuses 92's admin).
+Each file creates its own users; run 90 → 91 → 92 → 93 → 94 → 95 in that order (92 bans and unbans,
+94 and 95 reuse 92's admin).
 
 `00_stubs.sql` fakes what Supabase provides (auth.uid(), storage, vault). pg_cron and
 pg_net must be available as (fake) extensions in the embedded server: add `pg_net.control` /
