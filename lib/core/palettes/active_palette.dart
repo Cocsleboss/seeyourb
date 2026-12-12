@@ -4,5 +4,7 @@ import 'brand_palettes.dart';
 ///
 /// Options: Indigo (original), Electric, Mint, Coral, Grape, Bubblegum, Lagoon,
 /// Tangerine, Honey, Matcha, Aqua, Cherry, Fuchsia, Mocha.
+/// Cozy: Terracotta, Mustard, Olive, Sage, Spruce, Denim, Lavender, Plum, Rose,
+/// Burgundy.
 /// Add your own in brand_palettes.dart.
 typedef ActivePalette = Mint;
