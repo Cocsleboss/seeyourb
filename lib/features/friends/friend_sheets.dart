@@ -6,7 +6,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/config.dart';
-import '../../core/links.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
 import '../../domain/models.dart';
@@ -18,12 +17,6 @@ import '../../ui/rows.dart';
 import '../contacts/contact_form_screen.dart';
 import 'add_friend_sheet.dart';
 import '../../core/i18n.dart';
-
-/// "Ajoute-moi sur SeeU : @andrea" + the link to my profile (opens it in the app,
-/// or the website for people without the app).
-/// (Without a public page, no link: only the @username and where to get the app.)
-Future<void> shareMyHandle(String username, {required bool public}) => SharePlus.instance.share(ShareParams(
-    text: public ? tr.shareHandleText(username, profileLink(username)) : tr.shareHandleNoLinkText(username, Config.appDownloadUrl)));
 
 Future<void> shareAppLink() => SharePlus.instance.share(ShareParams(
       text: tr.shareAppText(Config.appDownloadUrl),

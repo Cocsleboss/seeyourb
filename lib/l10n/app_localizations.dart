@@ -2234,12 +2234,6 @@ abstract class AppLocalizations {
   /// **'Retirer {name}'**
   String removeName(String name);
 
-  /// No description provided for @shareHandleText.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoute-moi sur SeeU : @{username}\n{link}'**
-  String shareHandleText(String username, String link);
-
   /// No description provided for @shareAppText.
   ///
   /// In fr, this message translates to:
@@ -5288,12 +5282,6 @@ abstract class AppLocalizations {
   /// **'Désactivé : pas de page web ni de lien. On peut vous ajouter depuis l\'app SeeU, en cherchant @{username}.'**
   String publicProfileOffInfo2(String username);
 
-  /// No description provided for @shareHandleNoLinkText.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoute-moi sur SeeU : @{username}\nL\'app : {link}'**
-  String shareHandleNoLinkText(String username, String link);
-
   /// No description provided for @friendCityHelp.
   ///
   /// In fr, this message translates to:
@@ -5551,6 +5539,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Copier le lien'**
   String get copyLink;
+
+  /// No description provided for @copy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier'**
+  String get copy;
+
+  /// No description provided for @copyMyUsername.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier @{username}'**
+  String copyMyUsername(String username);
 
   /// No description provided for @linkCopied.
   ///
@@ -6125,7 +6125,7 @@ abstract class AppLocalizations {
   /// No description provided for @tutoSkipAll.
   ///
   /// In fr, this message translates to:
-  /// **'Tout passer'**
+  /// **'Désactiver les tutoriels'**
   String get tutoSkipAll;
 
   /// No description provided for @tutoNext.
@@ -6521,7 +6521,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipSettingsShare.
   ///
   /// In fr, this message translates to:
-  /// **'Partagez votre profil pour que vos proches vous ajoutent sur SeeU.'**
+  /// **'Envoyez votre profil (ou votre @identifiant) à vos proches pour qu\'ils vous ajoutent sur SeeU.'**
   String get tipSettingsShare;
 
   /// No description provided for @tipSettingsPublic.

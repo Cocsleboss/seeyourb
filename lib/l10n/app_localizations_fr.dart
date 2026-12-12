@@ -1440,11 +1440,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String shareHandleText(String username, String link) {
-    return 'Ajoute-moi sur SeeU : @$username\n$link';
-  }
-
-  @override
   String shareAppText(String url) {
     return 'Rejoins-moi sur SeeU, l\'app pour ne plus perdre de vue les gens qu\'on aime : $url';
   }
@@ -3351,11 +3346,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String shareHandleNoLinkText(String username, String link) {
-    return 'Ajoute-moi sur SeeU : @$username\nL\'app : $link';
-  }
-
-  @override
   String get friendCityHelp =>
       'Celle de son compte SeeU, si elle la partage avec ses amis.';
 
@@ -3500,6 +3490,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get copyLink => 'Copier le lien';
+
+  @override
+  String get copy => 'Copier';
+
+  @override
+  String copyMyUsername(String username) {
+    return 'Copier @$username';
+  }
 
   @override
   String get linkCopied => 'Lien copié';
@@ -3840,7 +3838,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tutoSkip => 'Passer';
 
   @override
-  String get tutoSkipAll => 'Tout passer';
+  String get tutoSkipAll => 'Désactiver les tutoriels';
 
   @override
   String get tutoNext => 'Suivant';
@@ -4089,7 +4087,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipSettingsShare =>
-      'Partagez votre profil pour que vos proches vous ajoutent sur SeeU.';
+      'Envoyez votre profil (ou votre @identifiant) à vos proches pour qu\'ils vous ajoutent sur SeeU.';
 
   @override
   String get tipSettingsPublic =>

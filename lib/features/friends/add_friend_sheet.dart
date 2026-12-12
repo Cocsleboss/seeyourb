@@ -12,6 +12,7 @@ import '../../domain/text.dart';
 import '../../ui/feedback.dart';
 import '../../ui/forms.dart';
 import '../../ui/kit.dart';
+import '../profile/share_profile.dart';
 import 'friend_sheets.dart';
 import '../../core/i18n.dart';
 
@@ -144,8 +145,7 @@ class _AddFriendState extends ConsumerState<_AddFriend> {
                 Text(handle(profile!.username), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: c.text)),
               ]),
             ),
-            AppButton(tr.share,
-                icon: LucideIcons.share2, variant: ButtonVariant.secondary, size: ButtonSize.sm, onPressed: () => shareMyHandle(profile.username!, public: profile.publicProfile)),
+            ShareMyProfileButton(username: profile.username!, public: profile.publicProfile, size: ButtonSize.sm, full: false, short: true),
           ]),
         ),
     ]);

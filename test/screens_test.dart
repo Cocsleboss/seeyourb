@@ -268,6 +268,12 @@ class _Profile extends ProfileNotifier {
   Profile? build() => me;
 }
 
+/// Me, without a public page.
+class _PrivateProfile extends ProfileNotifier {
+  @override
+  Profile? build() => Profile(id: 'me', email: 'arthur@example.com', displayName: 'Arthur', username: 'arthur', timezone: 'Europe/Brussels');
+}
+
 /// The tutorial, as already seen (default) or at a given point.
 class _Onboarding extends OnboardingNotifier {
   _Onboarding(this.initial);
@@ -304,7 +310,8 @@ Widget app(String location, Brightness brightness, List<RouteBase> extra,
     OnboardingState? onboarding,
     List<Contact>? myContacts,
     List<Rendezvous>? myPlanned,
-    List<IncomingInvite>? myInvites}) {
+    List<IncomingInvite>? myInvites,
+    bool privateProfile = false}) {
   final contacts0 = myContacts ?? contacts;
   final planned0 = myPlanned ?? planned;
   Widget tab(Widget w) => w;
@@ -344,7 +351,7 @@ Widget app(String location, Brightness brightness, List<RouteBase> extra,
   final colors = brightness == Brightness.dark ? AppColors.dark : AppColors.light;
   return ProviderScope(
     overrides: [
-      profileProvider.overrideWith(_Profile.new),
+      profileProvider.overrideWith(privateProfile ? _PrivateProfile.new : _Profile.new),
       userIdProvider.overrideWith(_UserId.new),
       onboardingProvider.overrideWith(() => _Onboarding(onboarding ?? _tutorialSeen)),
       contactsProvider.overrideWith((ref) async => contacts0),
@@ -689,7 +696,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tutorial: "Tout passer" stops every automatic tour', (tester) async {
+  testWidgets('tutorial: "Désactiver les tutoriels" stops every automatic tour', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
@@ -759,6 +766,52 @@ void main() {
     final container = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
     expect(container.read(onboardingProvider).autoTips, isFalse);
     expect(coach(tester).debugBubble, isNull);
+  });
+
+  testWidgets('sharing my profile with a public page: its link', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/settings', Brightness.light, const []));
+    await settle(tester, 4);
+    expect(find.text(tr.shareMyProfile), findsOneWidget);
+    expect(find.text(tr.copyMyUsername('arthur')), findsNothing);
+  });
+
+  testWidgets('sharing my profile without a public page: my @username to copy', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/settings', Brightness.light, const [], privateProfile: true));
+    await settle(tester, 4);
+    expect(find.text(tr.shareMyProfile), findsNothing);
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await tester.tap(find.text(tr.copyMyUsername('arthur')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(copied, '@arthur');
+    expect(find.text(tr.copied), findsOneWidget);
+    await settle(tester, 16);
+  });
+
+  testWidgets('contacts: the two add buttons are centred', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/contacts', Brightness.light, const []));
+    await settle(tester, 6);
+    final left = tester.getRect(find.byWidgetPredicate((w) => w is CoachTarget && w.tip == Tip.contactsFriend));
+    final right = tester.getRect(find.byWidgetPredicate((w) => w is CoachTarget && w.tip == Tip.contactsCreate));
+    expect(left.left, closeTo(390 - right.right, 0.5));
+    expect(left.width, closeTo(right.width, 0.5));
   });
 
   testWidgets('contacts: the (?) on the add buttons opens the friend-vs-contact help, even tapped beside it', (tester) async {

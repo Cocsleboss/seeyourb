@@ -86,21 +86,23 @@ class _CopyLinkBoxState extends State<CopyLinkBox> with _CopiedState {
   }
 }
 
-/// "Copier le lien" button that shows "Copié ✓" once pressed.
+/// "Copier le lien" button (or any [label]) that shows "Copié ✓" once pressed.
 class CopyLinkButton extends StatefulWidget {
-  const CopyLinkButton({super.key, required this.link, this.size = ButtonSize.sm});
+  const CopyLinkButton({super.key, required this.link, this.size = ButtonSize.sm, this.label, this.full = true});
   final String link;
   final ButtonSize size;
+  final String? label;
+  final bool full;
   @override
   State<CopyLinkButton> createState() => _CopyLinkButtonState();
 }
 
 class _CopyLinkButtonState extends State<CopyLinkButton> with _CopiedState {
   @override
-  Widget build(BuildContext context) => AppButton(copied ? tr.copied : tr.copyLink,
+  Widget build(BuildContext context) => AppButton(copied ? tr.copied : widget.label ?? tr.copyLink,
       icon: copied ? LucideIcons.check : LucideIcons.copy,
       variant: ButtonVariant.secondary,
       size: widget.size,
-      full: true,
+      full: widget.full,
       onPressed: () => copy(widget.link));
 }

@@ -134,18 +134,21 @@ Future<bool> confirmSheet(
 /// a small blocking progress dialog stays up until it completes.
 Future<T> withProgress<T>(Future<T> Function() action) async {
   final nav = rootNavigatorKey.currentState;
-  var shown = false;
+  DialogRoute<void>? route;
   if (nav != null) {
-    shown = true;
-    unawaited(showDialog<void>(
+    route = DialogRoute<void>(
       context: nav.context,
       barrierDismissible: false,
       builder: (_) => const PopScope(canPop: false, child: Center(child: CircularProgressIndicator())),
-    ));
+    );
+    unawaited(nav.push(route));
   }
   try {
     return await action();
   } finally {
-    if (shown) nav!.pop();
+    // Only this dialog: the action may have changed the pages meanwhile (e.g.
+    // deleting the account signs out → the login page replaces everything;
+    // a plain pop() would then remove the login page and leave a black screen).
+    if (route != null && route.isActive) route.navigator?.removeRoute(route);
   }
 }

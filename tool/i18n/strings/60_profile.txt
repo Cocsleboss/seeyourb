@@ -4,6 +4,8 @@ publicProfileRowSub | Votre lien, ce que les autres voient, vos événements pub
 myProfileLink | Votre lien de profil | Your profile link
 myProfileLinkHelp | Partagez-le sur Instagram, WhatsApp, Messenger… Il ouvre votre profil dans SeeU, ou propose d'installer l'app. | Share it on Instagram, WhatsApp, Messenger… It opens your profile in SeeU, or offers to install the app.
 copyLink | Copier le lien | Copy link
+copy | Copier | Copy
+copyMyUsername | Copier @{username} | Copy @{username}
 linkCopied | Lien copié | Link copied
 showQrCode | QR code | QR code
 qrCodeTitle | Votre QR code SeeU | Your SeeU QR code

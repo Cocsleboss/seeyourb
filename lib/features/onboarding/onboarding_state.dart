@@ -10,7 +10,7 @@
 // (see coach.dart, tips.dart); never again on that screen, and a concept seen
 // somewhere is never explained again elsewhere. The "?" of every page explains
 // the whole page, any time.
-// "Passer" on the intro pages, or "Tout passer" on a bubble, stops the
+// "Passer" on the intro pages, or "Désactiver les tutoriels" on a bubble, stops the
 // automatic tours ("?" still works); Settings → "Revoir le tutoriel" starts over.
 // The tutorial is for new accounts only: an account opened on this phone for
 // the first time that is older than [existingAccountAge] (or already has
@@ -37,7 +37,7 @@ class OnboardingState {
   /// This account arrived through an event invitation link.
   final bool viaInvite;
 
-  /// "Passer" on the intro pages or "Tout passer": no automatic tours any more.
+  /// "Passer" on the intro pages or "Désactiver les tutoriels": no automatic tours any more.
   final bool skipped;
 
   bool shows(Tip t) => loaded && !done.contains(t);
@@ -132,7 +132,7 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
     _save();
   }
 
-  /// "Passer" on the intro pages, "Tout passer" on a bubble, or an existing account: no more bubbles on
+  /// "Passer" on the intro pages, "Désactiver les tutoriels" on a bubble, or an existing account: no more bubbles on
   /// their own.
   void skipAll() {
     state = state.copyWith(done: {...state.done, Tip.intro}, skipped: true);

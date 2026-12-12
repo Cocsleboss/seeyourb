@@ -837,17 +837,6 @@
       }
     }
   },
-  "shareHandleText": "Ajoute-moi sur SeeU : @{username}\n{link}",
-  "@shareHandleText": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "link": {
-        "type": "String"
-      }
-    }
-  },
   "shareAppText": "Rejoins-moi sur SeeU, l'app pour ne plus perdre de vue les gens qu'on aime : {url}",
   "@shareAppText": {
     "placeholders": {
@@ -1919,17 +1908,6 @@
       }
     }
   },
-  "shareHandleNoLinkText": "Ajoute-moi sur SeeU : @{username}\nL'app : {link}",
-  "@shareHandleNoLinkText": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "link": {
-        "type": "String"
-      }
-    }
-  },
   "friendCityHelp": "Celle de son compte SeeU, si elle la partage avec ses amis.",
   "friendNoCity": "Pas de ville indiquée",
   "friendNoCard": "ami SeeU, sans fiche",
@@ -2004,6 +1982,15 @@
   "myProfileLink": "Votre lien de profil",
   "myProfileLinkHelp": "Partagez-le sur Instagram, WhatsApp, Messenger… Il ouvre votre profil dans SeeU, ou propose d'installer l'app.",
   "copyLink": "Copier le lien",
+  "copy": "Copier",
+  "copyMyUsername": "Copier @{username}",
+  "@copyMyUsername": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "linkCopied": "Lien copié",
   "showQrCode": "QR code",
   "qrCodeTitle": "Votre QR code SeeU",
@@ -2177,7 +2164,7 @@
   },
   "shareEventFriendsHint": "Le lien s'ouvre pour vos amis SeeU (événement « Entre amis »).",
   "tutoSkip": "Passer",
-  "tutoSkipAll": "Tout passer",
+  "tutoSkipAll": "Désactiver les tutoriels",
   "tutoNext": "Suivant",
   "tutoGotIt": "Compris",
   "tutoLater": "Plus tard",
@@ -2243,7 +2230,7 @@
   "tipHistoryFilter": "Filtrez les rendez-vous qui ont eu lieu ou ceux annulés.",
   "tipDayReview": "Les rendez-vous et photos de ce jour ; touchez-en un pour l'ouvrir.",
   "tipProfileAddFriend": "Ajoutez-le comme ami SeeU pour partager rendez-vous et photos.",
-  "tipSettingsShare": "Partagez votre profil pour que vos proches vous ajoutent sur SeeU.",
+  "tipSettingsShare": "Envoyez votre profil (ou votre @identifiant) à vos proches pour qu'ils vous ajoutent sur SeeU.",
   "tipSettingsPublic": "Choisissez si votre profil a une page visible par lien.",
   "tipSettingsNotifications": "Choisissez quand et comment SeeU vous fait signe.",
   "tipSettingsReplay": "Revoyez ici les écrans de présentation et les bulles d'aide.",

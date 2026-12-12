@@ -135,7 +135,7 @@ Un compte sans nom d'utilisateur (créé par lien magique, par exemple) ne peut 
 
 Le tutoriel n'explique d'office que **l'essentiel** : ce qu'on comprendrait de travers sans lui (qui voit ou reçoit quoi, contact ou ami SeeU, une date ou plusieurs créneaux) et la boucle de base (un rythme par personne → SeeU fait signe → planifier ou « Vu » → le compteur repart). Tout le reste s'explique seulement par le « ? » de la page.
 
-- **Seulement à l'ouverture d'un écran.** La première fois qu'un écran s'ouvre avec des éléments essentiels, une courte visite les montre, l'un après l'autre (l'écran s'assombrit, l'élément reste éclairé, une bulle d'une phrase avec une flèche). Boutons : « Suivant » (« Compris » à la fin), « Passer » (finit la visite de cet écran), « Tout passer » (plus aucune visite automatique, nulle part ; le « ? » reste).
+- **Seulement à l'ouverture d'un écran.** La première fois qu'un écran s'ouvre avec des éléments essentiels, une courte visite les montre, l'un après l'autre (l'écran s'assombrit, l'élément reste éclairé, une bulle d'une phrase avec une flèche). Boutons : « Suivant » (« Compris » à la fin), « Passer » (finit la visite de cet écran), « Désactiver les tutoriels » (plus aucune visite automatique, nulle part ; le « ? » reste).
 - **Jamais deux fois.** Une fois cette visite faite, cet écran ne montre plus rien de lui-même : pas de bulle en cours de route (défilement, choix, panneau refermé, élément qui apparaît). Une notion expliquée quelque part ne l'est plus ailleurs. La toute première visite se termine sur le « ? ».
 - **Rien par-dessus autre chose** : pas de visite tant qu'un panneau, une fenêtre ou le clavier couvre l'écran. La visite fait défiler jusqu'à l'élément, puis revient où on était.
 - **L'élément éclairé reste utilisable** (« Ajouter mon premier contact », « Vu »…) : le toucher fait l'action et termine la visite.
@@ -286,7 +286,7 @@ Barre du haut : le titre (ou « Avec Marie, Paul » ; au-delà de trois personne
 L'onglet social, sous-titré « Partagez rendez-vous et photos avec d'autres utilisateurs ». De haut en bas :
 
 1. **Ajouter un ami.** Un champ de recherche avec « @ ». À partir de 2 caractères, l'app cherche les comptes dont le nom d'utilisateur commence par la saisie (8 résultats au plus), un tiers de seconde après la dernière touche. Chaque résultat montre le nom affiché, le @, et selon le cas un bouton « Ajouter », un bouton « Accepter » (il m'a déjà envoyé une demande), ou une simple mention « Demande envoyée » / « Déjà dans vos amis ». Sans résultat : un bouton « Envoyer le lien de l'app » pour inviter la personne.
-2. **Mon nom d'utilisateur** et un bouton « Partager ». Il ouvre le partage du téléphone avec le texte « Ajoute-moi sur SeeU : @andrea » et un lien. Ce lien ouvre l'app sur cet onglet, recherche déjà remplie.
+2. **Mon nom d'utilisateur** et un bouton. Avec un profil public : « Partager », le partage du téléphone avec le lien de mon profil. Sans profil public, il n'y a pas de lien à partager : « Copier », qui copie « @andrea » pour le coller dans n'importe quel message (on me trouve ensuite avec la recherche de l'app). Même règle partout (Réglages, mon profil, Profil public et partage).
 3. **Invitations à un rendez-vous** reçues (les mêmes cartes que sur l'accueil).
 4. **Demandes reçues** : pour chacune, « Refuser » et « Accepter ».
 5. **Mes amis (n)** : la liste des amis acceptés. Sous-titre : le @ et, s'il y en a un, « Associé au contact Marie ». Un ami sans contact associé affiche un bouton « Associer à un contact ».
@@ -318,7 +318,7 @@ Chaque ligne de rendez-vous, ici comme ailleurs, montre : un pavé avec le jour 
 
 Cinq blocs :
 
-1. **Profil.** Nom affiché, nom d'utilisateur, date de naissance, bouton « Enregistrer » (actif seulement s'il y a un changement valide), bouton « Partager mon @ ». En lecture seule : l'email et le fuseau horaire détecté.
+1. **Profil.** Nom affiché, nom d'utilisateur, date de naissance, bouton « Enregistrer » (actif seulement s'il y a un changement valide), bouton « Partager mon profil » (profil public : son lien) ou « Copier @andrea » (sans profil public). En lecture seule : l'email et le fuseau horaire détecté.
 2. **Notifications.** L'état des notifications sur cet appareil avec un bouton Activer / Désactiver, puis deux interrupteurs généraux (rappels push, rappels par email). Trois listes de choix : l'heure du récap quotidien (de 0h à 23h), quand prévenir (le jour de l'échéance, 1, 3, 7 ou 14 jours avant), et le rappel avant un rendez-vous (15, 30, 60, 120 minutes ou la veille). Un bouton « Envoyer une notification de test ». Enfin, la liste des 10 dernières notifications envoyées : titre, texte, type, date, et le canal utilisé.
 3. **Application.** Le numéro de version. La version actuelle affiche aussi une aide pour installer l'app sur l'écran d'accueil, inutile pour une app native.
 4. **Données.** « Importer des contacts du téléphone » et « Exporter mes données » : un fichier contenant le profil, les contacts, les rendez-vous et la liste des photos.

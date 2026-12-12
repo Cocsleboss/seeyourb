@@ -100,6 +100,8 @@ class _PublicProfileSettingsScreenState extends ConsumerState<PublicProfileSetti
             if (!on) ...[
               const SizedBox(height: 8),
               InfoBox(child: Text(tr.publicProfileOffInfo2(p.username!), style: const TextStyle(fontSize: 13.5))),
+              const SizedBox(height: 10),
+              ShareMyProfileButton(username: p.username!, public: false, size: ButtonSize.sm),
             ],
             const Divider(height: 28),
             Text(tr.publicFieldsTitle, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: c.text)),

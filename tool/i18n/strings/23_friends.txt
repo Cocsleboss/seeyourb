@@ -1,5 +1,4 @@
 # Friends
-shareHandleText | Ajoute-moi sur SeeU : @{username}\n{link} | Add me on SeeU: @{username}\n{link}
 shareAppText | Rejoins-moi sur SeeU, l'app pour ne plus perdre de vue les gens qu'on aime : {url} | Join me on SeeU, the app to never lose touch with the people you love: {url}
 linkFriendTitle | Associer {name} | Link {name}
 linkFriendSub | Quel contact correspond à cet ami ? C'est sa période qui sera remise à zéro quand vous validerez un rendez-vous ensemble. | Which contact is this friend? Their period resets when you confirm an event together.

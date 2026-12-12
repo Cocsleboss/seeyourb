@@ -1,11 +1,16 @@
 // Sharing my profile (and an event): copy the link, the phone's share sheet
 // (Instagram, WhatsApp, Messenger…), or a QR code to scan.
+//
+// One rule everywhere (Settings, my profile, "Ajouter un ami SeeU"): my
+// profile has a link only when my public page is on. Then "Partager mon
+// profil" shares that link. Otherwise there's nothing to open: "Copier
+// @andrea" copies my username, to paste in any message (people find me from
+// the app's search).
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../core/config.dart';
 import '../../core/i18n.dart';
 import '../../core/links.dart';
 import '../../core/theme.dart';
@@ -13,10 +18,39 @@ import '../../ui/feedback.dart';
 import '../../ui/copy_link.dart';
 import '../../ui/kit.dart';
 
-/// My profile: the https link when my public page is on; otherwise only my
-/// @username (people add me from the app) and where to get the app.
-Future<void> shareProfile(String username, {required bool public}) => SharePlus.instance.share(ShareParams(
-    text: public ? tr.shareProfileText(username, profileLink(username)) : tr.shareHandleNoLinkText(username, Config.appDownloadUrl)));
+/// My public profile's link (only when my public page is on).
+Future<void> shareProfile(String username) => SharePlus.instance.share(ShareParams(text: tr.shareProfileText(username, profileLink(username))));
+
+/// "Partager mon profil" (public page on) or "Copier @andrea" (off).
+class ShareMyProfileButton extends StatelessWidget {
+  const ShareMyProfileButton({
+    super.key,
+    required this.username,
+    required this.public,
+    this.size = ButtonSize.md,
+    this.primary = false,
+    this.full = true,
+    this.short = false,
+  });
+  final String username;
+  final bool public;
+  final ButtonSize size;
+  final bool primary;
+  final bool full;
+
+  /// "Partager" instead of "Partager mon profil" (next to my @username).
+  final bool short;
+
+  @override
+  Widget build(BuildContext context) => public
+      ? AppButton(short ? tr.share : tr.shareMyProfile,
+          icon: LucideIcons.share2,
+          variant: primary ? ButtonVariant.primary : ButtonVariant.secondary,
+          size: size,
+          full: full,
+          onPressed: () => shareProfile(username))
+      : CopyLinkButton(link: '@$username', label: short ? tr.copy : tr.copyMyUsername(username), size: size, full: full);
+}
 
 Future<void> shareEvent(String eventId, String title) =>
     SharePlus.instance.share(ShareParams(text: tr.shareEventText(title, eventLink(eventId))));
@@ -53,7 +87,7 @@ class _QrBody extends StatelessWidget {
       const SizedBox(height: 12),
       Text('@$username', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: c.text)),
       const SizedBox(height: 16),
-      AppButton(tr.share, icon: LucideIcons.share2, full: true, onPressed: () => shareProfile(username, public: true)),
+      AppButton(tr.share, icon: LucideIcons.share2, full: true, onPressed: () => shareProfile(username)),
     ]);
   }
 }
@@ -80,7 +114,7 @@ class ProfileLinkCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Expanded(
-            child: AppButton(tr.share, icon: LucideIcons.share2, size: ButtonSize.sm, full: true, onPressed: () => shareProfile(username, public: true)),
+            child: AppButton(tr.share, icon: LucideIcons.share2, size: ButtonSize.sm, full: true, onPressed: () => shareProfile(username)),
           ),
         ]),
         const SizedBox(height: 8),

@@ -1,6 +1,6 @@
 # Tutorial: intro pages, the "?" of each page, and one-sentence bubbles (lib/features/onboarding)
 tutoSkip | Passer | Skip
-tutoSkipAll | Tout passer | Skip all
+tutoSkipAll | Désactiver les tutoriels | Turn off tutorials
 tutoNext | Suivant | Next
 tutoGotIt | Compris | Got it
 tutoLater | Plus tard | Later
@@ -66,7 +66,7 @@ tipHistoryViews | Vos rencontres passées en liste, en calendrier ou sur une car
 tipHistoryFilter | Filtrez les rendez-vous qui ont eu lieu ou ceux annulés. | Filter the events that happened or the cancelled ones.
 tipDayReview | Les rendez-vous et photos de ce jour ; touchez-en un pour l'ouvrir. | The events and photos of that day; tap one to open it.
 tipProfileAddFriend | Ajoutez-le comme ami SeeU pour partager rendez-vous et photos. | Add them as a SeeU friend to share events and photos.
-tipSettingsShare | Partagez votre profil pour que vos proches vous ajoutent sur SeeU. | Share your profile so people can add you on SeeU.
+tipSettingsShare | Envoyez votre profil (ou votre @identifiant) à vos proches pour qu'ils vous ajoutent sur SeeU. | Send your profile (or your @username) to people so they can add you on SeeU.
 tipSettingsPublic | Choisissez si votre profil a une page visible par lien. | Choose whether your profile has a page anyone with the link can see.
 tipSettingsNotifications | Choisissez quand et comment SeeU vous fait signe. | Choose when and how SeeU nudges you.
 tipSettingsReplay | Revoyez ici les écrans de présentation et les bulles d'aide. | See the intro screens and help bubbles again here.

@@ -32,7 +32,6 @@ removedFromEventToast | {name} ne fait plus partie de l'événement | {name} is 
 withWhomPrivateHint | Personne pour l'instant ? Après la création, vous pourrez partager un lien d'invitation. | Nobody yet? Once it's created, you can share an invitation link.
 guestsCanInviteOnHelp | En invitant leurs amis SeeU, ou avec un lien d'invitation. | By inviting their SeeU friends, or with an invitation link.
 publicProfileOffInfo2 | Désactivé : pas de page web ni de lien. On peut vous ajouter depuis l'app SeeU, en cherchant @{username}. | Off: no web page and no link. People can add you from the SeeU app by searching @{username}.
-shareHandleNoLinkText | Ajoute-moi sur SeeU : @{username}\nL'app : {link} | Add me on SeeU: @{username}\nThe app: {link}
 friendCityHelp | Celle de son compte SeeU, si elle la partage avec ses amis. | The one on their SeeU account, if they share it with friends.
 friendNoCity | Pas de ville indiquée | No city given
 friendNoCard | ami SeeU, sans fiche | SeeU friend, no card

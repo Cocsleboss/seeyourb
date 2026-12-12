@@ -119,7 +119,7 @@ class _BodyState extends ConsumerState<_Body> {
 
     final actions = <Widget>[
       switch (p.relation) {
-        ProfileRelation.self => AppButton(tr.shareMyProfile, icon: LucideIcons.share2, full: true, size: ButtonSize.lg, onPressed: () => shareProfile(p.username, public: p.publicProfile)),
+        ProfileRelation.self => ShareMyProfileButton(username: p.username, public: p.publicProfile, size: ButtonSize.lg, primary: true),
         ProfileRelation.none => CoachTarget(
             tip: Tip.profileAddFriend,
             action: true,

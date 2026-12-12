@@ -5,7 +5,7 @@
 // ways bubbles show up:
 //   • on their own, only right when a screen opens, and only the first time it
 //     opens with something essential on it (Tip.essential): one short tour of
-//     those parts (Suivant / Passer / Tout passer), then never again on that
+//     those parts (Suivant / Passer / Désactiver les tutoriels), then never again on that
 //     screen. Nothing pops up later in the visit (scroll, toggle, a sheet
 //     closing, an element showing up), and a concept explained somewhere is
 //     never explained again elsewhere. The first tour ends on the "?";
@@ -494,11 +494,11 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
       _hole = null;
     });
     if (!r.mounted) return tour.next();
-    // Bring it into view (and remember where the lists were).
+    // Bring it into view, about a third down (room for the bubble), and
+    // remember where the lists were.
     final rect = r.rect();
     final view = r.viewport();
-    final hidden = rect != null && view != null && view.intersect(rect) != rect;
-    if (r.insideScrollable && (tour.help || hidden)) {
+    if (r.insideScrollable) {
       for (var sc = Scrollable.maybeOf(r.context); sc != null; sc = Scrollable.maybeOf(sc.context)) {
         if (sc.position.hasPixels) tour.scrolled.putIfAbsent(sc, () => sc!.position.pixels);
       }
@@ -773,8 +773,21 @@ class _Bubble extends StatelessWidget {
           ]),
           const SizedBox(height: 6),
           Row(children: [
-            if (onSkipAll != null) TextButton(style: small, onPressed: onSkipAll, child: Text(tr.tutoSkipAll)),
-            const Spacer(),
+            // Automatic tours: a way to never see them again (the "?" stays).
+            if (onSkipAll != null)
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: small,
+                    onPressed: onSkipAll,
+                    child: Text(tr.tutoSkipAll, maxLines: 2, style: const TextStyle(fontSize: 13.5)),
+                  ),
+                ),
+              )
+            else
+              const Spacer(),
+            const SizedBox(width: 4),
             if (count > 1 && !last) TextButton(style: small, onPressed: onSkip, child: Text(tr.tutoSkip)),
             const SizedBox(width: 4),
             AppButton(last ? tr.tutoGotIt : tr.tutoNext, size: ButtonSize.sm, onPressed: onNext),

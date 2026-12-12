@@ -172,13 +172,14 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
         children: [
           // Add people
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            // (the (?) reaches the screen edge; the buttons keep 16 on each side)
+            padding: EdgeInsets.zero,
             // Side by side; icon above the label so the full wording fits.
             // The (?) sits on the corner, inside the Stack (taps outside a
             // Stack's bounds are lost), with a 44 pt touch area.
             child: Stack(children: [
               Padding(
-                padding: const EdgeInsets.only(top: 16, right: 16),
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                 child: IntrinsicHeight(
                   child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Expanded(
