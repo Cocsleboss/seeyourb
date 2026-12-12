@@ -5,11 +5,13 @@
 //     then Home;
 //   • "invited" (signed up from an event invitation link): the event first,
 //     then one short sheet presenting SeeU when Home is reached.
-// After that, nothing is explained up front: each element of the app explains
-// itself in one bubble the first time it's on screen (see coach.dart, tips.dart),
-// and the "?" of every page explains the whole page again.
-// "Passer" on the intro pages stops the automatic bubbles ("?" still works);
-// Settings → "Revoir le tutoriel" starts over.
+// After that, nothing is explained up front: the first time a screen opens
+// with something essential on it, a short tour explains those parts, once
+// (see coach.dart, tips.dart); never again on that screen, and a concept seen
+// somewhere is never explained again elsewhere. The "?" of every page explains
+// the whole page, any time.
+// "Passer" on the intro pages, or "Tout passer" on a bubble, stops the
+// automatic tours ("?" still works); Settings → "Revoir le tutoriel" starts over.
 // The tutorial is for new accounts only: an account opened on this phone for
 // the first time that is older than [existingAccountAge] (or already has
 // contacts, see home_onboarding.dart) gets no intro and no automatic bubbles.
@@ -22,16 +24,20 @@ import 'tips.dart';
 export 'tips.dart' show Tip;
 
 class OnboardingState {
-  const OnboardingState({this.loaded = false, this.done = const {}, this.viaInvite = false, this.skipped = false});
+  const OnboardingState({this.loaded = false, this.done = const {}, this.screens = const {}, this.viaInvite = false, this.skipped = false});
 
   /// false until read from the phone: nothing is shown before.
   final bool loaded;
   final Set<Tip> done;
 
+  /// Screens (route templates, e.g. "/contacts/:id") that already had their
+  /// tour: no automatic bubble there any more.
+  final Set<String> screens;
+
   /// This account arrived through an event invitation link.
   final bool viaInvite;
 
-  /// "Passer" on the intro pages: no automatic bubbles any more.
+  /// "Passer" on the intro pages or "Tout passer": no automatic tours any more.
   final bool skipped;
 
   bool shows(Tip t) => loaded && !done.contains(t);
@@ -40,9 +46,10 @@ class OnboardingState {
   /// came from an invitation, where the event goes first).
   bool get autoTips => loaded && !skipped && (done.contains(Tip.intro) || viaInvite);
 
-  OnboardingState copyWith({Set<Tip>? done, bool? viaInvite, bool? skipped}) => OnboardingState(
+  OnboardingState copyWith({Set<Tip>? done, Set<String>? screens, bool? viaInvite, bool? skipped}) => OnboardingState(
         loaded: loaded,
         done: done ?? this.done,
+        screens: screens ?? this.screens,
         viaInvite: viaInvite ?? this.viaInvite,
         skipped: skipped ?? this.skipped,
       );
@@ -64,6 +71,7 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
   String get _doneKey => 'onboarding2.$_uid.done';
   String get _inviteKey => 'onboarding2.$_uid.invite';
   String get _skippedKey => 'onboarding2.$_uid.skipped';
+  String get _screensKey => 'onboarding2.$_uid.screens';
 
   @override
   OnboardingState build() {
@@ -89,6 +97,7 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       state = OnboardingState(
         loaded: true,
         done: {...state.done, ...done},
+        screens: {...state.screens, ...?p.getStringList(_screensKey)},
         viaInvite: state.viaInvite || (p.getBool(_inviteKey) ?? p.getBool('onboarding.$uid.invite') ?? false),
         skipped: p.getBool(_skippedKey) ?? false,
       );
@@ -106,6 +115,7 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
       await p.setStringList('onboarding2.$uid.done', [for (final t in s.done) t.name]);
       await p.setBool('onboarding2.$uid.invite', s.viaInvite);
       await p.setBool('onboarding2.$uid.skipped', s.skipped);
+      await p.setStringList('onboarding2.$uid.screens', [...s.screens]);
     }).catchError((_) {});
   }
 
@@ -115,7 +125,14 @@ class OnboardingNotifier extends Notifier<OnboardingState> {
     _save();
   }
 
-  /// "Passer" on the intro pages, or an existing account: no more bubbles on
+  /// This screen had its tour (or is being toured): never again on its own.
+  void markScreen(String screen) {
+    if (state.screens.contains(screen)) return;
+    state = state.copyWith(screens: {...state.screens, screen});
+    _save();
+  }
+
+  /// "Passer" on the intro pages, "Tout passer" on a bubble, or an existing account: no more bubbles on
   /// their own.
   void skipAll() {
     state = state.copyWith(done: {...state.done, Tip.intro}, skipped: true);

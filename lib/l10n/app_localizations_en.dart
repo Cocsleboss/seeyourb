@@ -923,7 +923,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addSeeuFriend => 'Add a SeeU friend';
 
   @override
-  String get addContact => 'Add a contact';
+  String get addContact => 'Create a contact';
 
   @override
   String get rdvInvitations => 'Event invitations';
@@ -1189,7 +1189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newContact => 'New contact';
 
   @override
-  String get addTheContact => 'Add contact';
+  String get addTheContact => 'Create contact';
 
   @override
   String get change => 'Change';
@@ -3756,6 +3756,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tutoSkip => 'Skip';
 
   @override
+  String get tutoSkipAll => 'Skip all';
+
+  @override
   String get tutoNext => 'Next';
 
   @override
@@ -3822,11 +3825,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tutoReplaySub =>
-      'The intro screens, then the help bubbles across the app.';
+      'The intro screens, then the help bubbles of each screen.';
 
   @override
-  String get tipHelp =>
-      'A question about a page? Tap here to have it explained.';
+  String get tipHelp => 'A question? The “?” explains every page, any time.';
 
   @override
   String get tipHomeSections =>
@@ -3835,10 +3837,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tipHomeAddFirst =>
       'Start here: add someone you\'d like to see again.';
-
-  @override
-  String get tipHomeInvite =>
-      'You\'re invited: answer here, you can change your mind later.';
 
   @override
   String get tipHomeBirthday =>
@@ -3864,8 +3862,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Events your friends open to their friends: join the ones you like.';
 
   @override
-  String get tipContactsAdd =>
-      'A contact is a private card; a SeeU friend has an account and shares events and photos.';
+  String get tipContactsFriend =>
+      'A SeeU friend has the app: you invite them to events and share chats and photos.';
+
+  @override
+  String get tipContactsCreate =>
+      'A contact is a private card, just for you, so you don\'t forget to see them: they don\'t need the app.';
 
   @override
   String get tipContactsImport =>
@@ -3873,7 +3875,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipContactsUnlinked =>
-      'A SeeU friend without a card: create one to choose how often to see them.';
+      'These SeeU friends have no card yet: create one so SeeU reminds you to see them.';
 
   @override
   String get tipContactsRequest =>
@@ -3904,7 +3906,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipContactFormFrequency =>
-      'How often to see them? “No reminder” just keeps the card.';
+      'How often to see them? SeeU will nudge you when it\'s time.';
 
   @override
   String get tipImportPick =>
@@ -3916,15 +3918,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipFormVisibility =>
-      'Private: only your guests. Friends: all your SeeU friends can join.';
+      'Private: only the people you invite. Friends: all your SeeU friends see it and can join.';
 
   @override
   String get tipFormWithWhom =>
-      'Your SeeU friends get an invitation; you can also invite by link later.';
+      'Your SeeU friends get the invitation in the app; you\'ll invite the others with a link.';
 
   @override
   String get tipFormDateMode =>
-      'A fixed date, or several timeslots so everyone can vote.';
+      'A fixed date, or several timeslots: everyone votes, then you pick the best one.';
 
   @override
   String get tipFormSlots =>
@@ -3954,7 +3956,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tipEventPollGuest =>
-      'For each timeslot, answer yes, maybe or no, then send.';
+      'Answer yes, maybe or no for each timeslot, then confirm.';
 
   @override
   String get tipEventPollOrganizer =>
@@ -3977,13 +3979,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tipEventNotes =>
       'Your notes on this event, only you can see them.';
-
-  @override
-  String get tipJoinAnswer =>
-      'Answer here: the event joins your agenda and the organizer is told.';
-
-  @override
-  String get tipPreviewJoin => 'Join this event: it goes into your agenda.';
 
   @override
   String get tipHistoryViews =>

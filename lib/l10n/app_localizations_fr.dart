@@ -941,7 +941,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addSeeuFriend => 'Ajouter un ami SeeU';
 
   @override
-  String get addContact => 'Ajouter un contact';
+  String get addContact => 'Créer un contact';
 
   @override
   String get rdvInvitations => 'Invitations à un rendez-vous';
@@ -1211,7 +1211,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get newContact => 'Nouveau contact';
 
   @override
-  String get addTheContact => 'Ajouter le contact';
+  String get addTheContact => 'Créer le contact';
 
   @override
   String get change => 'Changer';
@@ -3840,6 +3840,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tutoSkip => 'Passer';
 
   @override
+  String get tutoSkipAll => 'Tout passer';
+
+  @override
   String get tutoNext => 'Suivant';
 
   @override
@@ -3907,11 +3910,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tutoReplaySub =>
-      'Les écrans de présentation, puis les bulles d\'aide au fil de l\'app.';
+      'Les écrans de présentation, puis les bulles d\'aide des écrans.';
 
   @override
   String get tipHelp =>
-      'Une question sur une page ? Touchez ici pour qu\'on vous l\'explique.';
+      'Une question ? Le « ? » explique chaque page, à tout moment.';
 
   @override
   String get tipHomeSections =>
@@ -3920,10 +3923,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tipHomeAddFirst =>
       'Commencez ici : ajoutez une personne que vous aimeriez revoir.';
-
-  @override
-  String get tipHomeInvite =>
-      'On vous invite : répondez ici, vous pourrez changer d\'avis.';
 
   @override
   String get tipHomeBirthday =>
@@ -3950,8 +3949,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les rendez-vous que vos amis ouvrent à leurs amis : rejoignez ceux qui vous tentent.';
 
   @override
-  String get tipContactsAdd =>
-      'Un contact est une fiche privée ; un ami SeeU a un compte et partage rendez-vous et photos.';
+  String get tipContactsFriend =>
+      'Un ami SeeU a l\'app : vous l\'invitez à vos rendez-vous et partagez discussions et photos.';
+
+  @override
+  String get tipContactsCreate =>
+      'Un contact est une fiche privée, rien que pour vous, pour ne pas oublier de le revoir : pas besoin qu\'il ait l\'app.';
 
   @override
   String get tipContactsImport =>
@@ -3959,7 +3962,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipContactsUnlinked =>
-      'Un ami SeeU sans fiche : créez-la pour choisir à quel rythme le revoir.';
+      'Ces amis SeeU n\'ont pas encore de fiche : créez-la pour que SeeU vous rappelle de les revoir.';
 
   @override
   String get tipContactsRequest =>
@@ -3991,7 +3994,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipContactFormFrequency =>
-      'À quel rythme le revoir ? « Aucun rappel » garde juste la fiche.';
+      'À quel rythme le revoir ? SeeU vous fera signe le moment venu.';
 
   @override
   String get tipImportPick =>
@@ -4003,15 +4006,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipFormVisibility =>
-      'Privé : seulement vos invités. Entre amis : tous vos amis SeeU peuvent le rejoindre.';
+      'Privé : seulement les personnes invitées. Entre amis : tous vos amis SeeU le voient et peuvent le rejoindre.';
 
   @override
   String get tipFormWithWhom =>
-      'Vos amis SeeU reçoivent une invitation ; vous pourrez aussi inviter par lien.';
+      'Vos amis SeeU reçoivent l\'invitation dans l\'app ; les autres, vous les inviterez avec un lien.';
 
   @override
   String get tipFormDateMode =>
-      'Une date fixe, ou plusieurs créneaux pour laisser chacun voter.';
+      'Une date fixe, ou plusieurs créneaux : chacun vote, puis vous retenez le meilleur.';
 
   @override
   String get tipFormSlots =>
@@ -4043,7 +4046,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tipEventPollGuest =>
-      'Pour chaque créneau, répondez oui, peut-être ou non, puis envoyez.';
+      'Répondez oui, peut-être ou non pour chaque créneau, puis validez.';
 
   @override
   String get tipEventPollOrganizer =>
@@ -4067,14 +4070,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tipEventNotes =>
       'Vos notes sur ce rendez-vous, visibles de vous seul.';
-
-  @override
-  String get tipJoinAnswer =>
-      'Répondez ici : le rendez-vous rejoint votre agenda et l\'organisateur est prévenu.';
-
-  @override
-  String get tipPreviewJoin =>
-      'Rejoignez ce rendez-vous : il rejoint votre agenda.';
 
   @override
   String get tipHistoryViews =>

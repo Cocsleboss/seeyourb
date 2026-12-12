@@ -133,38 +133,36 @@ Un compte sans nom d'utilisateur (créé par lien magique, par exemple) ne peut 
 
 ### 4.2 bis Tutoriel
 
-Rien n'est expliqué d'avance : chaque élément de l'app s'explique lui-même, en une phrase, **la première fois qu'il apparaît à l'écran**. L'écran s'assombrit, l'élément reste éclairé (au plus près de sa forme), une bulle avec une flèche pointe vers lui. « Compris » referme. Chaque bulle ne s'affiche qu'une fois (par compte, sur ce téléphone).
+Le tutoriel n'explique d'office que **l'essentiel** : ce qu'on comprendrait de travers sans lui (qui voit ou reçoit quoi, contact ou ami SeeU, une date ou plusieurs créneaux) et la boucle de base (un rythme par personne → SeeU fait signe → planifier ou « Vu » → le compteur repart). Tout le reste s'explique seulement par le « ? » de la page.
 
-- **Une bulle à la fois, une par visite.** Parmi les éléments présents à l'arrivée sur une page, un seul s'explique (le plus haut, ou d'abord celui qu'il faut toucher). Les autres attendent la prochaine visite. Un élément qui apparaît ensuite (après un choix, un défilement) s'explique aussitôt : par exemple, passer à « Plusieurs créneaux » explique les créneaux la première fois.
-- **Jamais par-dessus autre chose** : pas de bulle tant qu'un panneau, une fenêtre, le clavier ou une autre page couvre l'élément.
-- **Bulles d'action.** Quand la bulle invite à faire quelque chose (« Ajoutez une personne », « Répondez ici »), l'élément éclairé reste utilisable : le toucher fait l'action et ferme la bulle. « Passer » referme sans rien faire.
-- **Le « ? » de chaque page** (en haut à droite ; sur l'accueil, à côté des réglages) explique toute la page : chaque élément présent, l'un après l'autre (« Suivant », « Passer »), en faisant défiler jusqu'à lui.
+- **Seulement à l'ouverture d'un écran.** La première fois qu'un écran s'ouvre avec des éléments essentiels, une courte visite les montre, l'un après l'autre (l'écran s'assombrit, l'élément reste éclairé, une bulle d'une phrase avec une flèche). Boutons : « Suivant » (« Compris » à la fin), « Passer » (finit la visite de cet écran), « Tout passer » (plus aucune visite automatique, nulle part ; le « ? » reste).
+- **Jamais deux fois.** Une fois cette visite faite, cet écran ne montre plus rien de lui-même : pas de bulle en cours de route (défilement, choix, panneau refermé, élément qui apparaît). Une notion expliquée quelque part ne l'est plus ailleurs. La toute première visite se termine sur le « ? ».
+- **Rien par-dessus autre chose** : pas de visite tant qu'un panneau, une fenêtre ou le clavier couvre l'écran. La visite fait défiler jusqu'à l'élément, puis revient où on était.
+- **L'élément éclairé reste utilisable** (« Ajouter mon premier contact », « Vu »…) : le toucher fait l'action et termine la visite.
+- **Le « ? » de chaque page** (en haut à droite ; sur l'accueil, à côté des réglages) explique toute la page, à tout moment : chaque élément présent, l'un après l'autre, en faisant défiler jusqu'à lui.
 
-**Arrivé de nulle part (découverte).** Trois écrans de présentation, en plein écran, avec « Passer » en haut à droite (qui coupe aussi les bulles automatiques ; le « ? » reste) :
+**Arrivé de nulle part (découverte).** Trois écrans de présentation, en plein écran, avec « Passer » en haut à droite (qui coupe aussi les visites automatiques ; le « ? » reste) :
 
 1. « Gardez le lien avec ceux qui comptent » : un rythme par personne, un carnet privé.
 2. « SeeU vous fait signe » : la personne apparaît sur l'accueil, « Planifier » ou « Vu » remet le compteur à zéro, « Reporter » sans culpabilité.
 3. « Retrouvez-vous pour de vrai » : inviter ses amis SeeU ou n'importe qui par lien, voter pour un créneau, discuter, partager les photos. Puis « Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard ».
 
-**Arrivé par un lien d'invitation à un rendez-vous.** Le rendez-vous passe d'abord : une phrase d'accueil sur la page d'invitation, la bulle sur la réponse, puis, en revenant à l'accueil, un panneau bas qui présente SeeU (« Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard »).
+**Arrivé par un lien d'invitation à un rendez-vous.** Le rendez-vous passe d'abord : une phrase d'accueil sur la page d'invitation (répondre se passe d'explication), puis, en revenant à l'accueil, un panneau bas qui présente SeeU (« Importer mes contacts », « Ajouter quelqu'un à la main », « Plus tard »).
 
-Un compte qui a déjà des contacts au premier lancement (réinstallation, autre téléphone) ne voit pas les écrans de présentation, seulement les bulles. **Réglages → Application → Revoir le tutoriel** remet tout à zéro.
+Un compte existant (créé il y a plus de 48 h, ou qui a déjà des contacts au premier lancement sur ce téléphone) n'a ni présentation ni visites automatiques ; le « ? » reste. **Réglages → Application → Revoir le tutoriel** remet tout à zéro.
 
-Ce qui s'explique, et quand :
+Visites automatiques (la première ouverture de l'écran où l'élément est là) :
 
-| Où | Élément (bulle la première fois qu'il est là) |
+| Écran | Essentiel |
 | --- | --- |
-| Partout | Le « ? » de la page |
-| Accueil | « Mon agenda / Entre amis » ; « Ajouter mon premier contact » (action) ; la première invitation reçue ; un anniversaire du jour ; un rendez-vous passé à confirmer ; la première personne de « Garder le contact » ; le calendrier des prochains rendez-vous ; le bouton + ; le premier rendez-vous (ou l'état vide) de « Entre amis » |
-| Contacts | Contact ou ami SeeU ; l'import ; les amis sans fiche ; une demande d'ami reçue ; le tri |
-| Fiche contact | Le suivi (fréquence modifiable) ; Planifier / Vu / Reporter ; « À voir bientôt » ; la pastille d'ami SeeU |
-| Nouveau contact, import | La dernière rencontre ; la fréquence (« Aucun rappel ») ; ne cocher que les personnes à revoir ; le rythme qui se reporte |
-| Nouveau rendez-vous | Qui peut le voir ; avec qui ; une date ou plusieurs créneaux ; les créneaux (au premier passage en mode créneaux) ; « Les invités peuvent inviter » ; les notes privées |
-| Fiche rendez-vous | Modifier ; le menu ⋯ ; ma réponse ; « A-t-il eu lieu ? » ; le vote des créneaux (invité) ou les réponses (organisateur) ; la discussion ; ajouter des personnes / lien ; une personne venue par lien (organisateur) ; les photos partagées ; mes notes |
-| Invitation par lien, aperçu d'un rendez-vous | Répondre / rejoindre (action) |
-| Historique, jour | Liste / Mois / Carte ; le filtre ; les rendez-vous du jour |
-| Profil d'une personne | « Ajouter comme ami » (action) |
-| Réglages, profil public | Partager mon profil ; le profil public ; les notifications ; revoir le tutoriel ; l'interrupteur du profil public |
+| Accueil | « Ajouter mon premier contact » ; la première personne de « Garder le contact » (Planifier / Vu / Reporter) ; un rendez-vous passé à confirmer |
+| Contacts | « Ajouter un ami SeeU » : il a l'app, on partage rendez-vous, discussions, photos ; « Créer un contact » : une fiche privée, pas besoin de l'app ; les amis SeeU sans fiche |
+| Nouveau contact, import | La fréquence ; ne cocher que les personnes à revoir |
+| Nouveau rendez-vous | Qui peut le voir (Privé / Entre amis) ; avec qui (amis SeeU dans l'app, les autres par lien) ; une date ou plusieurs créneaux (chacun vote, on retient le meilleur) |
+| Fiche rendez-vous | Le vote des créneaux (invité : répondre puis valider) ou le choix du créneau (organisateur) |
+| Première visite, où qu'elle soit | En dernier : le « ? » |
+
+Seulement par le « ? » : tout le reste (sections de l'accueil, agenda, bouton +, « Entre amis », anniversaires, import, demandes d'ami, tri, suivi et actions de la fiche contact, « À voir bientôt », dernière rencontre, les créneaux, « Les invités peuvent inviter », notes, modifier, menu ⋯, ma réponse, « A-t-il eu lieu ? », discussion, personnes et lien, photos, historique, profil, réglages).
 
 ### 4.3 Accueil
 

@@ -2,16 +2,18 @@
 // explains it.
 //
 // Elements wrap themselves in a CoachTarget (with the Tip they explain). Two
-// ways a bubble shows up:
-//   • on its own, the first time the element is on screen (auto): one bubble at
-//     a time, and per visit only one of the elements that were there when the
-//     page appeared; an element that appears later (after a tap, a scroll, a
-//     switch) gets its own. Nothing shows while something covers the element
-//     (a sheet, a dialog, another page, the keyboard): a hit test at its centre
-//     must reach it;
+// ways bubbles show up:
+//   • on their own, only right when a screen opens, and only the first time it
+//     opens with something essential on it (Tip.essential): one short tour of
+//     those parts (Suivant / Passer / Tout passer), then never again on that
+//     screen. Nothing pops up later in the visit (scroll, toggle, a sheet
+//     closing, an element showing up), and a concept explained somewhere is
+//     never explained again elsewhere. The first tour ends on the "?";
 //   • the "?" of the page (HelpButton): every element of the page, in order.
-// An "action" bubble invites to tap the lit element: the tap goes through to it
-// (the bubble closes), "Passer" closes it without doing anything.
+// A screen "opens" when its "?" becomes the one the user can reach (a sheet or
+// a dialog over it doesn't count: coming back from it isn't an opening).
+// An "action" element can be used while lit: the tap goes through to it and
+// the tour ends. Tours scroll to what they explain, then scroll back.
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -95,7 +97,20 @@ class _CoachTargetState extends ConsumerState<CoachTarget> {
   @override
   Widget build(BuildContext context) {
     _reg.route = ModalRoute.of(context);
+    if (widget.tip == Tip.help) _reg.screen = _screenOf(context);
     return Listener(onPointerDown: widget.enabled ? (_) => _coach._targetPressed(_reg) : null, child: widget.child);
+  }
+}
+
+/// The screen a page is, whatever it shows: its route template ("/rdv/:id"),
+/// not its location (one per contact or event).
+String? _screenOf(BuildContext context) {
+  try {
+    final s = GoRouterState.of(context);
+    final full = s.fullPath;
+    return full != null && full.isNotEmpty ? full : s.uri.path;
+  } catch (_) {
+    return ModalRoute.of(context)?.settings.name;
   }
 }
 
@@ -104,12 +119,8 @@ class CoachReg {
   final _CoachTargetState _state;
   ModalRoute<dynamic>? route;
 
-  /// Auto mode bookkeeping (in polling ticks): when it appeared, since when
-  /// it's on screen, uncovered, and still.
-  int registeredAt = 0;
-  int? visibleSince;
-  int? stillSince;
-  Rect? lastRect;
+  /// The "?" of a page: which screen it is.
+  String? screen;
 
   CoachTarget get widget => _state.widget;
   Tip get tip => widget.tip;
@@ -167,31 +178,32 @@ class CoachController {
   _Tour? _tour;
   // Time counted in polling ticks (also right in tests, where the clock is fake).
   int _tickNo = 0;
-  int? _lastShown;
-  int? _lastClosed;
 
   static const _pollEvery = Duration(milliseconds: 350);
 
-  /// Still for 2 ticks (~0.7 s) before a bubble; 4 ticks (~1.4 s) between two.
+  /// A tour starts once the screen has been there ~1 s and its elements are
+  /// still; past ~4 s the visit has begun and nothing shows any more.
+  static const _settleTicks = 3;
   static const _stillTicks = 2;
-  static const _gapTicks = 4;
+  static const _openTicks = 12;
 
-  /// Elements already on the page at the last bubble wait ~30 s more, even if
-  /// they left the screen meanwhile (scrolled away, under a sheet): coming
-  /// back to a page right away isn't a new visit.
-  static const _visitTicks = 86;
+  /// The screen the user is on (its "?"), since when, and what it showed.
+  CoachReg? _page;
+  int _pageSince = 0;
+  String? _layout;
+  int _layoutSince = 0;
 
   OnboardingState get _ob => _ref.read(onboardingProvider);
 
   void _register(CoachReg r) {
     if (_regs.contains(r)) return;
-    r.registeredAt = _tickNo;
     _regs.add(r);
     _sync();
   }
 
   void _unregister(CoachReg r) {
     _regs.remove(r);
+    if (identical(_page, r)) _page = null;
     _sync();
   }
 
@@ -203,11 +215,15 @@ class CoachController {
     _tour?.close(finished: false);
   }
 
-  /// Polls only while some element on screen still has its bubble to show.
+  /// Polls only while a page not toured yet is around and something essential
+  /// is still to explain.
   void _sync() {
     if (_disposed) return;
     final ob = _ob;
-    final wanted = _tour == null && ob.autoTips && _regs.any((r) => ob.shows(r.tip));
+    final wanted = _tour == null &&
+        ob.autoTips &&
+        _regs.any((r) => r.tip == Tip.help && r.mounted && !ob.screens.contains(r.screen)) &&
+        _regs.any((r) => r.tip.essential && ob.shows(r.tip));
     if (wanted && _poll == null) {
       _poll = Timer.periodic(_pollEvery, (_) => _tick());
     } else if (!wanted) {
@@ -253,43 +269,51 @@ class CoachController {
     final ob = _ob;
     if (!ob.autoTips) return _sync();
     final now = ++_tickNo;
-    final keyboard = _keyboardOpen;
-    CoachReg? best;
-    Rect? bestRect;
-    for (final r in List.of(_regs)) {
-      if (!r.mounted) continue;
-      final rect = keyboard ? null : _reachable(r);
-      if (rect == null) {
-        r.visibleSince = null;
-        r.stillSince = null;
-        r.lastRect = null;
-        continue;
-      }
-      r.visibleSince ??= now;
-      final l = r.lastRect;
-      final moved = l == null || (l.left - rect.left).abs() + (l.top - rect.top).abs() + (l.width - rect.width).abs() + (l.height - rect.height).abs() > 1.5;
-      if (moved) r.stillSince = now;
-      r.lastRect = rect;
-      if (!ob.shows(r.tip)) continue;
-      if (now - r.stillSince! < _stillTicks) continue;
-      // Once per visit: elements already there when the last bubble showed wait
-      // for the next time they come on screen.
-      if (_lastShown != null && r.visibleSince! <= _lastShown!) continue;
-      if (_lastClosed != null && now - _lastClosed! < (r.registeredAt <= _lastShown! ? _visitTicks : _gapTicks)) continue;
-      // The "?" itself: once something else was explained (not as the very
-      // first bubble, e.g. over an invitation's answer still below the fold).
-      if (r.tip == Tip.help && !ob.done.any((t) => t != Tip.intro && t != Tip.help)) continue;
-      // An element to tap first (e.g. "add your first contact"), then top to bottom.
-      final before = best == null ||
-          (r.widget.action && !best.widget.action) ||
-          (r.widget.action == best.widget.action &&
-              (rect.top < bestRect!.top - 1 || (rect.top - bestRect.top).abs() <= 1 && rect.left < bestRect.left));
-      if (before) {
-        best = r;
-        bestRect = rect;
+    if (_keyboardOpen) return;
+    // The page the user is on: the one whose "?" they can reach.
+    CoachReg? page;
+    for (final r in _regs) {
+      if (r.tip == Tip.help && r.mounted && TickerMode.valuesOf(r.context).enabled && _reachable(r) != null) {
+        page = r;
+        break;
       }
     }
-    if (best != null) _start([best], help: false);
+    // Covered (sheet, dialog, a page without "?"): the visit goes on under it.
+    if (page == null) return;
+    if (!identical(page, _page)) {
+      _page = page;
+      _pageSince = now;
+      _layout = null;
+    }
+    final screen = page.screen;
+    if (screen == null || ob.screens.contains(screen) || now - _pageSince > _openTicks) return;
+
+    // Its essential parts not explained yet (once per concept).
+    final seen = <Tip>{};
+    final steps = <(CoachReg, Rect)>[];
+    for (final r in _regs) {
+      if (!r.mounted || r.route != page.route || !r.tip.essential || !ob.shows(r.tip)) continue;
+      if (!TickerMode.valuesOf(r.context).enabled) continue;
+      final rect = r.rect();
+      if (rect == null || rect.isEmpty || !seen.add(r.tip)) continue;
+      steps.add((r, rect));
+    }
+    if (steps.isEmpty) return;
+    // Wait for the page to settle (data loading, transitions).
+    final layout = [for (final (r, rect) in steps) '${r.tip.name}@${rect.left.round()},${rect.top.round()},${rect.width.round()},${rect.height.round()}'].join(';');
+    if (layout != _layout) {
+      _layout = layout;
+      _layoutSince = now;
+    }
+    if (now - _pageSince < _settleTicks || now - _layoutSince < _stillTicks) return;
+
+    steps.sort((a, b) {
+      final dy = a.$2.top - b.$2.top;
+      return dy.abs() > 1 ? dy.sign.toInt() : (a.$2.left - b.$2.left).sign.toInt();
+    });
+    _ref.read(onboardingProvider.notifier).markScreen(screen);
+    // The very first tour ends on the "?": where to find all this again.
+    _start([for (final s in steps) s.$1, if (ob.shows(Tip.help)) page], help: false);
   }
 
   void _start(List<CoachReg> steps, {required bool help}) {
@@ -298,7 +322,6 @@ class CoachController {
     if (overlay == null) return;
     _poll?.cancel();
     _poll = null;
-    _lastShown = _tickNo;
     late final _Tour tour;
     tour = _Tour(
       steps: steps,
@@ -306,9 +329,11 @@ class CoachController {
       onShown: (r) {
         if (!_disposed) _ref.read(onboardingProvider.notifier).markDone(r.tip);
       },
+      onSkipAll: () {
+        if (!_disposed) _ref.read(onboardingProvider.notifier).skipAll();
+      },
       onClosed: () {
         if (_tour == tour) _tour = null;
-        _lastClosed = _tickNo;
         _sync();
       },
     );
@@ -356,13 +381,19 @@ class CoachController {
 /* --------------------------------- tour --------------------------------- */
 
 class _Tour {
-  _Tour({required this.steps, required this.help, required this.onShown, required this.onClosed}) {
+  _Tour({required this.steps, required this.help, required this.onShown, required this.onSkipAll, required this.onClosed}) {
     entry = OverlayEntry(builder: (_) => _CoachOverlay(tour: this));
   }
   final List<CoachReg> steps;
   final bool help;
   final void Function(CoachReg) onShown;
+  final VoidCallback onSkipAll;
   final VoidCallback onClosed;
+
+  /// Where the lists were before the tour scrolled them (put back at the end,
+  /// unless the user went on with a lit element).
+  final scrolled = <ScrollableState, double>{};
+  bool _restore = false;
   late final OverlayEntry entry;
   final index = ValueNotifier(0);
   bool _closed = false;
@@ -374,15 +405,30 @@ class _Tour {
 
   void next() {
     if (_closed) return;
-    if (index.value + 1 >= steps.length) return close(finished: true);
+    if (index.value + 1 >= steps.length) return close(finished: true, restore: true);
     index.value++;
   }
 
-  void close({required bool finished}) {
+  void skipAll() {
+    onSkipAll();
+    close(finished: false, restore: true);
+  }
+
+  void close({required bool finished, bool restore = false}) {
     if (_closed) return;
     _closed = true;
+    _restore = restore;
     if (entry.mounted) entry.remove();
     onClosed();
+  }
+
+  /// Scrolls back to where the user was.
+  void _scrollBack() {
+    if (!_restore) return;
+    for (final MapEntry(key: s, value: px) in scrolled.entries) {
+      if (!s.mounted || !s.position.hasPixels || (s.position.pixels - px).abs() < 1) continue;
+      s.position.animateTo(px, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    }
   }
 }
 
@@ -432,6 +478,7 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
 
   @override
   void dispose() {
+    tour._scrollBack();
     _router?.routerDelegate.removeListener(_onRoute);
     tour.index.removeListener(_onStep);
     _ticker.dispose();
@@ -447,10 +494,14 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
       _hole = null;
     });
     if (!r.mounted) return tour.next();
-    // "?": bring it into view (auto bubbles only light what's already visible).
-    if (tour.help && r.insideScrollable) {
-      final rect = r.rect();
-      final view = r.viewport();
+    // Bring it into view (and remember where the lists were).
+    final rect = r.rect();
+    final view = r.viewport();
+    final hidden = rect != null && view != null && view.intersect(rect) != rect;
+    if (r.insideScrollable && (tour.help || hidden)) {
+      for (var sc = Scrollable.maybeOf(r.context); sc != null; sc = Scrollable.maybeOf(sc.context)) {
+        if (sc.position.hasPixels) tour.scrolled.putIfAbsent(sc, () => sc!.position.pixels);
+      }
       final tall = rect != null && view != null && rect.height > view.height * 0.5;
       try {
         await Scrollable.ensureVisible(r.context,
@@ -469,8 +520,8 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
     if (tour._closed) return;
     final r = tour.current;
     if (!r.mounted || r.route?.isCurrent == false) {
-      // Gone (page closed, list changed): go on with the next one.
-      if (tour.help) {
+      // Gone (list changed): go on with the next one; page closed: stop.
+      if (r.mounted || tour.help) {
         tour.next();
       } else {
         tour.close(finished: false);
@@ -526,14 +577,9 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
               hole: action && ready ? hole : null,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                // Info: a tap anywhere goes on. Action: a tap beside closes.
+                // A tap beside the bubble goes on.
                 onTap: () {
-                  if (!ready) return;
-                  if (action) {
-                    tour.close(finished: false);
-                  } else {
-                    tour.next();
-                  }
+                  if (ready) tour.next();
                 },
                 child: CustomPaint(
                   painter: _ScrimPainter(hole: hole, radius: radius, ring: Palette.brand500, pulse: action ? _pulse : null),
@@ -557,10 +603,10 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
                         index: tour.index.value,
                         count: tour.steps.length,
                         help: tour.help,
-                        action: action,
                         last: last,
                         onNext: ready ? tour.next : null,
-                        onSkip: () => tour.close(finished: false),
+                        onSkip: () => tour.close(finished: false, restore: true),
+                        onSkipAll: tour.help ? null : tour.skipAll,
                       ),
                     ),
                     LayoutId(id: _Slot.arrowUp, child: _Arrow(up: true, color: context.colors.card)),
@@ -683,23 +729,31 @@ class _Bubble extends StatelessWidget {
     required this.index,
     required this.count,
     required this.help,
-    required this.action,
     required this.last,
     required this.onNext,
     required this.onSkip,
+    required this.onSkipAll,
   });
   final String text;
   final int index;
   final int count;
   final bool help;
-  final bool action;
   final bool last;
   final VoidCallback? onNext;
   final VoidCallback onSkip;
 
+  /// Automatic tours: no more tours anywhere.
+  final VoidCallback? onSkipAll;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final small = TextButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      minimumSize: const Size(0, 40),
+      tapTargetSize: MaterialTapTargetSize.padded,
+      foregroundColor: c.textMuted,
+    );
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 14, 12, 10),
       decoration: BoxDecoration(
@@ -709,21 +763,21 @@ class _Bubble extends StatelessWidget {
       ),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(text, style: TextStyle(fontSize: 15.5, color: c.text, height: 1.4)),
-          const SizedBox(height: 6),
-          Row(children: [
-            // An action bubble, or several: a way out.
-            if (action || (count > 1 && !last))
-              TextButton(onPressed: onSkip, child: Text(tr.tutoSkip, style: TextStyle(color: c.textMuted))),
-            const Spacer(),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Text(text, style: TextStyle(fontSize: 15.5, color: c.text, height: 1.4))),
             if (count > 1)
               Padding(
-                padding: const EdgeInsets.only(right: 10),
+                padding: const EdgeInsets.only(left: 10, top: 2, right: 4),
                 child: Text('${index + 1}/$count', style: TextStyle(color: c.textSubtle, fontSize: 13)),
               ),
-            // An action bubble on its own waits for the tap on the element.
-            if (!action || help)
-              AppButton(last ? tr.tutoGotIt : tr.tutoNext, size: ButtonSize.sm, onPressed: onNext),
+          ]),
+          const SizedBox(height: 6),
+          Row(children: [
+            if (onSkipAll != null) TextButton(style: small, onPressed: onSkipAll, child: Text(tr.tutoSkipAll)),
+            const Spacer(),
+            if (count > 1 && !last) TextButton(style: small, onPressed: onSkip, child: Text(tr.tutoSkip)),
+            const SizedBox(width: 4),
+            AppButton(last ? tr.tutoGotIt : tr.tutoNext, size: ButtonSize.sm, onPressed: onNext),
           ]),
         ]),
       ),

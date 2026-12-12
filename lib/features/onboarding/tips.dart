@@ -1,19 +1,22 @@
 // Everything the tutorial explains, one sentence each. Each element of the app
-// wraps itself in a CoachTarget with its Tip: the bubble shows the first time
-// it's on screen, and again from the "?" of its page.
+// wraps itself in a CoachTarget with its Tip.
+//
+// A Tip is a concept: explained once, wherever it's met first, never again.
+// Only the [essential] ones show on their own (a short tour when a screen
+// opens for the first time, see coach.dart); the others are explained by the
+// "?" of their page only.
 import '../../core/i18n.dart';
 
 enum Tip {
   /// The 3 intro pages, or the "invited" welcome sheet (not a bubble).
   intro,
 
-  /// The "?" of the pages.
+  /// The "?" of the pages: the last step of the first tour.
   help,
 
   // Home
   homeSections,
   homeAddFirst,
-  homeInvite,
   homeBirthday,
   homeToConfirm,
   homeDue,
@@ -22,7 +25,8 @@ enum Tip {
   homeFeed,
 
   // Contacts
-  contactsAdd,
+  contactsFriend,
+  contactsCreate,
   contactsImport,
   contactsUnlinked,
   contactsRequest,
@@ -56,8 +60,6 @@ enum Tip {
   eventViaLink,
   eventPhotos,
   eventNotes,
-  joinAnswer,
-  previewJoin,
 
   // History, profiles, settings
   historyViews,
@@ -70,19 +72,32 @@ enum Tip {
   settingsReplay,
   publicToggle;
 
+  /// Shown on its own, the first time its screen opens with it: what people
+  /// would otherwise get wrong (who sees or receives what, contact vs SeeU
+  /// friend, one date vs several timeslots) or the core loop (a rhythm per
+  /// person → a nudge → plan or "Vu" → the counter starts over).
+  bool get essential => switch (this) {
+        homeAddFirst || homeDue || homeToConfirm => true,
+        contactsFriend || contactsCreate || contactsUnlinked => true,
+        contactFormFrequency || importPick => true,
+        formVisibility || formWithWhom || formDateMode => true,
+        eventPollGuest || eventPollOrganizer => true,
+        _ => false,
+      };
+
   String get text => switch (this) {
         intro => tr.welcome1Title,
         help => tr.tipHelp,
         homeSections => tr.tipHomeSections,
         homeAddFirst => tr.tipHomeAddFirst,
-        homeInvite => tr.tipHomeInvite,
         homeBirthday => tr.tipHomeBirthday,
         homeToConfirm => tr.tipHomeToConfirm,
         homeDue => tr.tipHomeDue,
         homeAgenda => tr.tipHomeAgenda,
         homeFab => tr.tipHomeFab,
         homeFeed => tr.tipHomeFeed,
-        contactsAdd => tr.tipContactsAdd,
+        contactsFriend => tr.tipContactsFriend,
+        contactsCreate => tr.tipContactsCreate,
         contactsImport => tr.tipContactsImport,
         contactsUnlinked => tr.tipContactsUnlinked,
         contactsRequest => tr.tipContactsRequest,
@@ -112,8 +127,6 @@ enum Tip {
         eventViaLink => tr.tipEventViaLink,
         eventPhotos => tr.tipEventPhotos,
         eventNotes => tr.tipEventNotes,
-        joinAnswer => tr.tipJoinAnswer,
-        previewJoin => tr.tipPreviewJoin,
         historyViews => tr.tipHistoryViews,
         historyFilter => tr.tipHistoryFilter,
         dayReview => tr.tipDayReview,

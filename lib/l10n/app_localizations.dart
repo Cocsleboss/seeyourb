@@ -1499,7 +1499,7 @@ abstract class AppLocalizations {
   /// No description provided for @addContact.
   ///
   /// In fr, this message translates to:
-  /// **'Ajouter un contact'**
+  /// **'Créer un contact'**
   String get addContact;
 
   /// No description provided for @rdvInvitations.
@@ -1949,7 +1949,7 @@ abstract class AppLocalizations {
   /// No description provided for @addTheContact.
   ///
   /// In fr, this message translates to:
-  /// **'Ajouter le contact'**
+  /// **'Créer le contact'**
   String get addTheContact;
 
   /// No description provided for @change.
@@ -6122,6 +6122,12 @@ abstract class AppLocalizations {
   /// **'Passer'**
   String get tutoSkip;
 
+  /// No description provided for @tutoSkipAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout passer'**
+  String get tutoSkipAll;
+
   /// No description provided for @tutoNext.
   ///
   /// In fr, this message translates to:
@@ -6245,13 +6251,13 @@ abstract class AppLocalizations {
   /// No description provided for @tutoReplaySub.
   ///
   /// In fr, this message translates to:
-  /// **'Les écrans de présentation, puis les bulles d\'aide au fil de l\'app.'**
+  /// **'Les écrans de présentation, puis les bulles d\'aide des écrans.'**
   String get tutoReplaySub;
 
   /// No description provided for @tipHelp.
   ///
   /// In fr, this message translates to:
-  /// **'Une question sur une page ? Touchez ici pour qu\'on vous l\'explique.'**
+  /// **'Une question ? Le « ? » explique chaque page, à tout moment.'**
   String get tipHelp;
 
   /// No description provided for @tipHomeSections.
@@ -6265,12 +6271,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Commencez ici : ajoutez une personne que vous aimeriez revoir.'**
   String get tipHomeAddFirst;
-
-  /// No description provided for @tipHomeInvite.
-  ///
-  /// In fr, this message translates to:
-  /// **'On vous invite : répondez ici, vous pourrez changer d\'avis.'**
-  String get tipHomeInvite;
 
   /// No description provided for @tipHomeBirthday.
   ///
@@ -6308,11 +6308,17 @@ abstract class AppLocalizations {
   /// **'Les rendez-vous que vos amis ouvrent à leurs amis : rejoignez ceux qui vous tentent.'**
   String get tipHomeFeed;
 
-  /// No description provided for @tipContactsAdd.
+  /// No description provided for @tipContactsFriend.
   ///
   /// In fr, this message translates to:
-  /// **'Un contact est une fiche privée ; un ami SeeU a un compte et partage rendez-vous et photos.'**
-  String get tipContactsAdd;
+  /// **'Un ami SeeU a l\'app : vous l\'invitez à vos rendez-vous et partagez discussions et photos.'**
+  String get tipContactsFriend;
+
+  /// No description provided for @tipContactsCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un contact est une fiche privée, rien que pour vous, pour ne pas oublier de le revoir : pas besoin qu\'il ait l\'app.'**
+  String get tipContactsCreate;
 
   /// No description provided for @tipContactsImport.
   ///
@@ -6323,7 +6329,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipContactsUnlinked.
   ///
   /// In fr, this message translates to:
-  /// **'Un ami SeeU sans fiche : créez-la pour choisir à quel rythme le revoir.'**
+  /// **'Ces amis SeeU n\'ont pas encore de fiche : créez-la pour que SeeU vous rappelle de les revoir.'**
   String get tipContactsUnlinked;
 
   /// No description provided for @tipContactsRequest.
@@ -6371,7 +6377,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipContactFormFrequency.
   ///
   /// In fr, this message translates to:
-  /// **'À quel rythme le revoir ? « Aucun rappel » garde juste la fiche.'**
+  /// **'À quel rythme le revoir ? SeeU vous fera signe le moment venu.'**
   String get tipContactFormFrequency;
 
   /// No description provided for @tipImportPick.
@@ -6389,19 +6395,19 @@ abstract class AppLocalizations {
   /// No description provided for @tipFormVisibility.
   ///
   /// In fr, this message translates to:
-  /// **'Privé : seulement vos invités. Entre amis : tous vos amis SeeU peuvent le rejoindre.'**
+  /// **'Privé : seulement les personnes invitées. Entre amis : tous vos amis SeeU le voient et peuvent le rejoindre.'**
   String get tipFormVisibility;
 
   /// No description provided for @tipFormWithWhom.
   ///
   /// In fr, this message translates to:
-  /// **'Vos amis SeeU reçoivent une invitation ; vous pourrez aussi inviter par lien.'**
+  /// **'Vos amis SeeU reçoivent l\'invitation dans l\'app ; les autres, vous les inviterez avec un lien.'**
   String get tipFormWithWhom;
 
   /// No description provided for @tipFormDateMode.
   ///
   /// In fr, this message translates to:
-  /// **'Une date fixe, ou plusieurs créneaux pour laisser chacun voter.'**
+  /// **'Une date fixe, ou plusieurs créneaux : chacun vote, puis vous retenez le meilleur.'**
   String get tipFormDateMode;
 
   /// No description provided for @tipFormSlots.
@@ -6449,7 +6455,7 @@ abstract class AppLocalizations {
   /// No description provided for @tipEventPollGuest.
   ///
   /// In fr, this message translates to:
-  /// **'Pour chaque créneau, répondez oui, peut-être ou non, puis envoyez.'**
+  /// **'Répondez oui, peut-être ou non pour chaque créneau, puis validez.'**
   String get tipEventPollGuest;
 
   /// No description provided for @tipEventPollOrganizer.
@@ -6487,18 +6493,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vos notes sur ce rendez-vous, visibles de vous seul.'**
   String get tipEventNotes;
-
-  /// No description provided for @tipJoinAnswer.
-  ///
-  /// In fr, this message translates to:
-  /// **'Répondez ici : le rendez-vous rejoint votre agenda et l\'organisateur est prévenu.'**
-  String get tipJoinAnswer;
-
-  /// No description provided for @tipPreviewJoin.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rejoignez ce rendez-vous : il rejoint votre agenda.'**
-  String get tipPreviewJoin;
 
   /// No description provided for @tipHistoryViews.
   ///

@@ -325,11 +325,7 @@ class _Agenda extends ConsumerWidget {
         const PushBanner(),
         if (invites.isNotEmpty) ...[
           SectionTitle(tr.invitationsReceived(invites.length)),
-          for (final (n, i) in invites.indexed)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: n == 0 ? CoachTarget(tip: Tip.homeInvite, action: true, radius: Radii.card, child: InviteCard(invite: i)) : InviteCard(invite: i),
-            ),
+          for (final i in invites) Padding(padding: const EdgeInsets.only(bottom: 10), child: InviteCard(invite: i)),
         ],
         if (contacts.hasError && !contacts.hasValue)
           Padding(

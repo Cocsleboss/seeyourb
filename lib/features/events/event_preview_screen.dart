@@ -19,7 +19,6 @@ import '../misc/fallback_screens.dart';
 import '../rdv/rsvp.dart';
 import '../../maps/maps.dart';
 import 'event_widgets.dart';
-import '../onboarding/coach.dart';
 import 'moderation.dart';
 import '../profile/share_profile.dart';
 
@@ -167,11 +166,7 @@ class _PreviewState extends ConsumerState<_Preview> {
         if (e.status == RdvStatus.annule)
           InfoBox(tone: Tone.red, child: Text(tr.eventCancelledInfo))
         else ...[
-          CoachTarget(
-            tip: Tip.previewJoin,
-            action: true,
-            radius: 16,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Text(e.slotsOpen ? tr.joinToVote : tr.areYouComing, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: c.text)),
               const SizedBox(height: 10),
               // Several timeslots: no yes/no here, the answer comes from the availability.
@@ -180,8 +175,7 @@ class _PreviewState extends ConsumerState<_Preview> {
                     icon: LucideIcons.calendarClock, full: true, size: ButtonSize.lg, loading: _busy != null, onPressed: () => _answer(Rsvp.pending))
               else
                 RsvpSelector(value: e.myRsvp, busy: _busy, onChanged: _answer),
-            ]),
-          ),
+          ]),
           const SizedBox(height: 8),
           Text(e.visibility == EventVisibility.public ? tr.joinPublicHint : tr.joinFriendsHint,
               style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),

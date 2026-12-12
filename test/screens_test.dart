@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:seeu/ads/ads.dart';
@@ -601,14 +602,28 @@ void main() {
     expect(coach(tester).debugBubble, isNull);
   });
 
-  testWidgets('tutorial: after the intro, Home lights "add my first contact", and the tap goes through', (tester) async {
+  /// Goes through the tour on screen with "Suivant", checking each lit area;
+  /// the tips it explained.
+  Future<List<Tip>> walkTour(WidgetTester tester) async {
+    final seen = <Tip>[];
+    for (var i = 0; i < 20 && coach(tester).debugBubble != null; i++) {
+      seen.add(coach(tester).debugBubble!.tip);
+      expectHoleOnTarget(tester);
+      final next = find.text(tr.tutoNext).evaluate().isNotEmpty ? find.text(tr.tutoNext) : find.text(tr.tutoGotIt);
+      await tester.tap(next.last);
+      await settle(tester, 6);
+    }
+    return seen;
+  }
+
+  void go(WidgetTester tester, String location) => GoRouter.of(tester.element(find.byType(Scaffold).last)).go(location);
+
+  testWidgets('tutorial: after the intro, Home lights "add my first contact", the tap goes through, then the "?" is shown once', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(), myContacts: const [], myPlanned: const [],
-        // (no invitation waiting: it would come first, at the top)
-        myInvites: const []));
+    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(), myContacts: const [], myPlanned: const [], myInvites: const []));
     await settle(tester);
     await tester.tap(find.text(tr.tutoNext));
     await settle(tester, 4);
@@ -618,39 +633,85 @@ void main() {
     expect(find.text(tr.welcome3Start), findsOneWidget);
     await tester.tap(find.text(tr.tutoLater));
     await settle(tester, 30);
-    // The element to tap comes first, before the rest of Home.
+    // A two-step tour: the first contact, then where help is.
     expect(coach(tester).debugBubble?.tip, Tip.homeAddFirst);
-    expect(find.text(tr.tipHomeAddFirst), findsOneWidget);
+    expect(find.text('1/2'), findsOneWidget);
+    expect(find.text(tr.tutoSkipAll), findsOneWidget);
     expectHoleOnTarget(tester);
+    // The lit button works: the tour ends, the form opens.
     await tester.tap(find.text(tr.addFirstContact), warnIfMissed: false);
     await settle(tester, 6);
     expect(coach(tester).debugBubble, isNull);
     expect(find.byType(ContactFormScreen), findsOneWidget);
+    final ob = ProviderScope.containerOf(tester.element(find.byType(ContactFormScreen))).read(onboardingProvider);
+    expect(ob.screens, contains('/'));
+    expect(ob.shows(Tip.help), isTrue);
   });
 
-  testWidgets('tutorial: one bubble per visit; scrolling away and back is not a new visit', (tester) async {
+  testWidgets('tutorial: a screen explains its essentials once, as it opens; never again, and nothing mid-visit', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/', Brightness.light, const [], onboarding: fresh(done: {Tip.intro})));
-    await settle(tester, 20);
-    final first = coach(tester).debugBubble;
-    // What asks for an answer comes first (not the "?", never the very first).
-    expect(first?.tip, Tip.homeInvite);
-    expectHoleOnTarget(tester);
-    await tester.tap(find.text(tr.tutoSkip));
-    await settle(tester, 6);
-    expect(coach(tester).debugBubble, isNull);
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, -700));
+    await tester.pumpWidget(app('/contacts', Brightness.light, const [], onboarding: fresh(done: {Tip.intro})));
+    await settle(tester, 12);
+    final tour = await walkTour(tester);
+    // SeeU friend vs contact, each on its button; the "?" last.
+    expect(tour.take(2), [Tip.contactsFriend, Tip.contactsCreate]);
+    expect(tour.last, Tip.help);
+    expect(tour.every((t) => t.essential || t == Tip.help), isTrue);
+    // Scrolling, coming back: nothing.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -500));
     await settle(tester, 8);
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 700));
-    await settle(tester, 40);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 500));
+    await settle(tester, 20);
+    expect(coach(tester).debugBubble, isNull);
+    go(tester, '/settings');
+    await settle(tester, 8);
+    go(tester, '/contacts');
+    await settle(tester, 30);
+    expect(coach(tester).debugBubble, isNull);
+
+    // Another screen: its own essentials, but the "?" was already explained.
+    go(tester, '/rdv/new?contact=andrea');
+    await settle(tester, 12);
+    final form = await walkTour(tester);
+    expect(form, containsAllInOrder([Tip.formVisibility, Tip.formDateMode]));
+    expect(form, isNot(contains(Tip.help)));
+    expect(form, isNot(contains(Tip.formSlots)));
+    // Switching to several timeslots: no bubble in the middle of it (the date
+    // mode step already said what they're for).
+    await tester.ensureVisible(find.text(tr.severalSlots));
+    await settle(tester, 4);
+    await tester.tap(find.text(tr.severalSlots));
+    await settle(tester, 30);
     expect(coach(tester).debugBubble, isNull);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tutorial: an action bubble lets the tap through to the lit buttons', (tester) async {
+  testWidgets('tutorial: "Tout passer" stops every automatic tour', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/contacts', Brightness.light, const [], onboarding: fresh(done: {Tip.intro})));
+    await settle(tester, 12);
+    expect(coach(tester).debugBubble, isNotNull);
+    await tester.tap(find.text(tr.tutoSkipAll));
+    await settle(tester, 6);
+    expect(coach(tester).debugBubble, isNull);
+    go(tester, '/rdv/new?contact=andrea');
+    await settle(tester, 30);
+    expect(coach(tester).debugBubble, isNull);
+    final ob = ProviderScope.containerOf(tester.element(find.byType(Navigator).first)).read(onboardingProvider);
+    expect(ob.autoTips, isFalse);
+    // The "?" still explains everything.
+    await tester.tap(find.byType(HelpButton).last);
+    await settle(tester, 6);
+    expect(coach(tester).debugBubble, isNotNull);
+  });
+
+  testWidgets('tutorial: a lit element can be used right away (the tap goes through)', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 7200);
     tester.view.devicePixelRatio = 3;
@@ -666,31 +727,16 @@ void main() {
     expect(find.byType(BottomSheet), findsOneWidget);
   });
 
-  testWidgets('tutorial: "Plusieurs créneaux" explains the timeslots the first time', (tester) async {
-    applyLanguage('fr');
-    tester.view.physicalSize = const Size(1170, 2532);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(app('/rdv/new?contact=andrea', Brightness.light, const [], onboarding: only({Tip.formSlots})));
-    await settle(tester, 12);
-    expect(coach(tester).debugBubble, isNull);
-    await tester.ensureVisible(find.text(tr.severalSlots));
-    await settle(tester, 4);
-    await tester.tap(find.text(tr.severalSlots));
-    await settle(tester, 12);
-    expect(coach(tester).debugBubble?.tip, Tip.formSlots);
-    expect(find.text(tr.tipFormSlots), findsOneWidget);
-    expectHoleOnTarget(tester);
-  });
-
-  testWidgets('tutorial: an invited newcomer is welcomed and lit on the answer, then gets one sheet on Home', (tester) async {
+  testWidgets('tutorial: an invited newcomer is welcomed on the invitation, then gets one sheet on Home', (tester) async {
     applyLanguage('fr');
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(app('/j/tok', Brightness.light, const [], onboarding: fresh(), myContacts: const []));
-    await settle(tester, 4);
+    await settle(tester, 12);
     expect(find.text(tr.tutoJoinWelcome), findsOneWidget);
+    // Answering is plain enough: no bubble on it.
+    expect(coach(tester).debugBubble, isNull);
     final container = ProviderScope.containerOf(tester.element(find.byType(JoinLinkScreen)));
     expect(container.read(onboardingProvider).viaInvite, isTrue);
 
@@ -715,6 +761,21 @@ void main() {
     expect(coach(tester).debugBubble, isNull);
   });
 
+  testWidgets('contacts: the (?) on the add buttons opens the friend-vs-contact help, even tapped beside it', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/contacts', Brightness.light, const []));
+    await settle(tester, 6);
+    expect(find.text(tr.addContact), findsOneWidget);
+    final icon = tester.getCenter(find.descendant(of: find.byType(ListView), matching: find.byIcon(LucideIcons.circleQuestionMark)));
+    // A finger lands a bit off (to the left and below the small circle).
+    await tester.tapAt(icon + const Offset(-10, 10));
+    await settle(tester, 4);
+    expect(find.text(tr.friendVsContactTitle), findsOneWidget);
+  });
+
   test('tutorial: an account older than 48 h is an existing one', () {
     final now = DateTime(2026, 12, 11, 12);
     expect(isExistingAccount(now.subtract(const Duration(days: 30)), now: now), isTrue);
@@ -726,7 +787,7 @@ void main() {
   // The "?" of each page: every element in turn, each lit right on it, at 375
   // and 320 pt; screenshots of the first ones with --update-goldens.
   for (final width in [375.0, 320.0]) {
-    for (final location in ['/', '/rdv/r4', '/rdv/r3', '/rdv/new', '/contacts', '/contacts/andrea', '/contacts/new', '/settings', '/history', '/j/tok']) {
+    for (final location in ['/', '/rdv/r4', '/rdv/r3', '/rdv/new', '/contacts', '/contacts/andrea', '/contacts/new', '/settings', '/history']) {
       testWidgets('tutorial "?" ${width.toInt()} $location', (tester) async {
         applyLanguage('fr');
         tester.view.physicalSize = Size(width * 3, 2001);

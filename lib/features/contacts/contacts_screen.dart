@@ -168,33 +168,60 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
         await ref.read(contactsProvider.future);
       },
       child: ListView(
-        padding: const EdgeInsets.only(bottom: 32, top: 12),
+        padding: const EdgeInsets.only(bottom: 32, top: 0),
         children: [
           // Add people
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             // Side by side; icon above the label so the full wording fits.
-            child: Stack(clipBehavior: Clip.none, children: [
-              CoachTarget(tip: Tip.contactsAdd, radius: 16, child: IntrinsicHeight(
-                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Expanded(child: _AddButton(icon: LucideIcons.userSearch, label: tr.addSeeuFriend, primary: true, onTap: () => showAddFriendSheet(context))),
-                  const SizedBox(width: 10),
-                  Expanded(child: _AddButton(icon: LucideIcons.userPlus, label: tr.addContact, onTap: () => context.push('/contacts/new'))),
-                ]),
-              )),
+            // The (?) sits on the corner, inside the Stack (taps outside a
+            // Stack's bounds are lost), with a 44 pt touch area.
+            child: Stack(children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 12, right: 8),
+                child: IntrinsicHeight(
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Expanded(
+                      child: CoachTarget(
+                        tip: Tip.contactsFriend,
+                        radius: 16,
+                        padding: 4,
+                        child: _AddButton(icon: LucideIcons.userSearch, label: tr.addSeeuFriend, primary: true, onTap: () => showAddFriendSheet(context)),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: CoachTarget(
+                        tip: Tip.contactsCreate,
+                        radius: 16,
+                        padding: 4,
+                        child: _AddButton(icon: LucideIcons.userPlus, label: tr.addContact, onTap: () => context.push('/contacts/new')),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
               // (?) SeeU friend vs contact
               Positioned(
-                right: -6,
-                top: -10,
-                child: Material(
-                  color: c.card,
-                  shape: CircleBorder(side: BorderSide(color: c.border)),
-                  child: InkWell(
-                    customBorder: const CircleBorder(),
+                right: 0,
+                top: 0,
+                child: Semantics(
+                  button: true,
+                  label: tr.friendVsContactTitle,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
                     onTap: () => showFriendVsContactHelp(context),
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Icon(LucideIcons.circleQuestionMark, size: 18, color: c.brandText),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(color: c.card, shape: BoxShape.circle, border: Border.all(color: c.border)),
+                          child: Icon(LucideIcons.circleQuestionMark, size: 18, color: c.brandText),
+                        ),
+                      ),
                     ),
                   ),
                 ),

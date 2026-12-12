@@ -40,7 +40,7 @@ frequencyMin | La fréquence doit être d'au moins 1. | The frequency must be at
 contactAdded | Contact ajouté | Contact added
 contactUpdated | Contact mis à jour | Contact updated
 newContact | Nouveau contact | New contact
-addTheContact | Ajouter le contact | Add contact
+addTheContact | Créer le contact | Create contact
 change | Changer | Change
 remove | Retirer | Remove
 name | Nom | Name

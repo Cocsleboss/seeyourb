@@ -17,7 +17,6 @@ import '../../ui/feedback.dart';
 import '../../ui/kit.dart';
 import '../../ui/scaffold.dart';
 import '../misc/fallback_screens.dart';
-import '../onboarding/coach.dart';
 import '../onboarding/onboarding_state.dart';
 import 'event_widgets.dart';
 
@@ -174,11 +173,7 @@ class _BodyState extends ConsumerState<_Body> {
         else if (e.isMine)
           InfoBox(child: Text(tr.yourOwnEvent))
         else ...[
-          CoachTarget(
-            tip: Tip.joinAnswer,
-            action: true,
-            radius: 16,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(e.slotsOpen ? tr.joinToVote : tr.areYouComing, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: c.text)),
           const SizedBox(height: 10),
           if (e.slotsOpen)
@@ -203,8 +198,7 @@ class _BodyState extends ConsumerState<_Body> {
                 loading: _busy == Rsvp.pending,
                 onPressed: _busy == null ? () => _join(Rsvp.pending) : null),
           ],
-            ]),
-          ),
+          ]),
           const SizedBox(height: 8),
           Text(tr.joinByLinkHint(e.organizerName), style: TextStyle(fontSize: 13, color: c.textMuted, height: 1.35)),
         ],
