@@ -1,10 +1,10 @@
 // Languages: the app follows the system language unless the user picks one
-// (Settings, login / account creation). Strings live in lib/l10n/app_<lang>.arb,
-// generated from tool/i18n/strings/*.txt (see tool/i18n/build_arb.py).
+// (Settings, login / account creation). Strings live in lib/l10n/app_<lang>.arb
+// (edited directly, then `flutter gen-l10n`).
 //
-// To add a language: add a column to the strings files + LANGS in build_arb.py,
-// then add it to [appLanguages] below and to CFBundleLocalizations (iOS Info.plist)
-// and to the dispatch Edge Function templates.
+// To add a language: a new app_<lang>.arb, [appLanguages] below,
+// CFBundleLocalizations + <lang>.lproj on iOS, and a block in the dispatch
+// Edge Function templates. A test checks that every language has every string.
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +15,7 @@ import '../l10n/app_localizations.dart';
 export '../l10n/app_localizations.dart' show AppLocalizations;
 
 /// Supported languages: code → native name (shown in pickers).
-const appLanguages = {'fr': 'Français', 'en': 'English'};
+const appLanguages = {'fr': 'Français', 'en': 'English', 'nl': 'Nederlands', 'bg': 'Български'};
 const fallbackLanguage = 'fr';
 
 AppLocalizations _current = lookupAppLocalizations(const Locale(fallbackLanguage));
@@ -23,7 +23,7 @@ AppLocalizations _current = lookupAppLocalizations(const Locale(fallbackLanguage
 /// Strings of the active language, usable outside widgets (toasts, helpers…).
 AppLocalizations get tr => _current;
 
-/// Active language code ("fr", "en").
+/// Active language code ("fr", "en", "nl", "bg").
 String get currentLanguage => _current.localeName.split('_').first;
 
 /// Applies a language to [tr] and intl's default locale (date formats).

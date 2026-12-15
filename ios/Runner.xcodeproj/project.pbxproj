@@ -64,6 +64,8 @@
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5E1A10002F00000100000002 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		5E1A10002F00000100000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5E1A10002F00000100000005 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5E1A10002F00000100000006 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -205,6 +207,8 @@
 			knownRegions = (
 				en,
 				fr,
+				nl,
+				bg,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -329,6 +333,8 @@
 			children = (
 				5E1A10002F00000100000002 /* fr */,
 				5E1A10002F00000100000003 /* en */,
+				5E1A10002F00000100000005 /* nl */,
+				5E1A10002F00000100000006 /* bg */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

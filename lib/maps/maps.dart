@@ -63,8 +63,9 @@ class PhotonPlaceSearch implements PlaceSearch {
       'q': q,
       'limit': '7',
       if (cities) 'layer': 'city',
-      // Photon knows de / en / fr / it
-      'lang': const {'fr', 'en', 'de', 'it'}.contains(lang) ? lang : 'en',
+      // Photon knows de / en / fr only; else the local names ("default"):
+      // Dutch in Flanders, Bulgarian in Bulgaria.
+      'lang': const {'fr', 'en', 'de'}.contains(lang) ? lang : 'default',
       // Prefer results around [near] (city scale); far ones still come after.
       if (near != null) ...{'lat': '${near.latitude}', 'lon': '${near.longitude}', 'zoom': '12', 'location_bias_scale': '0.1'},
     });

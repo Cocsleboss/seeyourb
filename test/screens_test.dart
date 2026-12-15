@@ -964,8 +964,8 @@ void main() {
     expect(find.byType(AdTile), findsNothing);
   });
 
-  // French in light + dark, English in light (catches longer strings overflowing).
-  for (final (lang, brightness) in [('fr', Brightness.light), ('fr', Brightness.dark), ('en', Brightness.light)]) {
+  // French in light + dark, the other languages in light (catches longer strings overflowing).
+  for (final (lang, brightness) in [('fr', Brightness.light), ('fr', Brightness.dark), ('en', Brightness.light), ('nl', Brightness.light), ('bg', Brightness.light)]) {
     for (final MapEntry(key: name, value: (location, overrides)) in screens.entries) {
       testWidgets('$name ${brightness.name} $lang', (tester) async {
         applyLanguage(lang);

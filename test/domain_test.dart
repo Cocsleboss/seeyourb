@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:seeu/ads/ad_models.dart';
@@ -29,6 +32,28 @@ void main() {
   });
   setUp(() => clock = () => DateTime(2026, 11, 14, 20, 15));
   tearDown(() => clock = DateTime.now);
+
+  group('languages', () {
+    tearDown(() => applyLanguage('fr'));
+    Map<String, dynamic> arb(String lang) => jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
+
+    test('every language has every string', () {
+      final keys = arb('fr').keys.where((k) => !k.startsWith('@')).toSet();
+      for (final lang in appLanguages.keys) {
+        expect(arb(lang).keys.where((k) => !k.startsWith('@')).toSet(), keys, reason: lang);
+      }
+    });
+    test('Dutch and Bulgarian plurals', () {
+      applyLanguage('nl');
+      expect(humanizeDays(550), 'anderhalf jaar');
+      expect(tr.nYearsHalf(2), '2,5 jaar');
+      expect(tr.everyWeeks(1), 'elke week');
+      applyLanguage('bg');
+      expect(humanizeDays(3), '3 дни');
+      expect(tr.nContacts(21), '21 контакта');
+      expect(tr.travelFormHintMany('Ана', 2), contains('още 2 души'));
+    });
+  });
 
   group('partners by time of day', () {
     PartnerAd ad(String category) => PartnerAd(id: category, title: category, category: category, lat: 0, lng: 0);

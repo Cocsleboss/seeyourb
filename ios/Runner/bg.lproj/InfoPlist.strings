@@ -1,0 +1,9 @@
+/* Permission prompts (Bulgarian). Keep in sync with en.lproj/InfoPlist.strings. */
+"NSContactsUsageDescription" = "SeeU чете контактите, които изберете за импортиране (име, телефон, имейл, рожден ден, бележки). Нищо не се изпраща без ваше потвърждение.";
+"NSCameraUsageDescription" = "Направете снимка за картичката на контакт или галерията на среща.";
+"NSPhotoLibraryUsageDescription" = "Изберете снимки за картичката на контакт или галерията на среща.";
+"NSCalendarsUsageDescription" = "Добавете срещите си от SeeU в календара.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Добавете срещите си от SeeU в календара.";
+"NSCalendarsFullAccessUsageDescription" = "Добавете срещите си от SeeU в календара.";
+"NSLocationWhenInUseUsageDescription" = "SeeU използва приблизителното ви местоположение, за да предлага първо близките места при търсене и да показва партньорски места около вас.";
+"NSUserTrackingUsageDescription" = "Съгласието ви позволява да показваме реклами, по-близки до интересите ви. Без него ще виждате същия брой реклами, но по-малко подходящи.";

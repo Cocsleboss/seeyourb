@@ -8,7 +8,12 @@ export interface Rendered {
 }
 
 type Params = Record<string, unknown>;
-type Lang = "fr" | "en";
+export type Lang = "fr" | "en" | "nl" | "bg";
+
+const LOCALES: Record<Lang, string> = { fr: "fr-FR", en: "en-GB", nl: "nl-BE", bg: "bg-BG" };
+
+/** Profile locale → a language we have (French otherwise). */
+export const langOf = (locale: string | null): Lang => (locale && Object.hasOwn(LOCALES, locale) ? (locale as Lang) : "fr");
 
 interface Ctx {
   p: Params;
@@ -26,9 +31,9 @@ function when(at: unknown, ctx: Ctx, withTime = true): string {
     ? { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: ctx.tz }
     : { weekday: "long", day: "numeric", month: "long", timeZone: ctx.tz };
   try {
-    return new Intl.DateTimeFormat(ctx.lang === "fr" ? "fr-FR" : "en-GB", opts).format(d);
+    return new Intl.DateTimeFormat(LOCALES[ctx.lang], opts).format(d);
   } catch {
-    return new Intl.DateTimeFormat(ctx.lang === "fr" ? "fr-FR" : "en-GB", { ...opts, timeZone: "Europe/Paris" }).format(d);
+    return new Intl.DateTimeFormat(LOCALES[ctx.lang], { ...opts, timeZone: "Europe/Paris" }).format(d);
   }
 }
 
@@ -36,26 +41,43 @@ function time(at: unknown, ctx: Ctx): string {
   if (typeof at !== "string") return "";
   const opts: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit", timeZone: ctx.tz };
   try {
-    return new Intl.DateTimeFormat(ctx.lang === "fr" ? "fr-FR" : "en-GB", opts).format(new Date(at));
+    return new Intl.DateTimeFormat(LOCALES[ctx.lang], opts).format(new Date(at));
   } catch {
     return new Intl.DateTimeFormat("fr-FR", { ...opts, timeZone: "Europe/Paris" }).format(new Date(at));
   }
 }
 
+const AND: Record<Lang, string> = { fr: "et", en: "and", nl: "en", bg: "и" };
+
+/** "1 autre", "2 autres"… after "et". */
+function others(n: number, lang: Lang): string {
+  switch (lang) {
+    case "fr": return `${n} autre${n > 1 ? "s" : ""}`;
+    case "en": return `${n} other${n > 1 ? "s" : ""}`;
+    case "nl": return `${n} ander${n > 1 ? "en" : "e"}`;
+    case "bg": return `още ${n}`;
+  }
+}
+
 function names(v: string[], lang: Lang, max = 3): string {
-  const and = lang === "fr" ? "et" : "and";
+  const and = AND[lang];
   if (v.length <= 1) return v[0] ?? "";
   if (v.length <= max) return `${v.slice(0, -1).join(", ")} ${and} ${v[v.length - 1]}`;
-  const rest = v.length - max;
-  const others = lang === "fr" ? `${rest} autre${rest > 1 ? "s" : ""}` : `${rest} other${rest > 1 ? "s" : ""}`;
-  return `${v.slice(0, max).join(", ")} ${and} ${others}`;
+  return `${v.slice(0, max).join(", ")} ${and} ${others(v.length - max, lang)}`;
 }
+
+const DATE_TO_CHOOSE: Record<Lang, string> = {
+  fr: "date à choisir",
+  en: "date to be chosen",
+  nl: "datum te kiezen",
+  bg: "датата предстои",
+};
 
 /** "Titre — vendredi 4 décembre à 20:00 · Lieu" */
 function eventLine(ctx: Ctx, opts: { place?: boolean } = {}): string {
   const { p, lang } = ctx;
   const title = str(p.title);
-  const at = p.slots ? (lang === "fr" ? "date à choisir" : "date to be chosen") : when(p.at, ctx);
+  const at = p.slots ? DATE_TO_CHOOSE[lang] : when(p.at, ctx);
   const place = opts.place === false ? null : str(p.location);
   return [title ? `${title} — ${at}` : at, place].filter(Boolean).join(" · ");
 }
@@ -258,10 +280,210 @@ const en: Record<string, (c: Ctx) => Rendered> = {
   },
 };
 
-const templates: Record<Lang, Record<string, (c: Ctx) => Rendered>> = { fr, en };
+const nl: Record<string, (c: Ctx) => Rendered> = {
+  test: () => ({ title: "Testmelding ✅", body: "De herinneringen van SeeU werken op dit toestel." }),
+  friend_request: ({ p }) => ({
+    title: `${p.name}${str(p.username) ? ` (@${p.username})` : ""} heeft je toegevoegd op SeeU`,
+    body: "Aanvaard het verzoek om afspraken en foto's te delen.",
+  }),
+  friend_accept: ({ p }) => ({ title: `${p.name} heeft je verzoek aanvaard`, body: "Je kunt nu afspraken voorstellen." }),
+  wave: ({ p }) => ({
+    title: `👋 ${p.name} zou je graag zien`,
+    body: p.has_contact
+      ? "Stel een afspraak voor: dit contact staat bovenaan je lijst ‘Binnenkort te zien’."
+      : "Stel een afspraak voor in SeeU.",
+  }),
+  rdv_invite: (c) => ({
+    title: c.p.past
+      ? `${c.p.name} deelt een ontmoeting met je`
+      : c.p.slots ? `${c.p.name} zoekt een datum met je` : `${c.p.name} stelt je een afspraak voor`,
+    body: `${eventLine(c)}. ${c.p.slots ? "Geef in SeeU aan wanneer je kunt." : "Aanvaard of weiger in SeeU."}`,
+  }),
+  rdv_response: (c) => ({
+    title: c.p.answer === "accepted" ? `${c.p.name} heeft je afspraak aanvaard ✅` : `${c.p.name} heeft je afspraak geweigerd`,
+    body: eventLine(c, { place: false }),
+  }),
+  rdv_change: (c) => {
+    const n = c.p.name;
+    switch (c.p.change) {
+      case "done": return { title: `${n} heeft jullie ontmoeting bevestigd ✅`, body: `${eventLine(c, { place: false })}. Je periode begint opnieuw.` };
+      case "cancelled": return { title: `${n} heeft de afspraak geannuleerd`, body: eventLine(c, { place: false }) };
+      case "replanned": return { title: `${n} heeft de afspraak opnieuw gepland`, body: eventLine(c) };
+      case "date_chosen": return { title: `📅 ${n} heeft de datum gekozen`, body: eventLine(c) };
+      default: return { title: `${n} heeft de afspraak verplaatst`, body: `Nieuwe datum: ${eventLine(c)}` };
+    }
+  },
+  rdv_reminder: (c) => {
+    const m = Number(c.p.minutes ?? 30);
+    const w = m <= 1 ? "nu" : m < 90 ? `over ${Math.round(m)} min` : `om ${time(c.p.at, c)}`;
+    const who = list(c.p.names);
+    return {
+      title: who.length ? `Afspraak met ${names(who, "nl")} ${w}` : `Afspraak ${w}`,
+      body: [str(c.p.title), when(c.p.at, c), str(c.p.location) ? `📍 ${c.p.location}` : null].filter(Boolean).join(" · "),
+    };
+  },
+  rdv_check: ({ p }) => {
+    const title = str(p.title) ?? "Je afspraak";
+    return p.again
+      ? { title: `${title}: gaat het nog door?`, body: "Bevestig dat het doorgaat of annuleer. Zonder antwoord wordt het morgen als voorbij gemarkeerd." }
+      : { title: `${title}: gaat het door?`, body: "Het is zover! Markeer als voorbij, of annuleer als het niet doorgaat." };
+  },
+  rdv_auto_done: ({ p }) => ({
+    title: `${str(p.title) ?? "Je afspraak"} gemarkeerd als voorbij`,
+    body: "Omdat je niet antwoordde, gaan we ervan uit dat het is doorgegaan. Je kunt dit wijzigen in de geschiedenis.",
+  }),
+  rdv_followup: (c) => {
+    const who = list(c.p.names);
+    return {
+      title: who.length ? `Is je afspraak met ${names(who, "nl")} doorgegaan?` : "Is je afspraak doorgegaan?",
+      body: "Bevestig om de datum van de laatste ontmoeting bij te werken, of markeer als geannuleerd.",
+    };
+  },
+  due_digest: ({ p }) => {
+    const items = (Array.isArray(p.items) ? p.items : []) as { name: string; days: number }[];
+    const count = Number(p.count ?? items.length);
+    const parts = items.map((i) => `${i.name} (${i.days < 0 ? `${-i.days} d te laat` : i.days === 0 ? "vandaag" : `over ${i.days} d`})`);
+    let body = parts.join(", ");
+    if (count > items.length) body += ` en nog ${count - items.length}`;
+    const overdue = Number(p.overdue_total ?? 0);
+    if (overdue > count) body += ` · ${overdue} te laat in totaal`;
+    return { title: count === 1 ? `Tijd om ${items[0]?.name ?? "een contact"} te contacteren` : `${count} contacten om te contacteren`, body };
+  },
+  birthday: ({ p }) => {
+    const v = list(p.names);
+    return v.length === 1
+      ? { title: `🎂 ${v[0]} is jarig!`, body: "Een berichtje doet vast plezier." }
+      : { title: `🎂 ${v.length} verjaardagen vandaag`, body: names(v, "nl", 4) };
+  },
+  event_new: (c) => ({
+    title: `${c.p.name} organiseert ${str(c.p.title) ?? "een evenement"}`,
+    body: `${eventLine(c)}. ${c.p.slots ? "Geef in SeeU aan wanneer je kunt." : "Neem deel in SeeU."}`,
+  }),
+  event_join: (c) => c.p.via_link
+    ? {
+      title: `${c.p.name} neemt deel aan ${str(c.p.title) ?? "je evenement"}${c.p.rsvp === "pending" ? " (misschien)" : ""} 🔗`,
+      body: [str(c.p.shared_by) ? `Via de link van ${c.p.shared_by}` : "Via de uitnodigingslink", eventLine(c, { place: false })].filter(Boolean).join(" · "),
+    }
+    : { title: `${c.p.name} komt naar ${str(c.p.title) ?? "je evenement"} 🎉`, body: eventLine(c, { place: false }) },
+  event_message: (c) => ({ title: `${c.p.name} · ${str(c.p.title) ?? "Chat"}`, body: String(c.p.text ?? "") }),
+  event_announcement: (c) => ({ title: `📣 ${str(c.p.title) ?? c.p.name}`, body: String(c.p.text ?? "") }),
+  travel_nearby: (c) => {
+    const who = list(c.p.names);
+    const count = typeof c.p.count === "number" ? c.p.count : who.length;
+    const city = str(c.p.city);
+    const rest = count - Math.min(who.length, 1);
+    const head = rest > 0 ? `${who[0]} en ${others(rest, "nl")}` : who[0] ?? "Iemand";
+    return {
+      title: `📍 ${head} ${count > 1 ? "wonen" : "woont"} ${city ? `in ${city}` : "in de buurt"}`,
+      body: `${eventLine(c)}. Een kans om elkaar te zien tijdens je verblijf?`,
+    };
+  },
+};
+
+const bg: Record<string, (c: Ctx) => Rendered> = {
+  test: () => ({ title: "Тестово известие ✅", body: "Напомнянията на SeeU работят на това устройство." }),
+  friend_request: ({ p }) => ({
+    title: `${p.name}${str(p.username) ? ` (@${p.username})` : ""} ви добави в SeeU`,
+    body: "Приемете заявката, за да споделяте срещи и снимки.",
+  }),
+  friend_accept: ({ p }) => ({ title: `${p.name} прие заявката ви`, body: "Вече можете да предлагате срещи." }),
+  wave: ({ p }) => ({
+    title: `👋 ${p.name} иска да се видите`,
+    body: p.has_contact
+      ? "Предложете среща: този контакт е най-горе в списъка ви „За скорошна среща“."
+      : "Предложете среща в SeeU.",
+  }),
+  rdv_invite: (c) => ({
+    title: c.p.past
+      ? `${c.p.name} споделя среща с вас`
+      : c.p.slots ? `${c.p.name} търси дата за среща с вас` : `${c.p.name} ви предлага среща`,
+    body: `${eventLine(c)}. ${c.p.slots ? "Посочете в SeeU кога сте свободни." : "Приемете или откажете в SeeU."}`,
+  }),
+  rdv_response: (c) => ({
+    title: c.p.answer === "accepted" ? `${c.p.name} прие срещата ви ✅` : `${c.p.name} отказа срещата ви`,
+    body: eventLine(c, { place: false }),
+  }),
+  rdv_change: (c) => {
+    const n = c.p.name;
+    switch (c.p.change) {
+      case "done": return { title: `${n} потвърди срещата ви ✅`, body: `${eventLine(c, { place: false })}. Периодът ви започва отначало.` };
+      case "cancelled": return { title: `${n} отмени срещата`, body: eventLine(c, { place: false }) };
+      case "replanned": return { title: `${n} планира срещата отново`, body: eventLine(c) };
+      case "date_chosen": return { title: `📅 ${n} избра датата`, body: eventLine(c) };
+      default: return { title: `${n} премести срещата`, body: `Нова дата: ${eventLine(c)}` };
+    }
+  },
+  rdv_reminder: (c) => {
+    const m = Number(c.p.minutes ?? 30);
+    const w = m <= 1 ? "сега" : m < 90 ? `след ${Math.round(m)} мин` : `в ${time(c.p.at, c)}`;
+    const who = list(c.p.names);
+    return {
+      title: who.length ? `Среща с ${names(who, "bg")} ${w}` : `Среща ${w}`,
+      body: [str(c.p.title), when(c.p.at, c), str(c.p.location) ? `📍 ${c.p.location}` : null].filter(Boolean).join(" · "),
+    };
+  },
+  rdv_check: ({ p }) => {
+    const title = str(p.title) ?? "Вашата среща";
+    return p.again
+      ? { title: `${title}: все още ли е в сила?`, body: "Потвърдете или отменете. Без отговор утре ще бъде отбелязано като минало." }
+      : { title: `${title}: състоя ли се?`, body: "Време е! Отбележете като минало или отменете, ако няма да се състои." };
+  },
+  rdv_auto_done: ({ p }) => ({
+    title: `${str(p.title) ?? "Вашата среща"}: отбелязано като минало`,
+    body: "Тъй като не отговорихте, приехме, че се е състояло. Можете да го промените в историята.",
+  }),
+  rdv_followup: (c) => {
+    const who = list(c.p.names);
+    return {
+      title: who.length ? `Състоя ли се срещата ви с ${names(who, "bg")}?` : "Състоя ли се срещата ви?",
+      body: "Потвърдете, за да се обнови датата на последното виждане, или отбележете срещата като отменена.",
+    };
+  },
+  due_digest: ({ p }) => {
+    const items = (Array.isArray(p.items) ? p.items : []) as { name: string; days: number }[];
+    const count = Number(p.count ?? items.length);
+    const parts = items.map((i) => `${i.name} (${i.days < 0 ? `закъснение ${-i.days} дн.` : i.days === 0 ? "днес" : `след ${i.days} дн.`})`);
+    let body = parts.join(", ");
+    if (count > items.length) body += ` и още ${count - items.length}`;
+    const overdue = Number(p.overdue_total ?? 0);
+    if (overdue > count) body += ` · общо закъснели: ${overdue}`;
+    return { title: count === 1 ? `Време е да се свържете с ${items[0]?.name ?? "един контакт"}` : `${count} контакта, с които да се свържете`, body };
+  },
+  birthday: ({ p }) => {
+    const v = list(p.names);
+    return v.length === 1
+      ? { title: `🎂 ${v[0]} има рожден ден!`, body: "Едно кратко съобщение ще донесе радост." }
+      : { title: `🎂 ${v.length} рождени дни днес`, body: names(v, "bg", 4) };
+  },
+  event_new: (c) => ({
+    title: `${c.p.name} организира ${str(c.p.title) ?? "събитие"}`,
+    body: `${eventLine(c)}. ${c.p.slots ? "Посочете в SeeU кога сте свободни." : "Присъединете се в SeeU."}`,
+  }),
+  event_join: (c) => c.p.via_link
+    ? {
+      title: `${c.p.name} се присъедини към ${str(c.p.title) ?? "събитието ви"}${c.p.rsvp === "pending" ? " (може би)" : ""} 🔗`,
+      body: [str(c.p.shared_by) ? `Чрез връзката на ${c.p.shared_by}` : "Чрез връзката за покана", eventLine(c, { place: false })].filter(Boolean).join(" · "),
+    }
+    : { title: `${c.p.name} идва на ${str(c.p.title) ?? "събитието ви"} 🎉`, body: eventLine(c, { place: false }) },
+  event_message: (c) => ({ title: `${c.p.name} · ${str(c.p.title) ?? "Чат"}`, body: String(c.p.text ?? "") }),
+  event_announcement: (c) => ({ title: `📣 ${str(c.p.title) ?? c.p.name}`, body: String(c.p.text ?? "") }),
+  travel_nearby: (c) => {
+    const who = list(c.p.names);
+    const count = typeof c.p.count === "number" ? c.p.count : who.length;
+    const city = str(c.p.city);
+    const rest = count - Math.min(who.length, 1);
+    const head = rest > 0 ? `${who[0]} и ${others(rest, "bg")}` : who[0] ?? "Някой";
+    return {
+      title: `📍 ${head} ${count > 1 ? "живеят" : "живее"} ${city ? `в ${city}` : "наблизо"}`,
+      body: `${eventLine(c)}. Повод да се видите по време на престоя ви?`,
+    };
+  },
+};
+
+const templates: Record<Lang, Record<string, (c: Ctx) => Rendered>> = { fr, en, nl, bg };
 
 export function render(kind: string, params: Params, locale: string | null, tz: string | null): Rendered | null {
-  const lang: Lang = locale === "en" ? "en" : "fr";
+  const lang = langOf(locale);
   const t = templates[lang][kind] ?? fr[kind];
   if (!t) return null;
   return t({ p: params ?? {}, tz: tz || "Europe/Paris", lang });
@@ -275,5 +497,13 @@ export const emailChrome: Record<Lang, { more: string; unsubscribe: string }> = 
   en: {
     more: "Open the SeeU app to find out more.",
     unsubscribe: "You can turn these emails off in Settings → Notifications.",
+  },
+  nl: {
+    more: "Open de SeeU-app voor meer informatie.",
+    unsubscribe: "Je kunt deze e-mails uitschakelen via Instellingen → Meldingen.",
+  },
+  bg: {
+    more: "Отворете приложението SeeU, за да научите повече.",
+    unsubscribe: "Можете да изключите тези имейли от Настройки → Известия.",
   },
 };

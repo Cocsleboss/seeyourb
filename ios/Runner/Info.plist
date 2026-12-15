@@ -10,6 +10,8 @@
 	<array>
 		<string>fr</string>
 		<string>en</string>
+		<string>nl</string>
+		<string>bg</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

@@ -1,0 +1,9 @@
+/* Permission prompts (Dutch). Keep in sync with en.lproj/InfoPlist.strings. */
+"NSContactsUsageDescription" = "SeeU leest de contacten die je kiest om te importeren (naam, telefoon, e-mail, verjaardag, notities). Er wordt niets verstuurd zonder je bevestiging.";
+"NSCameraUsageDescription" = "Maak een foto voor de fiche van een contact of de galerij van een afspraak.";
+"NSPhotoLibraryUsageDescription" = "Kies foto's voor de fiche van een contact of de galerij van een afspraak.";
+"NSCalendarsUsageDescription" = "Voeg je SeeU-afspraken toe aan je agenda.";
+"NSCalendarsWriteOnlyAccessUsageDescription" = "Voeg je SeeU-afspraken toe aan je agenda.";
+"NSCalendarsFullAccessUsageDescription" = "Voeg je SeeU-afspraken toe aan je agenda.";
+"NSLocationWhenInUseUsageDescription" = "SeeU gebruikt je locatie bij benadering om eerst plaatsen in de buurt voor te stellen wanneer je een plaats zoekt, en om partnerlocaties in je buurt te tonen.";
+"NSUserTrackingUsageDescription" = "Met je toestemming kunnen we advertenties tonen die beter bij je interesses passen. Zonder toestemming zie je evenveel advertenties, maar minder relevante.";

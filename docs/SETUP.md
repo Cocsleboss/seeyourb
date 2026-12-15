@@ -171,13 +171,14 @@ storage files and account.
 
 ### Languages
 
-- App strings: `tool/i18n/strings/*.txt` (one line per string: `key | Français | English`),
-  then `python3 tool/i18n/build_arb.py && flutter gen-l10n`.
+- French, English, Dutch (Belgium, « je ») and Bulgarian (« вие »).
+- App strings: `lib/l10n/app_<lang>.arb`, edited directly in the 4 languages, then `flutter gen-l10n`.
+  A test fails if a language misses a string. Don't run `tool/i18n/build_arb.py` any more: its
+  sources are out of date and it would overwrite the French and English files.
 - Notifications are stored as `kind` + `params` and rendered by `dispatch`
   (`supabase/functions/dispatch/templates.ts`) in the recipient's `profiles.locale`
   and time zone.
-- **Adding a language**: a column in the strings files + `LANGS` in `build_arb.py`,
-  `appLanguages` in `lib/core/i18n.dart`, `CFBundleLocalizations` + an `xx.lproj/InfoPlist.strings`
+- **Adding a language**: a new `app_<lang>.arb`, `appLanguages` in `lib/core/i18n.dart`, `CFBundleLocalizations` + an `xx.lproj/InfoPlist.strings`
   on iOS, and a template block in `templates.ts`.
 - Auth emails (sign-up confirmation, reset) are configured in the Supabase dashboard and are
   single-language. The sign-up sends `locale` in the user metadata, so the templates can switch

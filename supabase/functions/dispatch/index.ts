@@ -13,7 +13,7 @@
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
-import { emailChrome, render } from "./templates.ts";
+import { emailChrome, langOf, render } from "./templates.ts";
 
 interface NotificationRow {
   id: string;
@@ -254,8 +254,8 @@ function escapeHtml(s: string): string {
 }
 
 function renderHtml(title: string, body: string, locale: string | null): string {
-  const chrome = emailChrome[locale === "en" ? "en" : "fr"];
-  return `<!doctype html><html lang="${locale === "en" ? "en" : "fr"}"><body style="margin:0;background:#f9fafb;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
+  const chrome = emailChrome[langOf(locale)];
+  return `<!doctype html><html lang="${langOf(locale)}"><body style="margin:0;background:#f9fafb;font-family:-apple-system,Segoe UI,Roboto,sans-serif">
 <div style="max-width:480px;margin:0 auto;padding:32px 20px">
 <div style="background:#fff;border-radius:20px;padding:24px;border:1px solid #e5e7eb">
 <p style="margin:0 0 4px;color:#4f46e5;font-weight:700">SeeU</p>
