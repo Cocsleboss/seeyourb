@@ -1079,5 +1079,8 @@
   "privacyPolicy": "Privacybeleid",
   "termsOfUse": "Gebruiksvoorwaarden",
   "legalNotice": "Wettelijke vermeldingen",
-  "signupLegal": "Door een account aan te maken, aanvaard je de gebruiksvoorwaarden en het privacybeleid."
+  "signupLegal": "Door een account aan te maken, aanvaard je de gebruiksvoorwaarden en het privacybeleid.",
+  "captchaTitle": "Snelle controle",
+  "captchaText": "Even controleren of je geen robot bent.",
+  "errCaptcha": "De controle is mislukt. Controleer je verbinding en probeer opnieuw."
 }

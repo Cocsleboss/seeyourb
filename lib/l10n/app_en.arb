@@ -1079,5 +1079,8 @@
   "privacyPolicy": "Privacy policy",
   "termsOfUse": "Terms of use",
   "legalNotice": "Legal notice",
-  "signupLegal": "By creating an account, you accept the terms of use and the privacy policy."
+  "signupLegal": "By creating an account, you accept the terms of use and the privacy policy.",
+  "captchaTitle": "Quick check",
+  "captchaText": "Just making sure you're not a robot.",
+  "errCaptcha": "The check didn't go through. Check your connection and try again."
 }

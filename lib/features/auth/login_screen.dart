@@ -14,6 +14,7 @@ import '../../domain/text.dart';
 import '../../ui/forms.dart';
 import '../../ui/kit.dart';
 import '../../ui/logo.dart';
+import 'captcha.dart';
 import 'username_field.dart';
 import '../../core/i18n.dart';
 import '../../ui/language.dart';
@@ -79,14 +80,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final auth = ref.read(supabaseProvider).auth;
     final email = _cleanEmail;
     try {
+      String? captcha;
+      if (Config.turnstileSiteKey.isNotEmpty) {
+        captcha = await solveCaptcha(context);
+        if (captcha == null || !mounted) return; // closed
+      }
       switch (_mode) {
         case _Mode.login:
-          await auth.signInWithPassword(email: email, password: _password.text);
+          await auth.signInWithPassword(email: email, password: _password.text, captchaToken: captcha);
         case _Mode.signup:
           final res = await auth.signUp(
             email: email,
             password: _password.text,
             emailRedirectTo: Config.authRedirect,
+            captchaToken: captcha,
             data: {'username': _username.text, 'locale': currentLanguage, if (_name.text.trim().isNotEmpty) 'display_name': _name.text.trim()},
           );
           // Supabase returns a user without identities when the email is already registered.
@@ -100,10 +107,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             );
           }
         case _Mode.magic:
-          await auth.signInWithOtp(email: email, emailRedirectTo: Config.authRedirect);
+          await auth.signInWithOtp(email: email, emailRedirectTo: Config.authRedirect, captchaToken: captcha);
           _sent = (title: tr.magicSentTitle, text: tr.magicSentText(email));
         case _Mode.forgot:
-          await auth.resetPasswordForEmail(email, redirectTo: Config.authRedirect);
+          await auth.resetPasswordForEmail(email, redirectTo: Config.authRedirect, captchaToken: captcha);
           _sent = (
             title: tr.resetSentTitle,
             text: tr.resetSentText(email),

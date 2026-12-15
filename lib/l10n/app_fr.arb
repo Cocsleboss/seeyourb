@@ -2239,5 +2239,8 @@
   "privacyPolicy": "Politique de confidentialité",
   "termsOfUse": "Conditions d'utilisation",
   "legalNotice": "Mentions légales",
-  "signupLegal": "En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité."
+  "signupLegal": "En créant un compte, vous acceptez les conditions d'utilisation et la politique de confidentialité.",
+  "captchaTitle": "Petite vérification",
+  "captchaText": "Juste le temps de vérifier que vous n'êtes pas un robot.",
+  "errCaptcha": "La vérification n'a pas abouti. Vérifiez votre connexion et réessayez."
 }

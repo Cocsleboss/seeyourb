@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:seeu/ads/ad_models.dart';
+import 'package:seeu/core/errors.dart';
 import 'package:seeu/core/i18n.dart';
 import 'package:seeu/core/links.dart';
 import 'package:seeu/domain/contact_import.dart';
@@ -11,6 +12,7 @@ import 'package:seeu/domain/dates.dart';
 import 'package:seeu/domain/models.dart';
 import 'package:seeu/domain/selectors.dart';
 import 'package:seeu/domain/text.dart';
+import 'package:seeu/features/auth/captcha.dart';
 
 Contact contact(String name, {required DateTime due, DateTime? snooze, bool seeSoon = false, DateTime? birthday}) => Contact(
       id: name,
@@ -69,6 +71,12 @@ void main() {
     test('only a bar around, in the morning: no partner', () => expect(partnersFor([ad('bar')], DayMoment.morning), isEmpty));
     test('limits', () => expect([4, 5, 11, 12, 13, 14, 17, 18].map((h) => DayMoment.at(h).name),
         ['evening', 'morning', 'morning', 'midday', 'midday', 'afternoon', 'afternoon', 'evening']));
+  });
+
+  test('captcha: page options and error text', () {
+    final html = captchaHtml(siteKey: '1x00', language: 'bg', dark: true);
+    expect(html, contains('"sitekey":"1x00","language":"bg","theme":"dark"'));
+    expect(translateAuthError('captcha protection: request disallowed (timeout-or-duplicate)'), tr.errCaptcha);
   });
 
   group('addFrequency', () {

@@ -19,5 +19,9 @@ abstract final class Config {
   /// Link sent to people who don't have the app yet.
   static const appDownloadUrl = String.fromEnvironment('APP_DOWNLOAD_URL', defaultValue: 'https://see-u-web-site.vercel.app');
 
+  /// Cloudflare Turnstile site key (public). Empty: no captcha. Set it BEFORE
+  /// switching the captcha on in Supabase, or nobody can sign in. See docs/SECURITE.md.
+  static const turnstileSiteKey = String.fromEnvironment('TURNSTILE_SITE_KEY');
+
   static bool get isConfigured => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
 }

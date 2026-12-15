@@ -117,6 +117,7 @@ String translateDbError(String msg) {
 
 String translateAuthError(String msg) {
   final m = msg.toLowerCase();
+  if (m.contains('captcha')) return tr.errCaptcha;
   if (m.contains('banned')) return tr.errAccountBanned;
   if (m.contains('invalid login credentials') || m.contains('invalid_credentials')) return tr.errBadCredentials;
   if (m.contains('email not confirmed')) return tr.errEmailNotConfirmed;

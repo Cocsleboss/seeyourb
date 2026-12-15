@@ -89,10 +89,33 @@ Informations légales) et sous le bouton d'inscription.
 - [ ] Classification du contenu : l'app contient du contenu publié par les utilisateurs, avec signalement et
       blocage (déjà présents).
 
-## 5. Pas encore fait (prochaines étapes conseillées)
+## 5. Captcha : prêt, à activer si des faux comptes apparaissent
 
-- **Captcha** (Cloudflare Turnstile ou hCaptcha) à l'inscription et à la connexion : demande un widget dans
-  l'app et le site, et s'active dans Supabase Auth. Utile si des faux comptes apparaissent.
+Cloudflare Turnstile (gratuit, presque toujours invisible, géré nativement par Supabase). Le code est en place
+dans l'app (`lib/features/auth/captcha.dart`) et sur `/admin/login`, mais **inactif tant que la clé est vide**.
+
+Supabase l'exige partout d'un coup : inscription, connexion, lien magique, mot de passe oublié, et connexion à
+l'admin. Une app installée sans la clé ne pourra plus se connecter (les sessions ouvertes continuent). D'où
+l'ordre :
+
+1. **Cloudflare** → Turnstile → *Add widget* : mode *Managed*, hostname = celui de `WEBSITE_URL`
+   (`see-u-web-site.vercel.app`). Noter la *site key* (publique) et la *secret key*.
+2. **App** : `TURNSTILE_SITE_KEY` dans `config/env.json`, build, publier. **Conseil : le faire dès la première
+   version du Play Store**, même sans activer Supabase : le captcha pourra alors être activé d'un clic sans
+   bloquer personne. (La vérification s'affiche dès que la clé est dans l'app.)
+3. **Site** : `NEXT_PUBLIC_TURNSTILE_SITE_KEY` sur Vercel, redéployer, vérifier que le widget s'affiche sur
+   `/admin/login`.
+4. Attendre que la plupart des utilisateurs aient la nouvelle version.
+5. **Supabase** → Authentication → Attack Protection → *Enable Captcha protection* → Turnstile, coller la
+   *secret key* (jamais dans l'app ni le site).
+6. Tester tout de suite : inscription, connexion, mot de passe oublié, `/admin`. En cas de problème,
+   désactiver l'option dans Supabase suffit à revenir en arrière.
+
+Clés de test Cloudflare (app seule, sans Supabase) : `1x00000000000000000000AA` réussit toujours,
+`2x00000000000000000000AB` échoue toujours, `3x00000000000000000000FF` demande une interaction.
+
+## 6. Pas encore fait (prochaines étapes conseillées)
+
 - **Accessibilité** : libellés lecteur d'écran sur les boutons-icônes, avatars et photos de l'app (peu de
   `Semantics` aujourd'hui), `alt` des images partenaires sur le site, contraste des couleurs (4,5:1).
 - **Analyse automatique des dépendances** (Dependabot) et des secrets (gitleaks) sur les deux dépôts GitHub.

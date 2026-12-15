@@ -4053,4 +4053,14 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get signupLegal =>
       'Door een account aan te maken, aanvaard je de gebruiksvoorwaarden en het privacybeleid.';
+
+  @override
+  String get captchaTitle => 'Snelle controle';
+
+  @override
+  String get captchaText => 'Even controleren of je geen robot bent.';
+
+  @override
+  String get errCaptcha =>
+      'De controle is mislukt. Controleer je verbinding en probeer opnieuw.';
 }

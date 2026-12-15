@@ -4120,4 +4120,15 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get signupLegal =>
       'En créant un compte, vous acceptez les conditions d\'utilisation et la politique de confidentialité.';
+
+  @override
+  String get captchaTitle => 'Petite vérification';
+
+  @override
+  String get captchaText =>
+      'Juste le temps de vérifier que vous n\'êtes pas un robot.';
+
+  @override
+  String get errCaptcha =>
+      'La vérification n\'a pas abouti. Vérifiez votre connexion et réessayez.';
 }

@@ -4028,4 +4028,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get signupLegal =>
       'By creating an account, you accept the terms of use and the privacy policy.';
+
+  @override
+  String get captchaTitle => 'Quick check';
+
+  @override
+  String get captchaText => 'Just making sure you\'re not a robot.';
+
+  @override
+  String get errCaptcha =>
+      'The check didn\'t go through. Check your connection and try again.';
 }

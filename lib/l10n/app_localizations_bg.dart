@@ -4105,4 +4105,14 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get signupLegal =>
       'Със създаването на профил приемате условията за ползване и политиката за поверителност.';
+
+  @override
+  String get captchaTitle => 'Бърза проверка';
+
+  @override
+  String get captchaText => 'Да се уверим, че не сте робот.';
+
+  @override
+  String get errCaptcha =>
+      'Проверката не успя. Проверете връзката си и опитайте отново.';
 }

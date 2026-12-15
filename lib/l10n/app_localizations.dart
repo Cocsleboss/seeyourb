@@ -6581,6 +6581,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'En créant un compte, vous acceptez les conditions d\'utilisation et la politique de confidentialité.'**
   String get signupLegal;
+
+  /// No description provided for @captchaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petite vérification'**
+  String get captchaTitle;
+
+  /// No description provided for @captchaText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Juste le temps de vérifier que vous n\'êtes pas un robot.'**
+  String get captchaText;
+
+  /// No description provided for @errCaptcha.
+  ///
+  /// In fr, this message translates to:
+  /// **'La vérification n\'a pas abouti. Vérifiez votre connexion et réessayez.'**
+  String get errCaptcha;
 }
 
 class _AppLocalizationsDelegate
