@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../ads/ads.dart';
 import '../../core/theme.dart';
 import '../../data/providers.dart';
 import '../../domain/models.dart';
@@ -39,6 +40,9 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
   String? _category;
   _Sort _sort = _Sort.due;
   String? _busy;
+
+  /// Ads of the list, kept when it's sorted differently.
+  final _adKeys = [for (var i = 0; i < 3; i++) GlobalKey()];
 
   @override
   void initState() {
@@ -134,6 +138,10 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
           onTap: () => showFriendSheet(context, f),
         );
 
+    // No ads while looking for someone: the list changes at each letter.
+    final ads = _q.text.trim().isEmpty && _category == null
+        ? CardsWithAds(AdPlacement.contacts, max: _adKeys.length, adKeys: _adKeys)
+        : CardsWithAds(AdPlacement.contacts, max: 0);
     final sections = <Widget>[];
     if (filtered.isEmpty && unlinkedShown.isEmpty && !nothingAtAll && all.isNotEmpty) {
       sections.add(EmptyState(icon: LucideIcons.searchX, title: tr.noResults, message: tr.tryAnotherSearch));
@@ -145,7 +153,7 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
       if (sorted.isNotEmpty) {
         sections
           ..add(const SizedBox(height: 14))
-          ..add(RowsCard(children: [for (final x in sorted) x.$2]));
+          ..addAll(ads.cards([for (final x in sorted) x.$2]));
       }
     } else {
       final g = groupByDue(filtered);
@@ -153,14 +161,15 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
         if (list.isEmpty) continue;
         sections
           ..add(SectionTitle(title, count: list.length, padding: const EdgeInsets.only(top: 18, bottom: 8)))
-          ..add(RowsCard(children: [for (final x in list) row(x)]));
+          ..addAll(ads.cards([for (final x in list) row(x)]));
       }
       if (unlinkedShown.isNotEmpty) {
         sections
           ..add(SectionTitle(tr.groupFriendsNoCard, count: unlinkedShown.length, padding: const EdgeInsets.only(top: 18, bottom: 8)))
-          ..add(RowsCard(children: [for (final f in unlinkedShown) friendRow(f)]));
+          ..addAll(ads.cards([for (final f in unlinkedShown) friendRow(f)]));
       }
     }
+    if (ads.max > 0) sections.addAll(ads.end());
 
     return RefreshIndicator(
       onRefresh: () async {

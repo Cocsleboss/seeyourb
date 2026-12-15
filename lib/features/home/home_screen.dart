@@ -583,10 +583,16 @@ class _Agenda extends ConsumerWidget {
             ),
           )
         else
-          RowsCard(children: [
-            for (final (i, x) in due.take(_maxDue).indexed)
-              CoachTarget(tip: Tip.homeDue, action: true, enabled: i == 0, radius: 12, padding: 2, child: _DueRow(x)),
-          ]),
+          ...() {
+            final list = CardsWithAds(AdPlacement.homeDue, first: 3, max: 1);
+            return [
+              ...list.cards([
+                for (final (i, x) in due.take(_maxDue).indexed)
+                  CoachTarget(tip: Tip.homeDue, action: true, enabled: i == 0, radius: 12, padding: 2, child: _DueRow(x)),
+              ]),
+              ...list.end(),
+            ];
+          }(),
       ],
       ],
 

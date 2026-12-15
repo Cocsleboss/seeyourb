@@ -39,6 +39,49 @@ class AdSettings {
 /// Categories, in the order of the filter chips (`other` has no chip).
 const partnerCategories = ['cafe', 'bar', 'party', 'restaurant', 'activity', 'culture'];
 
+/// Part of the day of a rendezvous, to suggest partners that make sense then.
+enum DayMoment {
+  morning,
+  midday,
+  afternoon,
+  evening;
+
+  /// Evening runs into the night (18:00 → 5:00).
+  static DayMoment at(int hour) => switch (hour) {
+        >= 5 && < 12 => morning,
+        >= 12 && < 14 => midday,
+        >= 14 && < 18 => afternoon,
+        _ => evening,
+      };
+
+  /// What to suggest first, best first.
+  List<Set<String>> get _wanted => switch (this) {
+        morning => const [{'cafe', 'activity'}, {'culture'}],
+        midday => const [{'restaurant', 'cafe'}, {'activity', 'culture'}],
+        afternoon => const [{'activity', 'culture', 'cafe'}],
+        evening => const [{'bar', 'party'}, {'restaurant'}],
+      };
+
+  /// Never suggested then (a bar for a 9:00 rendezvous).
+  Set<String> get _unfit => switch (this) {
+        morning || midday => const {'bar', 'party'},
+        afternoon => const {'party'},
+        evening => const {},
+      };
+}
+
+/// [ads] that suit the [moment], the best fits first; the server's (weighted
+/// random) order is kept among equals. null: no time chosen yet, all of them.
+List<PartnerAd> partnersFor(List<PartnerAd> ads, DayMoment? moment) {
+  if (moment == null) return ads;
+  final wanted = moment._wanted;
+  final fit = ads.where((a) => !moment._unfit.contains(a.category)).toList();
+  return [
+    for (final set in wanted) ...fit.where((a) => set.contains(a.category)),
+    ...fit.where((a) => !wanted.any((set) => set.contains(a.category))),
+  ];
+}
+
 class PartnerAd {
   const PartnerAd({
     required this.id,

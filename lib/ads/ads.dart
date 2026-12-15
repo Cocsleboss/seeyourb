@@ -48,12 +48,19 @@ enum AdPlacement {
   rdvDetail('public_event'),
 
   /// New rendezvous form: a small banner under the place field.
-  rdvForm('rdv_form');
+  rdvForm('rdv_form'),
+
+  /// Home, "Garder le contact": one tile between the people to see again.
+  /// Google / Meta only.
+  homeDue(null),
+
+  /// Contacts list: a tile every few contacts ([CardsWithAds]). Google / Meta only.
+  contacts(null);
 
   const AdPlacement(this.serverKey);
 
-  /// `partner_ads.placements` value.
-  final String serverKey;
+  /// `partner_ads.placements` value; null: never a partner there, network ads only.
+  final String? serverKey;
 }
 
 /* ------------------------------ Settings ------------------------------ */
@@ -81,7 +88,8 @@ final partnerAdsProvider = FutureProvider.family<List<PartnerAd>, PartnerQuery>(
   ref.watch(userIdProvider);
   return ref
       .watch(apiProvider)
-      .partnerAdsNear(lat: q.lat, lng: q.lng, placement: q.placement)
+      // The most the server gives: the form then picks by time of day.
+      .partnerAdsNear(lat: q.lat, lng: q.lng, placement: q.placement, limit: 30)
       .catchError((_) => const <PartnerAd>[]);
 });
 
@@ -277,6 +285,13 @@ class AdTile extends ConsumerWidget {
     final settings = ref.watch(adSettingsProvider).value;
     if (settings == null || !settings.adsEnabled) return const SizedBox.shrink();
     final demo = ref.watch(adsDemoProvider);
+    final serverKey = placement.serverKey;
+    if (serverKey == null) {
+      // Our own tile at most once per list, and not while network ads are switched off.
+      if (!settings.networks) return const SizedBox.shrink();
+      final fallback = slot == 0 ? Padding(padding: padding, child: const HouseAdTile()) : const SizedBox.shrink();
+      return ref.watch(adsServiceProvider).nativeAd(context, placement, padding: padding, fallback: fallback);
+    }
 
     var partners = demo ? demoPartners : const <PartnerAd>[];
     if (!demo && settings.partners) {
@@ -286,7 +301,7 @@ class AdTile extends ConsumerWidget {
         if (!origin.hasValue && !origin.hasError) return const SizedBox.shrink();
         (qLat, qLng) = (roundCoord(origin.value?.latitude), roundCoord(origin.value?.longitude));
       }
-      final list = ref.watch(partnerAdsProvider((placement: placement.serverKey, lat: qLat, lng: qLng)));
+      final list = ref.watch(partnerAdsProvider((placement: serverKey, lat: qLat, lng: qLng)));
       // Waiting for partners: nothing yet, rather than a network ad replaced a second later.
       if (list.isLoading && !list.hasValue) return const SizedBox.shrink();
       partners = list.value ?? const [];
@@ -323,6 +338,58 @@ List<Widget> withAds(List<Widget> items, AdPlacement placement, {int first = 3, 
   // Few items: the ad still shows, after the last one.
   if (items.isNotEmpty && items.length < first) out.add(AdTile(placement, key: ValueKey('ad-$placement-end')));
   return out;
+}
+
+/// Rows of people as cards, cut by an ad after the [first] row then every
+/// [every] rows, [max] ads at most. The ad stands between two cards, never
+/// inside one: it can't be taken for a contact, nor tapped by mistake with a
+/// row's buttons (AdMob policy). One instance per list: it goes on counting
+/// from one section to the next.
+class CardsWithAds {
+  CardsWithAds(this.placement, {this.first = 5, this.every = 10, this.max = 3, this.adKeys = const []});
+  final AdPlacement placement;
+  final int first;
+  final int every;
+  final int max;
+
+  /// Global keys by slot: an ad keeps its content when the list is sorted
+  /// differently (instead of asking the network for another one).
+  final List<GlobalKey> adKeys;
+
+  int _rows = 0;
+  int _ads = 0;
+
+  Widget _ad() {
+    final slot = _ads++;
+    return AdTile(placement, slot: slot, padding: const EdgeInsets.only(bottom: 12), key: slot < adKeys.length ? adKeys[slot] : ValueKey('ad-$placement-$slot'));
+  }
+
+  List<Widget> cards(List<Widget> rows) {
+    final out = <Widget>[];
+    var chunk = <Widget>[];
+    void flush() {
+      if (chunk.isEmpty) return;
+      if (out.isNotEmpty && out.last is RowsCard) out.add(const SizedBox(height: 12));
+      out.add(RowsCard(children: chunk));
+      chunk = [];
+    }
+
+    for (final row in rows) {
+      chunk.add(row);
+      _rows++;
+      if (_ads < max && _rows >= first && (_rows - first) % every == 0) {
+        flush();
+        out
+          ..add(const SizedBox(height: 12))
+          ..add(_ad());
+      }
+    }
+    flush();
+    return out;
+  }
+
+  /// Short list: its only ad, after the last row.
+  List<Widget> end() => _rows > 0 && _ads == 0 ? [const SizedBox(height: 12), _ad()] : const [];
 }
 
 /* --------------------------------- Demo --------------------------------- */

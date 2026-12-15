@@ -31,6 +31,12 @@ has none. Every slot then uses it.
 | `publicEvent` | Public event page, under the details | `public_event` | 1 tile |
 | `rdvDetail` | My rendezvous' page (any visibility), before the photos, around its place | `public_event` (« Page d'un événement » on the site) | 1 tile |
 | `rdvForm` | New rendezvous form, small banner under « Lieu » (not when editing): around me first, then around the place picked | `rdv_form` | 1 banner |
+| `homeDue` | Home → Garder le contact, after the 3rd person (or the last one) | none: Google / Meta only | 1 tile |
+| `contacts` | Contacts list, after the 5th person then every 10 (`CardsWithAds`); not while searching or filtering | none: Google / Meta only | 3 tiles at most |
+
+In lists of people the ad stands between two cards, never inside one, so that it can't be taken for a
+contact or tapped by mistake. Without a network ad, our own tile shows once per list at most; these
+slots are empty when networks are switched off.
 
 Never in: chats, invitations, settings.
 
@@ -45,6 +51,17 @@ twice in a row (a network ad fills the other slots).
   the carousel in **pick** mode: « Choisir ce lieu » fills the place, the map position and the
   link (if empty); `rdv_created` is counted when the rendezvous is saved. Typing another place
   undoes it.
+- **Time of day** (form banner, `partnersFor`): once the user picks a time (or changes the proposed
+  slots: the earliest counts), the banner only shows partners that suit it, best first:
+
+  | Rendezvous at | First | Then | Never |
+  | --- | --- | --- | --- |
+  | 5:00–12:00 | café, activity | culture, others | bar, party |
+  | 12:00–14:00 | restaurant, café | activity, culture, others | bar, party |
+  | 14:00–18:00 | activity, culture, café | others | party |
+  | 18:00–5:00 | bar, party | restaurant, then others | |
+
+  No partner that fits: a network ad, else our own banner.
 - **Carousel** (`/partners?start=<id>&pick=1&lat=&lng=`, `PartnersScreen`): city search
   (Photon, towns only), « Autour de moi » (asks for location here, since the user asked),
   category chips (only the categories that have partners in the area; none if there is just

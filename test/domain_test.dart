@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:seeu/ads/ad_models.dart';
 import 'package:seeu/core/i18n.dart';
 import 'package:seeu/core/links.dart';
 import 'package:seeu/domain/contact_import.dart';
@@ -28,6 +29,22 @@ void main() {
   });
   setUp(() => clock = () => DateTime(2026, 11, 14, 20, 15));
   tearDown(() => clock = DateTime.now);
+
+  group('partners by time of day', () {
+    PartnerAd ad(String category) => PartnerAd(id: category, title: category, category: category, lat: 0, lng: 0);
+    final all = [for (final c in ['bar', 'restaurant', 'party', 'cafe', 'other', 'activity']) ad(c)];
+    List<String> at(int hour) => [for (final a in partnersFor(all, DayMoment.at(hour))) a.category];
+
+    test('no time chosen: the server\'s order', () => expect(partnersFor(all, null), all));
+    test('morning: cafés and activities, never bars or parties', () => expect(at(9), ['cafe', 'activity', 'restaurant', 'other']));
+    test('evening and night: bars and parties first', () {
+      expect(at(20), ['bar', 'party', 'restaurant', 'cafe', 'other', 'activity']);
+      expect(at(1), at(20));
+    });
+    test('only a bar around, in the morning: no partner', () => expect(partnersFor([ad('bar')], DayMoment.morning), isEmpty));
+    test('limits', () => expect([4, 5, 11, 12, 13, 14, 17, 18].map((h) => DayMoment.at(h).name),
+        ['evening', 'morning', 'morning', 'midday', 'midday', 'afternoon', 'afternoon', 'evening']));
+  });
 
   group('addFrequency', () {
     test('real calendar months', () {

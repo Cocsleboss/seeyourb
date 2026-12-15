@@ -121,6 +121,15 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
   double? _lat;
   double? _lng;
 
+  /// The user chose a time (not the one prefilled): the partner ad follows it.
+  bool _timePicked = false;
+
+  DayMoment? get _adMoment {
+    if (!_timePicked) return null;
+    if (!_multi) return DayMoment.at(_time.hour);
+    return _slots.isEmpty ? null : DayMoment.at(_slots.reduce((a, b) => a.isBefore(b) ? a : b).hour);
+  }
+
   /// The place is a partner's (picked in the carousel): counted once saved.
   String? _partnerAdId;
   bool _busy = false;
@@ -464,7 +473,10 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                   key: _slotsKey,
                   slots: _slots,
                   error: _error == tr.slotsAtLeastTwo ? _error : null,
-                  onChanged: (v) => setState(() => _slots = v),
+                  onChanged: (v) => setState(() {
+                    _slots = v;
+                    _timePicked = true;
+                  }),
                 ),
               )
             else
@@ -495,6 +507,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                       value: _time,
                       onChanged: (t) => setState(() {
                         _time = t;
+                        _timePicked = true;
                       }),
                     ),
                   ),
@@ -533,7 +546,7 @@ class _RdvFormState extends ConsumerState<_RdvForm> {
                 // Far from home: who lives there ("you could see them during your stay")
                 if (_lat != null && _lng != null) TravelFormHint(lat: _lat!, lng: _lng!, eventId: widget.existing?.eventId),
                 // New events only: a partner around the place (or a small ad), not once a partner is the place.
-                if (!_editing && _partnerAdId == null) FormAdBanner(lat: _lat, lng: _lng, onPick: _usePartner),
+                if (!_editing && _partnerAdId == null) FormAdBanner(lat: _lat, lng: _lng, moment: _adMoment, onPick: _usePartner),
               ]),
             ),
             LabeledField(

@@ -282,11 +282,16 @@ class HouseAdBanner extends StatelessWidget {
 /// The new rendezvous form's ad, under the place field, never empty while
 /// ads are on: a partner around the chosen place, else around me (the form
 /// asks for the location once), else a small network ad, else our own banner.
+/// Once a time is chosen ([moment]), only partners that suit it: a café or an
+/// activity in the morning, a bar or a party in the evening.
 /// A tap on a partner opens the carousel in "pick" mode; [onPick] gets the choice.
 class FormAdBanner extends ConsumerStatefulWidget {
-  const FormAdBanner({super.key, this.lat, this.lng, required this.onPick});
+  const FormAdBanner({super.key, this.lat, this.lng, this.moment, required this.onPick});
   final double? lat;
   final double? lng;
+
+  /// null until the user picks a time.
+  final DayMoment? moment;
   final ValueChanged<PartnerAd> onPick;
 
   @override
@@ -320,7 +325,7 @@ class _FormAdBannerState extends ConsumerState<FormAdBanner> {
         }
         (qLat, qLng) = (roundCoord(origin.value?.latitude), roundCoord(origin.value?.longitude));
       }
-      final list = ref.watch(partnerAdsProvider((placement: AdPlacement.rdvForm.serverKey, lat: qLat, lng: qLng)));
+      final list = ref.watch(partnerAdsProvider((placement: AdPlacement.rdvForm.serverKey!, lat: qLat, lng: qLng)));
       if (list.isLoading && !list.hasValue) {
         if (_last == null) return const SizedBox.shrink();
         partners = _last!;
@@ -329,6 +334,7 @@ class _FormAdBannerState extends ConsumerState<FormAdBanner> {
       }
     }
 
+    partners = partnersFor(partners, widget.moment);
     if (partners.isNotEmpty) {
       final ad = partners.first;
       return Padding(

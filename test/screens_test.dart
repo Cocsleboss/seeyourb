@@ -15,6 +15,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:seeu/ads/ads.dart';
 import 'package:seeu/ads/partners_screen.dart';
+import 'package:seeu/ui/forms.dart';
 import 'package:seeu/core/i18n.dart';
 import 'package:seeu/data/api.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -446,6 +447,7 @@ void main() {
     'partners_pick': ('/partners?start=demo-belga&pick=1', [adsDemoProvider.overrideWith(() => _Ads())]),
     'partners_empty': ('/partners', const []),
     'contacts': ('/contacts', const []),
+    'contacts_ads_tall': ('/contacts', [adsDemoProvider.overrideWith(() => _Ads())]),
     'contacts_tall': ('/contacts', const []),
     'contact_detail': ('/contacts/andrea', const []),
     'contact_form': ('/contacts/new', const []),
@@ -511,6 +513,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     // Picking one of those days keeps it.
+    await tester.ensureVisible(find.text('Mois'));
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('Mois'));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.ensureVisible(find.text('24'));
@@ -917,6 +921,47 @@ void main() {
     }
     expect(find.text(tr.autoTitleWith('Andrea')), findsOneWidget);
     expect(find.text(tr.titleRequired), findsNothing);
+  });
+
+  testWidgets('new event: the partner banner follows the chosen time', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/rdv/new?contact=andrea', Brightness.light, const [], overrides: [adsDemoProvider.overrideWith(() => _Ads())]));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    Future<void> pick(int hour) async {
+      tester.widget<TimeField>(find.byType(TimeField)).onChanged(TimeOfDay(hour: hour, minute: 0));
+      await tester.pump();
+    }
+
+    await pick(21);
+    expect(find.text('Le Fuse'), findsOneWidget); // a party
+    await pick(9);
+    expect(find.text('Café Belga'), findsOneWidget);
+    expect(find.text('Le Fuse'), findsNothing);
+  });
+
+  testWidgets('contacts: no ad while searching', (tester) async {
+    applyLanguage('fr');
+    tester.view.physicalSize = const Size(1170, 7200);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(app('/contacts', Brightness.light, const [], overrides: [adsDemoProvider.overrideWith(() => _Ads())]));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(AdTile), findsWidgets);
+    // Sorted by name: the same ad moves to the other list.
+    await tester.tap(find.text(tr.sortName));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    expect(find.byType(AdTile), findsWidgets);
+    await tester.enterText(find.byType(TextField).first, 'a');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(AdTile), findsNothing);
   });
 
   // French in light + dark, English in light (catches longer strings overflowing).
