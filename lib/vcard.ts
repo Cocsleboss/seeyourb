@@ -4,7 +4,7 @@
  * paramètres avec ou sans "TYPE=". Seuls les champs utiles à SeeU sont extraits.
  * Les photos (base64) sont ignorées.
  */
-import { cleanEmail, cleanPhone, nextImportKey, type ImportedContact } from "@/lib/contact-import";
+import { cleanEmail, cleanPhone, nextImportKey, type ImportedContact } from "@/lib/domain/contactImport";
 
 interface Prop {
   name: string;

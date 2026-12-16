@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PREFIXES = ["/login", "/auth", "/api", "/offline"];
+const PUBLIC_PREFIXES = ["/login", "/auth", "/offline"];
 
 function isPublicPath(pathname: string) {
   return PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
@@ -49,9 +49,11 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (user && pathname === "/login") {
-    const next = request.nextUrl.searchParams.get("next");
-    const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
-    return NextResponse.redirect(new URL(safe, request.nextUrl.origin));
+    const origin = request.nextUrl.origin;
+    const next = URL.canParse(request.nextUrl.searchParams.get("next") ?? "/", origin)
+      ? new URL(request.nextUrl.searchParams.get("next") ?? "/", origin)
+      : null;
+    return NextResponse.redirect(next?.origin === origin ? next : new URL("/", origin));
   }
 
   return supabaseResponse;
