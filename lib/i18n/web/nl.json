@@ -1,0 +1,16 @@
+{
+  "webErrImageUnreadable": "Deze afbeelding kan niet worden gelezen.",
+  "webContactPickerUnavailable": "Contacten kiezen is niet beschikbaar in deze browser.",
+  "webContactPickerBusy": "Er is al een contactkiezer geopend.",
+  "webContactPickerBlocked": "De browser heeft de toegang tot contacten geblokkeerd. Probeer het opnieuw door rechtstreeks op de knop te tikken.",
+  "webContactPickerFailed": "Contacten konden niet worden geopend op dit apparaat. Importeer in plaats daarvan een .vcf-bestand.",
+  "webInstallTitle": "SeeU installeren",
+  "webInstallText": "Zet SeeU op je beginscherm om het als een app te openen, op volledig scherm.",
+  "webInstallButton": "Installeren",
+  "webInstallIos": "Tik in Safari op de deelknop en daarna op ‘Zet op beginscherm’.",
+  "webInstallMenu": "Open het menu van je browser en kies ‘Toevoegen aan startscherm’.",
+  "webPushNeedsInstall": "Op iPhone en iPad werken meldingen zodra SeeU op je beginscherm staat: tik in Safari op Deel en daarna op ‘Zet op beginscherm’.",
+  "webPushBlocked": "Meldingen zijn geblokkeerd: sta ze toe voor deze site in de instellingen van je browser.",
+  "webPrevPhoto": "Vorige foto",
+  "webNextPhoto": "Volgende foto"
+}

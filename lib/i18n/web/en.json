@@ -1,0 +1,16 @@
+{
+  "webErrImageUnreadable": "This image could not be read.",
+  "webContactPickerUnavailable": "Contact picking is not available in this browser.",
+  "webContactPickerBusy": "A contact picker is already open.",
+  "webContactPickerBlocked": "The browser blocked access to contacts. Try again by tapping the button directly.",
+  "webContactPickerFailed": "Contacts could not be opened on this device. Import a .vcf file instead.",
+  "webInstallTitle": "Install SeeU",
+  "webInstallText": "Add SeeU to your home screen to open it like an app, full screen.",
+  "webInstallButton": "Install",
+  "webInstallIos": "In Safari, tap the Share button, then “Add to Home Screen”.",
+  "webInstallMenu": "Open your browser's menu, then “Add to Home screen”.",
+  "webPushNeedsInstall": "On iPhone and iPad, notifications work once SeeU is on your home screen: in Safari, tap Share, then “Add to Home Screen”.",
+  "webPushBlocked": "Notifications are blocked: allow them for this site in your browser settings.",
+  "webPrevPhoto": "Previous photo",
+  "webNextPhoto": "Next photo"
+}
