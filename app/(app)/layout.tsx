@@ -1,23 +1,42 @@
-import { redirect } from "next/navigation";
+"use client";
+
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 import { BottomNav } from "@/components/BottomNav";
 import { ProfileGate } from "@/components/ProfileGate";
 import { SessionProvider } from "@/lib/session";
-import { getServerUser } from "@/lib/supabase/server";
 
-export const dynamic = "force-dynamic";
+const fullScreenRoutes = [
+  /^\/contacts\/[^/]+$/,
+  /^\/contacts\/[^/]+\/edit$/,
+  /^\/rdv\/new$/,
+  /^\/rdv\/[^/]+$/,
+  /^\/rdv\/[^/]+\/edit$/,
+  /^\/event\/[^/]+$/,
+  /^\/j\/[^/]+$/,
+  /^\/u\/[^/]+$/,
+  /^\/history\/day\/[^/]+$/,
+  /^\/settings\/.+$/,
+  /^\/partners$/,
+  /^\/welcome$/,
+];
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    redirect("/login");
-  }
-  const { user } = await getServerUser();
-  if (!user) redirect("/login");
-
+function AppFrame({ children }: { children: ReactNode }) {
+  const pathname = usePathname() ?? "/";
+  const showTabs = !fullScreenRoutes.some((pattern) => pattern.test(pathname));
   return (
-    <SessionProvider user={{ id: user.id, email: user.email ?? null }}>
+    <>
+      <div className={`min-h-dvh ${showTabs ? "pb-[calc(4rem+env(safe-area-inset-bottom))]" : ""}`}>{children}</div>
+      {showTabs && <BottomNav />}
+    </>
+  );
+}
+
+export default function AppLayout({ children }: { children: ReactNode }) {
+  return (
+    <SessionProvider>
       <ProfileGate>
-        <div className="min-h-dvh pb-[calc(5rem+env(safe-area-inset-bottom))]">{children}</div>
-        <BottomNav />
+        <AppFrame>{children}</AppFrame>
       </ProfileGate>
     </SessionProvider>
   );

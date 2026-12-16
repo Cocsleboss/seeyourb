@@ -65,3 +65,19 @@ input[type="datetime-local"] {
   background-position: right 0.75rem center;
   background-size: 16px 16px;
 }
+
+.seeu-map-marker {
+  border: 0;
+  background: transparent;
+}
+
+.seeu-map-marker span {
+  display: block;
+  width: 30px;
+  height: 30px;
+  border: 3px solid white;
+  border-radius: 50% 50% 50% 0;
+  background: #4f46e5;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+  transform: rotate(-45deg);
+}

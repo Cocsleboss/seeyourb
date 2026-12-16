@@ -1,9 +1,11 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
 export function Card({ className = "", children, ...props }: HTMLAttributes<HTMLDivElement>) {
+  // Tailwind keeps p-4 over p-0 whatever the order of the classes.
+  const padding = /(^|\s)p-\S/.test(className) ? "" : "p-4";
   return (
     <div
-      className={`rounded-2xl border border-gray-200/70 bg-white p-4 shadow-card dark:border-gray-800 dark:bg-gray-900 ${className}`}
+      className={`rounded-2xl border border-gray-200/70 bg-white ${padding} shadow-card dark:border-gray-800 dark:bg-gray-900 ${className}`}
       {...props}
     >
       {children}

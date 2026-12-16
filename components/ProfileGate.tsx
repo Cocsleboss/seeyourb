@@ -1,94 +1,138 @@
 "use client";
 
-import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { LogOut, ShieldAlert } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { UsernameInput, usernameOk, type UsernameState } from "@/components/UsernameInput";
-import { Button, Card, Field, Input } from "@/components/ui";
-import { signOut, updateProfile } from "@/lib/data";
-import { todayISO } from "@/lib/dates";
+import { Button, Card, Field, Input, Splash, useToast } from "@/components/ui";
+import { suggestUsername, usernameFormatError } from "@/lib/domain/text";
+import { errorMessage } from "@/lib/errors";
+import { t } from "@/lib/i18n";
+import { PendingLink } from "@/lib/links";
 import { useSession } from "@/lib/session";
-import { suggestUsername } from "@/lib/username";
+import { useUpdateProfile } from "@/lib/data/queries";
+import { dayIso, today } from "@/lib/domain/dates";
+import { MyAvatarPicker } from "@/components/shared/MyAvatarPicker";
 
-/**
- * Bloque l'app tant que le profil est incomplet (pas de nom d'utilisateur) :
- * comptes créés avant la v1.2, ou inscription par lien magique.
- * `username === undefined` = base pas encore migrée → on laisse passer.
- */
 export function ProfileGate({ children }: { children: ReactNode }) {
-  const { profile } = useSession();
-  if (profile && profile.username === null) return <CompleteProfile />;
+  const router = useRouter();
+  const session = useSession();
+  const toast = useToast();
+  const pathname = usePathname();
+  const [linkLoaded, setLinkLoaded] = useState(false);
+  /** Page being left for the pending link: kept off screen, or it would start its own navigation. */
+  const [leaving, setLeaving] = useState<string | null>(null);
+
+  useEffect(() => {
+    void PendingLink.load().finally(() => setLinkLoaded(true));
+  }, []);
+
+  useEffect(() => {
+    if (!linkLoaded || session.loading || session.profileError || !session.profile || session.needsUsername || session.banned) return;
+    const pending = PendingLink.take();
+    if (!pending || pending.location.split("?")[0] === pathname) return;
+    setLeaving(pathname);
+    router.replace(pending.location);
+  }, [pathname, linkLoaded, session.loading, session.profileError, session.profile, session.needsUsername, session.banned, router]);
+
+  useEffect(() => setLeaving((from) => (from === pathname ? from : null)), [pathname]);
+
+  useEffect(() => {
+    if (!session.loading && !session.user) router.replace("/login");
+  }, [session.loading, session.user, router]);
+
+  if (session.loading || !linkLoaded) return <Splash />;
+  if (!session.user) return <Splash />;
+  if (session.banned) return <SuspendedScreen />;
+  if (session.profileError) {
+    return (
+      <AuthShell title="SeeU">
+        <Card className="space-y-4">
+          <p role="alert" className="text-sm text-red-600 dark:text-red-300">{session.profileError}</p>
+          <Button full onClick={() => void session.refresh()}>{t("retry")}</Button>
+          <Button variant="secondary" full onClick={() => void session.signOut().catch((error: unknown) => toast.error(errorMessage(error)))}>{t("signOut")}</Button>
+        </Card>
+      </AuthShell>
+    );
+  }
+  if (!session.profile) return <Splash />;
+  if (session.needsUsername) return <CompleteProfile />;
+  if (leaving === pathname) return <Splash />;
   return <>{children}</>;
 }
 
+function SuspendedScreen() {
+  const session = useSession();
+  const toast = useToast();
+  return (
+    <AuthShell title={t("bannedTitle")}>
+      <Card className="space-y-4 text-center">
+        <ShieldAlert className="mx-auto h-10 w-10 text-red-600 dark:text-red-400" />
+        <p className="text-[15px] leading-relaxed">{t("bannedMessage")}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{t("bannedHelp")}</p>
+        <Button variant="outline" full onClick={() => void session.signOut().catch((error: unknown) => toast.error(errorMessage(error)))}>
+          <LogOut className="h-4 w-4" />{t("signOut")}
+        </Button>
+      </Card>
+    </AuthShell>
+  );
+}
+
 function CompleteProfile() {
-  const { user, profile, setProfile } = useSession();
+  const { profile, user, setProfile, signOut } = useSession();
   const router = useRouter();
-  const [username, setUsername] = useState("");
+  const toast = useToast();
+  const updateProfile = useUpdateProfile();
+  const [username, setUsername] = useState(profile?.username ?? suggestUsername(profile?.displayName || user?.email));
   const [state, setState] = useState<UsernameState>("empty");
-  const [name, setName] = useState("");
-  const [birthday, setBirthday] = useState("");
+  const [displayName, setDisplayName] = useState(profile?.displayName ?? "");
+  const [birthday, setBirthday] = useState(profile?.birthday ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // pré-remplissage à partir de ce qu'on connaît déjà
-  useEffect(() => {
-    const known = profile?.display_name?.trim() ?? "";
-    const fromEmail = user.email?.split("@")[0] ?? "";
-    setName(known && known !== fromEmail ? known : "");
-    const suggestion = suggestUsername(known || fromEmail);
-    setUsername(suggestion.length >= 3 ? suggestion : "");
-    setBirthday(profile?.birthday ?? "");
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
     setError(null);
     setBusy(true);
     try {
-      const p = await updateProfile({ username, display_name: name.trim() || username, birthday: birthday || null });
-      setProfile(p);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Enregistrement impossible");
+      const updated = await updateProfile.mutateAsync({
+        username,
+        display_name: displayName.trim() || username,
+        birthday: birthday || null,
+      });
+      setProfile(updated);
+      toast.success(t("profileUpdated"));
+      router.refresh();
+    } catch (reason) {
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
   };
 
-  const logout = async () => {
-    await signOut().catch(() => {});
-    router.replace("/login");
-    router.refresh();
-  };
-
+  const usernameValid = usernameOk(state) && !usernameFormatError(username);
   return (
-    <AuthShell title="Complétez votre profil" subtitle="SeeU permet maintenant d'ajouter des amis : choisissez le nom d'utilisateur avec lequel ils vous trouveront.">
+    <AuthShell title={t("completeProfileTitle")} subtitle={t("completeProfileSub")}>
       <Card>
         <form onSubmit={submit} className="space-y-4" noValidate>
-          <UsernameInput value={username} onChange={setUsername} onState={setState} required autoFocus />
-          <Field label="Prénom ou nom affiché" htmlFor="gate-name" required hint="C'est ce que vos amis verront à côté de votre @.">
-            <Input id="gate-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Andrea" maxLength={60} />
+          <MyAvatarPicker />
+          <UsernameInput value={username} onChange={setUsername} onState={setState} required />
+          <Field label={t("displayName")} htmlFor="complete-name" hint={t("yourFirstName")}>
+            <Input id="complete-name" autoComplete="name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={60} />
           </Field>
-          <Field label="Date de naissance (facultatif)" htmlFor="gate-birthday" hint="Visible par vos amis SeeU uniquement, pour qu'ils pensent à votre anniversaire.">
-            <Input id="gate-birthday" type="date" value={birthday} max={todayISO()} onChange={(e) => setBirthday(e.target.value)} />
+          <Field label={t("birthDate")} htmlFor="complete-birthday" hint={t("birthDateHint")}>
+            <Input id="complete-birthday" type="date" value={birthday} max={dayIso(today())} onChange={(event) => setBirthday(event.target.value)} />
           </Field>
-          {error && (
-            <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-200">
-              {error}
-            </p>
-          )}
-          <Button type="submit" full size="lg" loading={busy} disabled={!usernameOk(state) || !name.trim()}>
-            Continuer
+          {error && <p role="alert" className="text-sm text-red-600 dark:text-red-300">{error}</p>}
+          <Button type="submit" full size="lg" loading={busy} disabled={!usernameValid}>
+            {t("continueLabel")}
           </Button>
         </form>
+        <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
+          {user?.email} · <button className="text-brand-600 dark:text-brand-300" type="button" onClick={() => void signOut().catch((reason: unknown) => toast.error(errorMessage(reason)))}>{t("signOut")}</button>
+        </p>
       </Card>
-      <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-        Connecté avec {user.email}.{" "}
-        <button type="button" onClick={logout} className="inline-flex items-center gap-1 font-medium text-brand-600 hover:underline dark:text-brand-300">
-          <LogOut className="h-3.5 w-3.5" /> Se déconnecter
-        </button>
-      </p>
     </AuthShell>
   );
 }

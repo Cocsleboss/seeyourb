@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { errorMessage } from "@/lib/errors";
+import { t } from "@/lib/i18n";
 import { Button } from "./Button";
 import { Sheet } from "./Sheet";
 import { useToast } from "./Toast";
@@ -11,8 +13,8 @@ export function ConfirmSheet({
   onConfirm,
   title,
   message,
-  confirmLabel = "Confirmer",
-  cancelLabel = "Annuler",
+  confirmLabel = t("confirm"),
+  cancelLabel = t("cancel"),
   danger = false,
 }: {
   open: boolean;
@@ -43,7 +45,7 @@ export function ConfirmSheet({
               await onConfirm();
               onClose();
             } catch (e) {
-              toast.error(e instanceof Error ? e.message : "Action impossible");
+              toast.error(errorMessage(e));
             } finally {
               setBusy(false);
             }

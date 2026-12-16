@@ -3,84 +3,78 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
-import { Button, Card, Field, Input, LinkButton, PageLoader, useToast } from "@/components/ui";
-import { translateAuthError } from "@/lib/auth-errors";
+import { Button, Card, Field, Input, LanguagePicker, LinkButton, PageLoader, useToast } from "@/components/ui";
+import { errorMessage } from "@/lib/errors";
+import { t } from "@/lib/i18n";
+import { minPasswordLength } from "@/lib/domain/text";
 import { createClient } from "@/lib/supabase/client";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
   const toast = useToast();
   const [ready, setReady] = useState<"loading" | "ok" | "none">("loading");
-  const [pw, setPw] = useState("");
-  const [pw2, setPw2] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
-    let done = false;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!done) setReady(data.session ? "ok" : "none");
+    let active = true;
+    void supabase.auth.getSession().then(({ data, error: authError }) => {
+      if (active) setReady(authError ? "none" : data.session ? "ok" : "none");
+    }).catch(() => {
+      if (active) setReady("none");
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "PASSWORD_RECOVERY" || session) {
-        done = true;
-        setReady("ok");
-      }
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (active && (event === "PASSWORD_RECOVERY" || session)) setReady("ok");
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      active = false;
+      data.subscription.unsubscribe();
+    };
   }, []);
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
     setError(null);
-    if (pw.length < 6) return setError("Le mot de passe doit contenir au moins 6 caractères.");
-    if (pw !== pw2) return setError("Les deux mots de passe ne correspondent pas.");
+    if (password.length < minPasswordLength) return setError(t("passwordMin"));
+    if (password !== confirmation) return setError(t("passwordsDiffer"));
     setBusy(true);
     try {
-      const { error } = await createClient().auth.updateUser({ password: pw });
-      if (error) throw error;
-      toast.success("Mot de passe mis à jour");
+      const { error: authError } = await createClient().auth.updateUser({ password });
+      if (authError) throw authError;
+      toast.success(t("passwordUpdated"));
       router.replace("/");
       router.refresh();
-    } catch (err) {
-      setError(translateAuthError(err instanceof Error ? err.message : String(err)));
+    } catch (reason) {
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <AuthShell title="Nouveau mot de passe" subtitle="Choisissez un nouveau mot de passe pour votre compte.">
+    <AuthShell title={t("newPassword")}>
+      <div className="mb-3 flex justify-end"><LanguagePicker /></div>
       <Card>
-        {ready === "loading" && <PageLoader label="Vérification du lien…" />}
+        {ready === "loading" && <PageLoader />}
         {ready === "none" && (
           <div className="space-y-4 text-center">
-            <p className="font-semibold">Lien invalide ou expiré</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Demandez un nouveau lien depuis « Mot de passe oublié » sur la page de connexion.
-            </p>
-            <LinkButton href="/login" full>
-              Retour à la connexion
-            </LinkButton>
+            <p className="font-semibold">{t("errLinkExpired")}</p>
+            <LinkButton href="/login" full>{t("backToLogin")}</LinkButton>
           </div>
         )}
         {ready === "ok" && (
           <form onSubmit={submit} className="space-y-4" noValidate>
-            <Field label="Nouveau mot de passe" htmlFor="pw" required hint="6 caractères minimum">
-              <Input id="pw" type="password" autoComplete="new-password" minLength={6} value={pw} onChange={(e) => setPw(e.target.value)} required />
+            <Field label={t("newPassword")} htmlFor="password-1" required hint={t("passwordMin")}>
+              <Input id="password-1" type="password" autoComplete="new-password" minLength={minPasswordLength} value={password} onChange={(event) => setPassword(event.target.value)} />
             </Field>
-            <Field label="Confirmer le mot de passe" htmlFor="pw2" required>
-              <Input id="pw2" type="password" autoComplete="new-password" minLength={6} value={pw2} onChange={(e) => setPw2(e.target.value)} required />
+            <Field label={t("confirmPassword")} htmlFor="password-2" required error={confirmation && password !== confirmation ? t("passwordsDiffer") : null}>
+              <Input id="password-2" type="password" autoComplete="new-password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
             </Field>
-            {error && (
-              <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-900/30 dark:text-red-200">
-                {error}
-              </p>
-            )}
-            <Button type="submit" full size="lg" loading={busy} disabled={pw.length < 6 || pw2.length < 6}>
-              Enregistrer le mot de passe
-            </Button>
+            {error && <p role="alert" className="text-sm text-red-600 dark:text-red-300">{error}</p>}
+            <Button type="submit" full size="lg" loading={busy} disabled={password.length < minPasswordLength || !confirmation}>{t("save")}</Button>
           </form>
         )}
       </Card>

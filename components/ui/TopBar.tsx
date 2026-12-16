@@ -4,41 +4,42 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
+import { PageHelp, type TipId } from "@/components/onboarding/PageHelp";
+import { t } from "@/lib/i18n";
 
 const backClasses =
   "-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-brand-600 hover:bg-gray-100 dark:text-brand-300 dark:hover:bg-gray-800";
 
-/**
- * Barre de titre collante en haut de page (respecte l'encoche iOS).
- * back : true → router.back(), ou une URL de repli. onBack : action personnalisée (prioritaire).
- */
+/** Sticky page title bar with safe-area spacing and optional back navigation. */
 export function TopBar({
   title,
   back,
   onBack,
   right,
   subtitle,
+  helpTips,
 }: {
   title: string;
   back?: boolean | string;
-  /** action de retour personnalisée (prioritaire sur back) */
+  /** Custom back action takes precedence over the back prop. */
   onBack?: () => void;
   right?: ReactNode;
   subtitle?: string;
+  helpTips?: TipId[];
 }) {
   const router = useRouter();
   const backButton = onBack ? (
-    <button type="button" aria-label="Retour" onClick={onBack} className={backClasses}>
+    <button type="button" aria-label={t("back")} onClick={onBack} className={backClasses}>
       <ChevronLeft className="h-6 w-6" />
     </button>
   ) : back === undefined || back === false ? null : typeof back === "string" ? (
-    <Link href={back} aria-label="Retour" className={backClasses}>
+    <Link href={back} aria-label={t("back")} className={backClasses}>
       <ChevronLeft className="h-6 w-6" />
     </Link>
   ) : (
     <button
       type="button"
-      aria-label="Retour"
+      aria-label={t("back")}
       onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}
       className={backClasses}
     >
@@ -54,13 +55,18 @@ export function TopBar({
           <h1 className="truncate text-lg font-bold leading-tight text-gray-900 dark:text-gray-100">{title}</h1>
           {subtitle && <p className="truncate text-xs text-gray-500 dark:text-gray-400">{subtitle}</p>}
         </div>
-        {right && <div className="flex shrink-0 items-center gap-1">{right}</div>}
+        {(right || helpTips) && (
+          <div className="flex shrink-0 items-center gap-1">
+            {helpTips && <PageHelp tips={helpTips} />}
+            {right}
+          </div>
+        )}
       </div>
     </header>
   );
 }
 
-/** Conteneur de page standard (largeur max, marges, espace pour la barre du bas). */
+/** Standard centered page container with bottom-navigation spacing. */
 export function Page({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <main className={`mx-auto w-full max-w-2xl px-4 pb-8 pt-4 ${className}`}>{children}</main>;
 }

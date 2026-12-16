@@ -1,6 +1,6 @@
 "use client";
 
-import { useSignedUrl } from "@/lib/hooks";
+import { useSignedUrl, useAvatarUrl } from "@/lib/data/queries";
 
 const PALETTE = [
   "bg-rose-200 text-rose-900",
@@ -34,17 +34,20 @@ export function Avatar({
   src,
   size = 44,
   className = "",
+  userId,
 }: {
   name: string;
-  /** chemin dans le bucket privé "photos" */
+  /** Private photos-bucket path. */
   path?: string | null;
-  /** URL directe (prévisualisation locale) — prioritaire sur path */
+  /** Direct local preview URL, preferred over the stored path. */
   src?: string | null;
+  userId?: string | null;
   size?: number;
   className?: string;
 }) {
-  const signed = useSignedUrl(src ? null : path);
-  const url = src || signed;
+  const signed = useSignedUrl(src || userId ? null : path ?? null);
+  const accountAvatar = useAvatarUrl(userId ?? "");
+  const url = src || accountAvatar.data || signed.data;
   const style = { width: size, height: size, fontSize: Math.max(11, Math.round(size * 0.38)) };
   if (url) {
     return (
@@ -69,13 +72,13 @@ export function Avatar({
   );
 }
 
-/** Pile d'avatars qui se chevauchent (participants d'un rendez-vous). */
+/** Overlapping avatars for rendezvous participants. */
 export function AvatarStack({
   people,
   size = 28,
   max = 4,
 }: {
-  people: { id: string; name: string; photo_path?: string | null }[];
+  people: { id: string; name: string; photoPath?: string | null; photo_path?: string | null }[];
   size?: number;
   max?: number;
 }) {
@@ -85,7 +88,7 @@ export function AvatarStack({
     <div className="flex items-center">
       {shown.map((p, i) => (
         <div key={p.id} className={i > 0 ? "-ml-2" : ""}>
-          <Avatar name={p.name} path={p.photo_path} size={size} className="ring-2 ring-white dark:ring-gray-900" />
+          <Avatar name={p.name} path={p.photoPath ?? p.photo_path} size={size} className="ring-2 ring-white dark:ring-gray-900" />
         </div>
       ))}
       {rest > 0 && (

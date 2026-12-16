@@ -1,4 +1,4 @@
-import { PageLoader } from "@/components/ui/Spinner";
+import { PageLoader } from "@/components/ui";
 
 export default function Loading() {
   return <PageLoader />;

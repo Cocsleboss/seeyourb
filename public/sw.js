@@ -1,13 +1,13 @@
-/* SeeU — service worker : notifications push + cache léger (hors-ligne partiel) */
-const VERSION = "v1.2.0";
-const CACHE = `seeu-${VERSION}`;
+/* SeeU service worker: push notifications, static files cached, offline page. */
+const CACHE = "seeu-v2";
 const OFFLINE_URL = "/offline";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll([OFFLINE_URL, "/icons/icon-192.png"]).catch(() => {}))
+      .then((cache) => cache.addAll([OFFLINE_URL, "/icons/icon-192.png"]))
+      .catch(() => {})
       .then(() => self.skipWaiting())
   );
 });
@@ -23,28 +23,15 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // Supabase, etc. : jamais mis en cache
-  if (url.pathname.startsWith("/api/")) return;
+  if (req.method !== "GET" || url.origin !== self.location.origin) return; // Supabase & co: never cached
 
-  // Pages : réseau d'abord, cache en secours, sinon page hors-ligne
   if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((r) => r || caches.match(OFFLINE_URL)))
-    );
+    event.respondWith(fetch(req).catch(() => caches.match(OFFLINE_URL).then((r) => r || Response.error())));
     return;
   }
 
-  // Assets Next.js (hashés) et icônes : cache d'abord
+  // Hashed Next.js files and icons never change: cache first.
   if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
     event.respondWith(
       caches.match(req).then(
@@ -62,56 +49,43 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+// Messages sent by the `dispatch` Edge Function through FCM: { notification: { title, body }, data: { url, kind } }.
 self.addEventListener("push", (event) => {
-  let data = {};
+  let message = {};
   try {
-    data = event.data ? event.data.json() : {};
+    message = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "SeeU", body: event.data ? event.data.text() : "" };
+    /* not ours: a generic notification (browsers require one) */
   }
-  const title = data.title || "SeeU";
-  const options = {
-    body: data.body || "",
-    icon: "/icons/icon-192.png",
-    badge: "/icons/badge-96.png",
-    tag: data.tag || undefined,
-    renotify: Boolean(data.tag),
-    data: { url: data.url || "/" },
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
+  const { title, body } = message.notification || {};
+  const { url, kind } = message.data || {};
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(title || "SeeU", {
+        body: body || "",
+        icon: "/icons/icon-192.png",
+        badge: "/icons/badge-96.png",
+        tag: `${kind || "seeu"}-${url || ""}`,
+        renotify: true,
+        data: { url: url || "/" },
+      }),
+      // Open windows refresh their data.
+      self.clients.matchAll({ type: "window" }).then((list) => list.forEach((c) => c.postMessage({ type: "push" }))),
+    ])
+  );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const target = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin).href;
+  const target = new URL(event.notification.data?.url || "/", self.location.origin);
+  if (target.origin !== self.location.origin) return;
   event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      for (const client of list) {
-        if (client.url.startsWith(self.location.origin) && "focus" in client) {
-          if ("navigate" in client) client.navigate(target).catch(() => {});
-          return client.focus();
-        }
-      }
-      return self.clients.openWindow(target);
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (list) => {
+      const client = list[0];
+      if (!client) return self.clients.openWindow(target.href);
+      // The app moves by itself (keeps its state); see PwaRegister.
+      client.postMessage({ type: "open", url: target.pathname + target.search + target.hash });
+      return client.focus();
     })
-  );
-});
-
-// L'abonnement push a été renouvelé par le navigateur : on prévient le serveur
-self.addEventListener("pushsubscriptionchange", (event) => {
-  event.waitUntil(
-    (async () => {
-      try {
-        const key = (event.oldSubscription && event.oldSubscription.options.applicationServerKey) || undefined;
-        const sub = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
-        await fetch("/api/push/subscribe", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ subscription: sub.toJSON(), userAgent: "sw-resubscribe" }),
-        });
-      } catch (e) {
-        /* ignore */
-      }
-    })()
   );
 });

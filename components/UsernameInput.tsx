@@ -1,21 +1,18 @@
 "use client";
 
-import { Check, X } from "lucide-react";
+import { Check, LoaderCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Field, Input, Spinner } from "@/components/ui";
-import { usernameAvailable } from "@/lib/data";
-import { USERNAME_HINT, USERNAME_MAX, normalizeUsername, usernameFormatError } from "@/lib/username";
+import { Field, Input } from "@/components/ui";
+import { normalizeUsername, usernameFormatError, usernameMax } from "@/lib/domain/text";
+import { t } from "@/lib/i18n";
+import { useUsernameAvailable } from "@/lib/data/queries";
 
 export type UsernameState = "empty" | "invalid" | "checking" | "available" | "taken" | "unchanged" | "unknown";
 
-/**
- * Champ « nom d'utilisateur » avec le « @ » devant : nettoie la saisie au fil de la frappe
- * et vérifie en direct que le nom est libre. `onState` indique si on peut enregistrer
- * ("available" ou "unchanged" ; "unknown" = vérification impossible, la base tranchera).
- */
+/** Username field with live formatting and debounced availability validation. */
 export function UsernameInput({
   id = "username",
-  label = "Nom d'utilisateur",
+  label,
   value,
   onChange,
   onState,
@@ -36,39 +33,36 @@ export function UsernameInput({
   disabled?: boolean;
 }) {
   const [state, setState] = useState<UsernameState>("empty");
+  const [delayedValue, setDelayedValue] = useState("");
 
   useEffect(() => {
-    let alive = true;
-    const set = (s: UsernameState) => {
-      if (!alive) return;
-      setState(s);
-      onState?.(s);
-    };
-    if (!value) set("empty");
-    else if (current && value === current) set("unchanged");
-    else if (usernameFormatError(value)) set("invalid");
+    const formatError = value ? usernameFormatError(value) : null;
+    if (!value) setState("empty");
+    else if (current && value === current) setState("unchanged");
+    else if (formatError) setState("invalid");
     else {
-      set("checking");
-      const t = setTimeout(() => {
-        usernameAvailable(value)
-          .then((free) => set(free ? "available" : "taken"))
-          .catch(() => set("unknown"));
-      }, 350);
-      return () => {
-        alive = false;
-        clearTimeout(t);
-      };
+      setState("checking");
+      const timer = window.setTimeout(() => setDelayedValue(value), 350);
+      return () => window.clearTimeout(timer);
     }
-    return () => {
-      alive = false;
-    };
-  }, [value, current]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [value, current]);
 
-  const error = state === "taken" ? "Ce nom d'utilisateur est déjà pris." : state === "invalid" && value.length > 0 ? usernameFormatError(value) : null;
-  const hint = state === "available" ? `@${value} est disponible` : USERNAME_HINT;
+  const check = useUsernameAvailable(delayedValue, delayedValue === value && state === "checking");
+
+  useEffect(() => {
+    if (delayedValue !== value || state !== "checking" || check.isPending) return;
+    setState(check.isError ? "unknown" : check.data ? "available" : "taken");
+  }, [delayedValue, value, state, check.isPending, check.isError, check.data]);
+
+  useEffect(() => {
+    onState?.(state);
+  }, [state, onState]);
+
+  const error = state === "taken" ? t("errUsernameTaken") : state === "invalid" && value.length > 0 ? usernameFormatError(value) : null;
+  const hint = state === "available" ? t("usernameAvailable", { username: value }) : state === "unknown" ? t("usernameCheckFailed") : t("usernameHint");
 
   return (
-    <Field label={label} htmlFor={id} required={required} error={error} hint={hint}>
+    <Field label={label ?? t("usernameLabel")} htmlFor={id} required={required} error={error} hint={hint}>
       <div className="relative">
         <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[16px] font-semibold text-gray-400">@</span>
         <Input
@@ -79,8 +73,8 @@ export function UsernameInput({
           autoCorrect="off"
           autoComplete="username"
           spellCheck={false}
-          maxLength={USERNAME_MAX + 1}
-          placeholder="votre.nom"
+          maxLength={usernameMax + 1}
+          placeholder={t("usernamePlaceholder")}
           className="pl-9 pr-10"
           required={required}
           autoFocus={autoFocus}
@@ -88,16 +82,16 @@ export function UsernameInput({
           aria-invalid={error ? true : undefined}
         />
         <span className="absolute right-3 top-1/2 -translate-y-1/2">
-          {state === "checking" && <Spinner className="h-4 w-4" />}
-          {state === "available" && <Check className="h-5 w-5 text-emerald-600" aria-label="Disponible" />}
-          {state === "taken" && <X className="h-5 w-5 text-red-500" aria-label="Déjà pris" />}
+          {state === "checking" && <LoaderCircle className="h-4 w-4 animate-spin" />}
+          {state === "available" && <Check className="h-5 w-5 text-emerald-600" />}
+          {state === "taken" && <X className="h-5 w-5 text-red-500" />}
         </span>
       </div>
     </Field>
   );
 }
 
-/** Vrai si l'état du champ permet d'enregistrer. */
+/** Whether the current status allows submission. */
 export function usernameOk(state: UsernameState): boolean {
-  return state === "available" || state === "unchanged" || state === "unknown";
+  return state === "available" || state === "unchanged";
 }
